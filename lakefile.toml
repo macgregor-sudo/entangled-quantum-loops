@@ -1,0 +1,37 @@
+name = "entangled_quantum_loops"
+version = "1.0.0"
+description = "Lean formalization of \"On entangled quantum loops and the Cayley plane\": unambiguous tests for a reversed link of a loop carrying one maximally entangled pair in superposition, the optimal tests on the triangle and the square, and the Cayley plane recovered from the triangle's test."
+defaultTargets = ["QuantumLoops", "EntangledLoops"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Earlier AI-generated work of the author, cartan-cubic-planes v1.0.2, registered as
+# PALOMAR-2026-11-27-000073: the complexified Albert algebra, its compact real form and the
+# octonionic coordinates. Imported in proofs only. The statement file reproduces the octonionic
+# definitions. This dependency brings in albert-sequential-measurements
+# v2.0.0 (PALOMAR-2026-11-27-000005), also earlier AI-generated work of the author.
+[[require]]
+name = "cartan_cubic_planes"
+scope = "macgregor-sudo"
+git = "https://github.com/macgregor-sudo/cartan-cubic-planes.git"
+rev = "1757cc7c89275ab7add4f8bbde4ca7171422bbc4"
+
+# The proof library.
+[[lean_lib]]
+name = "QuantumLoops"
+srcDir = "src"
+globs = ["QuantumLoops.+"]
+
+# The statement file (Challenge), the proof-side copy of its definitions, and the file that
+# proves the same statements from the proof library (Solution).
+[[lean_lib]]
+name = "EntangledLoops"
+srcDir = "src"
+globs = ["EntangledLoops.+"]

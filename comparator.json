@@ -1,0 +1,30 @@
+{
+  "challenge_module": "EntangledLoops.Challenge",
+  "solution_module": "EntangledLoops.Solution",
+  "theorem_names": [
+    "Challenge.EntangledLoops.classification",
+    "Challenge.EntangledLoops.triangle",
+    "Challenge.EntangledLoops.square",
+    "Challenge.EntangledLoops.restriction",
+    "Challenge.EntangledLoops.theorem_B_null",
+    "Challenge.EntangledLoops.theorem_B_real",
+    "Challenge.EntangledLoops.holonomy",
+    "Challenge.EntangledLoops.threshold",
+    "Challenge.EntangledLoops.four_probabilities",
+    "Challenge.EntangledLoops.symmetry",
+    "Challenge.EntangledLoops.vanishing_forms",
+    "Challenge.EntangledLoops.excess_extremes",
+    "Challenge.EntangledLoops.determinant_modes",
+    "Challenge.EntangledLoops.tangent_compression",
+    "Challenge.EntangledLoops.measured_algebra",
+    "Challenge.EntangledLoops.square_extremum",
+    "Challenge.EntangledLoops.square_reversal",
+    "Challenge.EntangledLoops.preparations"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

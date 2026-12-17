@@ -1,0 +1,45 @@
+# Licences and source attribution
+
+The original Lean code is offered under [Apache-2.0](LICENSE) to the extent of the rights held or authorised. This grant makes no claim to exclusive rights over mathematical results or AI-generated material. The earlier Lean packages by Robert R. MacGregor credited below are AI-generated work of the author.
+
+## Reproduced and adapted source
+
+The source is [cartan-cubic-planes](https://github.com/macgregor-sudo/cartan-cubic-planes/tree/1757cc7c89275ab7add4f8bbde4ca7171422bbc4) v1.0.2, commit `1757cc7c89275ab7add4f8bbde4ca7171422bbc4`, under [Apache-2.0](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/LICENSE). Its Lean sources are identical to those of v1.0.0, commit `38a79db212924d3f85f38d86277330d833f8c83f`, registered as [PALOMAR-2026-11-27-000073](https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json) version 1.
+
+| Source in cartan-cubic-planes | Use in this package |
+|---|---|
+| [src/CartanCubicPlanes/Challenge.lean, lines 90–132](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/src/CartanCubicPlanes/Challenge.lean#L90-L132) and [139–143](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/src/CartanCubicPlanes/Challenge.lean#L139-L143) | [Challenge.lean](src/EntangledLoops/Challenge.lean) and [Definitions.lean](src/EntangledLoops/Definitions.lean) reproduce the definitions from `Octonion` through `TracelessHermitian3` and the predicate `AlbertCartanForm` in the namespace `Challenge.EntangledLoops`. The definitions for complex Hermitian matrices are omitted. |
+| [src/ThirteenPlanes/NativeTits.lean, lines 21–45](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/src/ThirteenPlanes/NativeTits.lean#L21-L45) and [71–83](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/src/ThirteenPlanes/NativeTits.lean#L71-L83) | In both files, `titsHead`, `titsTail`, `titsBlockA`, `titsBlockB` and `albertC` adapt `octHead`, `octTail`, `nativeTitsA`, `nativeTitsB` and the coordinates of `nativeToCompactTits`. The map `albertC` takes the diagonal and upper entries as input and returns the three blocks directly in `Space 3 3`. |
+| [src/AlbertCarrierBridge.lean, lines 15–48](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/src/AlbertCarrierBridge.lean#L15-L48) | [Albert.lean](src/QuantumLoops/Measure/Albert.lean) and [AlbertStabilizer.lean](src/QuantumLoops/Measure/AlbertStabilizer.lean) split `glennieAlbertEquiv` into `toGlennie` and `toGlennieEquiv`. They retain the inverse and its proofs and use local names for the matrix, Jordan product and trace comparisons. |
+
+The Cayley–Dickson product, conjugation and Hermitian upper entries come through cartan-cubic-planes from `Octonion`, `octMul`, `octConj`, `Albert` and `albertMatrix` in [src/Challenge.lean, lines 49–107](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/10e5ca8ce341a1cb3a812569d3081005a40007c8/src/Challenge.lean#L49-L107) of albert-sequential-measurements. The latter package uses a matrix given by cases. The definitions here reconstruct it with a matrix literal.
+
+## Lake dependencies
+
+Lake fetches these packages separately at the revisions in [lake-manifest.json](lake-manifest.json). They retain their own licences and notices.
+
+| Dependency | Revision | Licence |
+|---|---|---|
+| [mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` | [Apache-2.0](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) |
+| [cartan-cubic-planes](https://github.com/macgregor-sudo/cartan-cubic-planes/tree/1757cc7c89275ab7add4f8bbde4ca7171422bbc4) | `1757cc7c89275ab7add4f8bbde4ca7171422bbc4` | [Apache-2.0](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/LICENSE) |
+| [albert-sequential-measurements](https://github.com/macgregor-sudo/albert-sequential-measurements/tree/10e5ca8ce341a1cb3a812569d3081005a40007c8) | `10e5ca8ce341a1cb3a812569d3081005a40007c8` | [Apache-2.0](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/10e5ca8ce341a1cb3a812569d3081005a40007c8/LICENSE) |
+| [plausible](https://github.com/leanprover-community/plausible/tree/054b228ce0ac61d767c6e71ba73a24728f191b72) | `054b228ce0ac61d767c6e71ba73a24728f191b72` | [Apache-2.0](https://github.com/leanprover-community/plausible/blob/054b228ce0ac61d767c6e71ba73a24728f191b72/LICENSE) |
+| [LeanSearchClient](https://github.com/leanprover-community/LeanSearchClient/tree/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9) | `4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9` | [Apache-2.0](https://github.com/leanprover-community/LeanSearchClient/blob/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9/LICENSE) |
+| [importGraph](https://github.com/leanprover-community/import-graph/tree/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0) | `8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0` | [Apache-2.0](https://github.com/leanprover-community/import-graph/blob/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0/LICENSE) |
+| [proofwidgets](https://github.com/leanprover-community/ProofWidgets4/tree/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203) | `2f0f3520daeac2d9310ff25b7a877a0e5cdaa203` | [Apache-2.0](https://github.com/leanprover-community/ProofWidgets4/blob/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203/LICENSE) |
+| [aesop](https://github.com/leanprover-community/aesop/tree/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a) | `66ff77cf0c4c898799e4b94d14db55f7a02d0c5a` | [Apache-2.0](https://github.com/leanprover-community/aesop/blob/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a/LICENSE) |
+| [Qq](https://github.com/leanprover-community/quote4/tree/ff055a2fcc835935e0ae607339b455a5f5896b4b) | `ff055a2fcc835935e0ae607339b455a5f5896b4b` | [Apache-2.0](https://github.com/leanprover-community/quote4/blob/ff055a2fcc835935e0ae607339b455a5f5896b4b/LICENSE) |
+| [batteries](https://github.com/leanprover-community/batteries/tree/b4b25a3886a16daacaf6615c2eea7170a6e8f458) | `b4b25a3886a16daacaf6615c2eea7170a6e8f458` | [Apache-2.0](https://github.com/leanprover-community/batteries/blob/b4b25a3886a16daacaf6615c2eea7170a6e8f458/LICENSE) |
+| [Cli](https://github.com/leanprover/lean4-cli/tree/50810f72af7618bee62fe9800dc26e806c188703) | `50810f72af7618bee62fe9800dc26e806c188703` | [MIT](https://github.com/leanprover/lean4-cli/blob/50810f72af7618bee62fe9800dc26e806c188703/LICENSE) |
+
+The statement file imports only Mathlib modules. The proofs use `ThirteenPlanes.NativeTits` and `ThirteenPlanes.Tits.TitsSquare` from cartan-cubic-planes. Its [notices](https://github.com/macgregor-sudo/cartan-cubic-planes/blob/1757cc7c89275ab7add4f8bbde4ca7171422bbc4/THIRD_PARTY_NOTICES.md) credit the Tits calculations in [albert-frame-triple-invariants](https://github.com/macgregor-sudo/albert-frame-triple-invariants/tree/dd06ef5d423a0e4a5d814d2c221e999b98887ee1) ([PALOMAR-2026-09-13-000001](https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json) version 1) and the compact coordinates of `TitsS.titsOfNative` in [tight-39-code](https://github.com/macgregor-sudo/tight-39-code/tree/46f01c135aacea9003435e7f1dc99b4a69568e83) ([PALOMAR-2026-10-29-000034](https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json) version 1). They also credit the four imported [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) modules on finite indices, octonions, the Albert algebra and its determinant. Those files retain the Tau Ceti contributors’ 2026 copyright and Apache-2.0 notices in cartan-cubic-planes.
+
+The proofs import `Glennie.Diagonalization` from albert-sequential-measurements v2.0.0 ([PALOMAR-2026-11-27-000005](https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v1.json) version 1), a dependency of cartan-cubic-planes. Its [notices](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/10e5ca8ce341a1cb3a812569d3081005a40007c8/THIRD_PARTY_NOTICES) trace the native Albert algebra to [compact-albert-recognition](https://github.com/macgregor-sudo/compact-albert-recognition/tree/40d3b344180d9ddb78aaa2876873377c1e631515) ([PALOMAR-2026-10-16-000013](https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json) version 1) and describe its other source adaptations.
+
+The [importGraph HTML template and its JavaScript libraries](https://github.com/leanprover-community/import-graph/tree/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0/html-template) have separate MIT notices in that checkout.
+
+Thanks to the authors and maintainers of these packages and to the Lean and Mathlib contributors.
+
+"If I have seen further it is by standing on the sholders of Giants." — Isaac Newton, letter to Robert Hooke, 1676.
+
+Except for attributed third-party material, all text and code is AI-generated.

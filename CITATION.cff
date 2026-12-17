@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this Lean 4 companion to Robert R. MacGregor’s paper
+  “On entangled quantum loops and the Cayley plane” as software.
+title: On entangled quantum loops and the Cayley plane — Lean 4 formalization
+type: software
+authors:
+  - family-names: MacGregor
+    given-names: Robert R.
+    orcid: https://orcid.org/0009-0003-1734-8054
+license: Apache-2.0
+version: 1.0.0
+abstract: >-
+  This Lean 4 library studies unambiguous detection of a sign reversal on
+  a consistently oriented loop of entangled links in unknown local special
+  unitary frames. It gives the copy threshold and classifies optimal two-copy
+  tests on the qutrit triangle and the qubit square. It relates these tests by
+  compression to a tangent space of the complex Cayley plane and recovers
+  Cartan’s cubic and the Albert algebra from detection probabilities.
