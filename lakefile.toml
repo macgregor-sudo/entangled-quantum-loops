@@ -1,5 +1,5 @@
 name = "entangled_quantum_loops"
-version = "1.0.0"
+version = "1.0.1"
 description = "Lean formalization of \"On entangled quantum loops and the Cayley plane\": unambiguous tests for a reversed link of a loop carrying one maximally entangled pair in superposition, the optimal tests on the triangle and the square, and the Cayley plane recovered from the triangle's test."
 defaultTargets = ["QuantumLoops", "EntangledLoops"]
 

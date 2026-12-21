@@ -11,8 +11,7 @@ project:
     The README states all eighteen compared results, including unitary symmetries, the Fourier expansion of the determinant, tests for the extrema, bounds on link reversals and the recovery of the prepared triangles.
 
   authors:
-    - name: "Robert R. MacGregor"
-      orcid: "0009-0003-1734-8054"
+    - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
   responsible_maintainers:
     - Robert R. MacGregor
   license: Apache-2.0
@@ -24,8 +23,9 @@ sources:
     title: "On entangled quantum loops and the Cayley plane"
     authors: ["Robert R. MacGregor"]
     relationship: formalizes
+    id: "https://hexagonmath.org/abs/2612.03493v1"
     location: "Theorems A and B, Sections 2–8 and Appendix A"
-    note: "The README states the eighteen declarations selected for comparison. The coverage table at docs/PAPER-COVERAGE.tsv records their relation to the paper and the scope of the other formalized statements."
+    note: "Version 1, 17 December 2026. The numbering and scope in docs/PAPER-COVERAGE.tsv refer to this version, including the partial coverage of Remarks 7.5 and 7.7."
   - type: paper
     title: "E₆ and the bipartite entanglement of three qutrits"
     authors: ["M. J. Duff", "S. Ferrara"]
@@ -115,6 +115,14 @@ automation:
       note: Lean checks the proofs. The comparator checks their statements against the separately compiled statement file.
 review:
   status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Separate agents compared the hypotheses and conclusions of the eighteen
+    Challenge statements with the claims in the README and project description.
+    Two agents also checked the Lean definitions and proofs against version 1
+    of the paper and reviewed the limits of coverage for Remarks 7.5 and 7.7.
+    They reviewed the sources at 68dd91c15998d439111cfc7dbf72d3609df95400.
+    The Lean sources and comparison configuration are unchanged.
 status:
   scope: The README states all eighteen results selected in comparator.json. The coverage table in docs/PAPER-COVERAGE.tsv lists the declarations for each statement in the models of Appendix B. Remarks 7.5 and 7.7 are formalized in part.
   permitted_axioms: [propext, Quot.sound, Classical.choice]

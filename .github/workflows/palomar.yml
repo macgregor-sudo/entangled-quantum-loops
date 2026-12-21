@@ -5,11 +5,11 @@ permissions:
   contents: read
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      pipeline_commit: 3b141ab0924673aa660985e7c1b3ac51442e5663
       request_id: quantumloops
       mode: full
       execution_profile: palomar-standard-v1
