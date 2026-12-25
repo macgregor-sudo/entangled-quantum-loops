@@ -13,14 +13,15 @@ test of positive power; if `d` is odd, the least number of copies with positive 
 `3 ∤ d` and `2d/3` when `3 ∣ d`.
 
 Zero power below the bound, and for even `d`, comes from counting links
-(`QuantumLoops.Count.count_centre`, The central character degree count) and the arithmetic of
+(`QuantumLoops.Count.count_centre`) and the arithmetic of
 `QuantumLoops.Count.TriangleK.triangle_count_even` and `triangle_count_bound`. Positive power at
 the bound comes from the form criterion `QuantumLoops.Loops.pStar_pos_iff_form` (from `lem:tests` (b))
-applied to `det x₁ − det x₂` (degree `d`) or, for `d = 3j`, to the column-determinant form
+applied to `det x₁ − det x₂` (degree `d`) or, for `d = 3j`, to the complementary-minor comparison
 `det[x₁x₂A | B] − det[A | x₃B]` (degree `2j`).
 
 The triangle also follows from the general threshold theorem in `QuantumLoops.Count.Threshold`.
-For even `d`, a change of frames realizes the reversal up to phase (the all-copy parity criterion).
+For even `d`, a change of frames realizes the reversal up to phase
+(`QuantumLoops.Count.parity_apply_eq_zero`).
 
 ## Main results
 
@@ -51,7 +52,7 @@ theorem pStar_triangle_pos_of_isForm {d k : ℕ} {f : Space 3 d → ℂ} (hf : I
     ⟨v, hv, fun g => by rw [hvf, h0], by rw [hvf]; exact h1⟩
 
 /-- Positive power on the triangle gives two link-count vectors of `k` copies whose differences
-are all congruent modulo `d`, one of them odd (the central character degree count). -/
+are all congruent modulo `d`, one of them odd (`count_centre`). -/
 theorem exists_count_of_pStar_triangle_pos {d k : ℕ} (hd : 0 < d) (h : 0 < pStar 3 d k) :
     ∃ (n n' : Fin 3 → ℕ) (i : Fin 3), ∑ l, n l = k ∧ ∑ l, n' l = k ∧
       (∀ l l' : Fin 3, ((n l : ℤ) - n' l) ≡ ((n l' : ℤ) - n' l') [ZMOD d]) ∧

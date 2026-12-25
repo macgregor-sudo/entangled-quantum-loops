@@ -12,7 +12,8 @@ open Challenge.EntangledLoops QuantumLoops.Core QuantumLoops.Square QuantumLoops
 
 namespace QuantumLoops.SquarePhase
 
-/-- The reflection along a unit vector `a` of the square's state space. -/
+/-- The reflection along a unit vector `a` of the square's Hilbert space, in the hyperplane
+orthogonal to `a`. -/
 def reflect (a c : Space 4 2) : Space 4 2 := c - (2 * ⟪a, c⟫_ℂ) • a
 
 theorem reflect_map (U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2) (a c : Space 4 2) :
@@ -23,8 +24,8 @@ private theorem annihilates_iff_probability_zero (x : Space 4 2) :
     Pi10 (tpow 2 x) = 0 ↔ detectionProbability Pi10 x = 0 :=
   apply_tpow_eq_zero_iff isTest_Pi10.1 x
 
-/-- Transport to the normalized first link by any unitary preserving the square's ten-form
-test and carrying the chosen unit maximizer to that link. -/
+/-- Transport to the normalized first link by any unitary preserving the detection
+probability of the square test `Π₁₀` and carrying the chosen unit maximizer to that link. -/
 theorem reflection_transport (U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2) {a : Space 4 2}
     (ha : U a = xStar) (hp : ∀ x, detectionProbability Pi10 (U x) = detectionProbability Pi10 x)
     (c : Space 4 2) :
@@ -40,8 +41,8 @@ theorem reflection_transport (U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2) {a : Space
     change U (reflect a c) = reflectAtXStar (U c) at h
     rw [← h, hp]
 
-/-- Parts (i) and (ii) of square reflection at an arbitrary unit maximizer. The coordinates in
-the equality family are those of the transported input `U c`. -/
+/-- Parts (i) and (ii) of `prop:square-reflection` at an arbitrary unit maximizer. The coordinates
+in the equality family are those of the transported input `U c`. -/
 theorem square_reflection_at_maximum (a c : Space 4 2) (ha : ‖a‖ = 1)
     (hmax : detectionProbability Pi10 a = 1 / 8) (hc : ‖c‖ = 1) (h0 : Pi10 (tpow 2 c) = 0) :
     ∃ U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2,

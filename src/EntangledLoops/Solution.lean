@@ -30,10 +30,10 @@ open scoped BigOperators InnerProductSpace ComplexConjugate Matrix
 
 namespace Challenge.EntangledLoops
 
-/-! ## Compared theorems -/
+/-! ## Compared statements -/
 
 /-- For loops of length at least three and systems of at least two levels, only the
-qutrit triangle and the qubit square allow detection with two copies. One copy
+qutrit triangle and the qubit square allow unambiguous detection with two copies. One copy
 never suffices. The last two clauses specialize the copy threshold to triangles. -/
 theorem classification :
     (∀ m d : ℕ, 3 ≤ m → 2 ≤ d → (0 < pStar m d 2 ↔ (m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) ∧
@@ -46,7 +46,7 @@ theorem classification :
 
 /-- On the qutrit triangle the rank-27 projection is the unique optimal test.
 It detects every reversal with probability 16/135. The three blocks of qMap
-are the negatives of the route differences in the paper. -/
+are the negatives of the product differences in the paper. -/
 theorem triangle :
     IsUnambiguous Pi27 ∧ (∀ g i, detectionProbability Pi27 (revState i g) = 16 / 135) ∧
     pStar 3 3 2 = 16 / 135 ∧
@@ -57,7 +57,7 @@ theorem triangle :
   QuantumLoops.Main.triangle
 
 /-- The square has an eleven-dimensional space of quadratic forms vanishing on the
-closed loops. All optimal tests lie in the interval from Π₈ to Π₁₁ and give
+reference states. All optimal tests lie in the interval from Π₈ to Π₁₁ and give
 probability 1/8 on every reversal. The determinant relation distinguishes ten forms. -/
 theorem square :
     unambSpace 4 2 2 = formSpan forms11 ∧ Module.finrank ℂ (formSpan forms11) = 11 ∧
@@ -72,8 +72,8 @@ theorem square :
       (frob (pForm x) + frob (rForm x) + ‖rho1 x‖ ^ 2 + ‖rho2 x‖ ^ 2) / 2) :=
   QuantumLoops.Main.square
 
-/-- At any unit zero of the triangle test, the matrix elements of the compression in
-tangent coordinates are 4/5 times those of the distinguished square test.
+/-- At any unit zero of the triangle's test, the matrix elements of the compression in
+tangent coordinates are 4/5 times those of the square test `Π₁₀`.
 The full operator and both multiplicities are given by `tangent_compression`. -/
 theorem restriction (x₀ : Space 3 3) (h : IsCoherent x₀) :
     ∃ ι : Space 4 2 →ₗᵢ[ℂ] Space 3 3,
@@ -83,8 +83,8 @@ theorem restriction (x₀ : Space 3 3) (h : IsCoherent x₀) :
   QuantumLoops.Main.restriction x₀ h
 
 /-- Zeros and maximizers on the triangle. The projective zero set is the complex
-Cayley plane. A maximizer can be carried to the normalized identity by a symmetry.
-The stabilizer of the identity in the cubic group acts by the automorphisms
+Cayley plane. A maximizer can be carried to the unit maximizer `e₀` by a symmetry.
+The stabilizer of `e₀` in the cubic group acts by the automorphisms
 of the real Albert algebra. -/
 theorem theorem_B_null :
     (∀ x, IsCoherent x ↔ ‖x‖ = 1 ∧ qMap x = 0) ∧
@@ -108,9 +108,9 @@ theorem theorem_B_null :
       ((∀ c, IsCoherent c → ‖⟪c, x⟫_ℂ‖ ^ 2 ≤ 1 / 3) ↔ rDet x = 2 / 15)) :=
   QuantumLoops.Main.theorem_B_null
 
-/-- At a unit maximizer the conjugation and product recover the real Albert algebra.
-The contrast is Cartan's cubic. Component reflection of a unit zero attains
-16/135 exactly at squared overlap 1/3. -/
+/-- At a unit maximizer the antiunitary map and the product recover the real Albert algebra.
+The normalized difference `F_e` is Cartan's cubic. The reflection of a unit zero in the
+hyperplane orthogonal to the maximizer attains 16/135 exactly at squared overlap 1/3. -/
 theorem theorem_B_real (e : Space 3 3) (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     (∀ w z, ⟪tauE e w, z⟫_ℂ = trE e w * trE e z - 5 * ⟪tpow 2 (oneE e), Pi27 (symTensor w z)⟫_ℂ) ∧
     (∀ w z, tauE e (w + z) = tauE e w + tauE e z) ∧
@@ -204,8 +204,9 @@ theorem symmetry (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) :
 
 open Observation
 
-/-- All closed-loop quadratic forms outside the two exceptional cases.
-The free coefficients are the determinant differences for two-level links. -/
+/-- All quadratic forms vanishing on the reference states, outside the triangle of qutrits and the
+square of qubits. For links with `d = 2` they are the combinations of differences of block
+determinants; for `d ≠ 2` only the zero form vanishes. -/
 theorem vanishing_forms {m d : ℕ} (hm : 3 ≤ m) (hd : 2 ≤ d)
     (hmd : ¬ ((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) {v : Copies m d 2}
     (hv : v ∈ symSub m d 2) :
@@ -221,13 +222,13 @@ theorem excess_extremes (a : Space 3 3) (ha : ‖a‖ = 1) :
   QuantumLoops.Main.excess_extremes a ha
 
 /-- The determinant in the three Fourier modes. The terms after the diagonal product
-use the quadratic form and the composition product on traceless matrices. -/
+use the quadratic form `ν` and Okubo's product on traceless matrices. -/
 theorem determinant_modes (x : Space 3 3) :
     Ncubic x = alpha x 0 * alpha x 1 * alpha x 2 - ∑ s : Fin 3, alpha x s * nu (U x s) +
       (U x 0 * okubo (U x 1) (U x 2)).trace :=
   QuantumLoops.Main.determinant_modes x
 
-/-- Compression at any unit vector annihilated by the triangle test. Both multiplicities
+/-- Compression at any unit zero of the triangle's test. Both multiplicities
 refer to the symmetric square, whose dimension is 136. -/
 theorem tangent_compression (x : Space 3 3) (hx : IsCoherent x) :
     ∃ ι : Space 4 2 →ₗᵢ[ℂ] Space 3 3,
@@ -238,8 +239,9 @@ theorem tangent_compression (x : Space 3 3) (hx : IsCoherent x) :
       Module.finrank ℂ (Module.End.eigenspace (onSym (compressed ι)) 0) = 126 :=
   QuantumLoops.Main.tangent_compression x hx
 
-/-- At a maximizer the two weighted probabilities determine a cubic on 26 real
-directions. Its polarization determines multiplication on the span with the unit. -/
+/-- At a maximizer the two weighted probabilities determine a cubic on the
+26-dimensional space of real directions. Its polarization determines multiplication on the span
+with the identity element. -/
 theorem measured_algebra (a : Space 3 3) (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) :
     (∃ L : Submodule ℝ (Space 3 3), (L : Set (Space 3 3)) = directions a ∧
       Module.finrank ℝ L = 26) ∧
@@ -256,8 +258,8 @@ theorem measured_algebra (a : Space 3 3) (ha : ‖a‖ = 1) (hr : rDet a = 2 / 1
           (jordanTrace (jordanMul (T x) (T y)) : ℂ) = ⟪x, y⟫_ℂ :=
   QuantumLoops.Main.measured_algebra a ha hr
 
-/-- Every maximizer of the square test moves to the normalized first link
-by a unitary that preserves detection probability on the whole space. -/
+/-- Every maximizer of the square test moves to the state `firstSquare`, supported on
+the first link, by a unitary that preserves detection probability on the whole space. -/
 theorem square_extremum (a : Space 4 2) (ha : ‖a‖ = 1) :
     detectionProbability Pi10 a ≤ 1 / 8 ∧
       (detectionProbability Pi10 a = 1 / 8 ↔
@@ -267,7 +269,7 @@ theorem square_extremum (a : Space 4 2) (ha : ‖a‖ = 1) :
   QuantumLoops.Main.square_extremum a ha
 
 /-- On the square every optimal test gives probability at most one eighth after
-a whole-link reversal of a unit vector it annihilates. -/
+the reversal of a link of a unit vector it annihilates. -/
 theorem square_reversal (E : Op 4 2 2) (h8 : Pi8 ≤ E) (h11 : E ≤ Pi11)
     (x : Space 4 2) (hx : ‖x‖ = 1) (hz : detectionProbability E x = 0) (i : Fin 4) :
     detectionProbability E (reverseSquare i x) =
@@ -275,8 +277,8 @@ theorem square_reversal (E : Op 4 2 2) (h8 : Pi8 ≤ E) (h11 : E ≤ Pi11)
     detectionProbability E (reverseSquare i x) ≤ 1 / 8 :=
   QuantumLoops.Main.square_reversal E h8 h11 x hx hz i
 
-/-- The entire first link and the component along its normalized identity are
-different reversals. The first recovers closed loops up to phase. Requiring equality
+/-- Reversing the first link and reflecting along `e₀` are different maps. The first
+recovers the reference states up to phase. Requiring equality
 for both selects those with first link equal to the identity, up to overall phase. -/
 theorem preparations (x : Space 3 3) (hx : ‖x‖ = 1) (hz : rDet x = 0) :
     (rDet (reverseFirst x) ≤ 16 / 135 ∧

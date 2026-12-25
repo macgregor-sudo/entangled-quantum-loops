@@ -6,14 +6,14 @@ public import QuantumLoops.Loops.Criterion
 public import QuantumLoops.Tools.Extend
 
 /-!
-# Even dimension (The all-copy parity criterion)
+# Even dimension: zero power on any number of copies
 
 Write `v₂(n)` for the exponent of `2` in `n` (`padicValNat 2 n`). If `v₂(m) < v₂(d)`, reversing a
 link is a change of frames up to a global phase: with `λ = exp(πi/2^{v₂(m)})`, `λᵐ = -1` and
-`λᵈ = 1`, the blocks of `λ⁻¹ ψᵢ(1)√(md)` are `±λ⁻¹ I ∈ SU(d)` (as `d` is even) with product `I`. So
-every unambiguous test annihilates every reversed loop, on any number of copies.
+`λᵈ = 1`, the blocks of `λ⁻¹ (revState i 1)√(md)` are `±λ⁻¹ I ∈ SU(d)` (as `d` is even) with product
+`I`. So every unambiguous test annihilates every reversed state, on any number of copies.
 
-For even `d` this is also the only case in which the congruences of the central character degree count (link-count
+For even `d` this is also the only case in which the congruences of `count_centre` (link-count
 vectors `n`, `n'` with the same total, all entries of `n - n'` congruent modulo `d` and the entry at
 link `i` odd) have no solution: an odd common residue `c` with `mc ≡ 0 (mod d)` exists exactly when
 `v₂(m) ≥ v₂(d)`.
@@ -75,11 +75,11 @@ theorem even_of_padicValNat_lt (h : padicValNat 2 m < padicValNat 2 d) : Even d 
   rw [even_iff_two_dvd]
   exact (pow_one 2) ▸ (two_pow_dvd_iff_le_padicValNat hd0).mpr (by omega)
 
-/-! ## A reversed loop is a reference state up to phase -/
+/-! ## A reversed state is a reference state up to phase -/
 
-/-- The key step of the all-copy parity criterion: for even `d` and `λ` with `λᵈ = 1`, `λᵐ = -1`, the blocks of
-`λ⁻¹ ψᵢ(1) √(md)` are `±λ⁻¹ I ∈ SL_d(ℂ)` with product `I`. Hence a degree-`k` form vanishing on the
-reference states vanishes at `ψᵢ(1)`. -/
+/-- The key step of `parity_apply_eq_zero`: for even `d` and `λ` with `λᵈ = 1`, `λᵐ = -1`, the
+blocks of `λ⁻¹ (revState i 1) √(md)` are `±λ⁻¹ I ∈ SL_d(ℂ)` with product `I`. Hence a degree-`k`
+form vanishing on the reference states vanishes at `revState i 1`. -/
 theorem inner_tpow_revState_one_eq_zero (hd : Even d) {μ : ℂ} (hμd : μ ^ d = 1)
     (hμm : μ ^ m = -1) {k : ℕ} {v : Copies m d k}
     (hv : ∀ g : Frames m d, ⟪v, tpow k (refState g)⟫_ℂ = 0) (i : Fin m) :
@@ -89,7 +89,7 @@ theorem inner_tpow_revState_one_eq_zero (hd : Even d) {μ : ℂ} (hμd : μ ^ d 
     rcases Nat.eq_zero_or_pos m with hm | hm
     · subst hm; norm_num at hμm
     · rw [zero_pow hm.ne'] at hμm; norm_num at hμm
-  -- The signs `ε_ℓ` of the reversed loop and the scalar blocks `ε_ℓ λ⁻¹ I`.
+  -- The signs `ε_ℓ` of the reversed state and the scalar blocks `ε_ℓ λ⁻¹ I`.
   set ε : Fin m → ℂ := fun l => if l = i then -1 else 1 with hε
   have hεd : ∀ l, (ε l * μ⁻¹) ^ d = 1 := by
     intro l
@@ -123,13 +123,13 @@ theorem inner_tpow_revState_one_eq_zero (hd : Even d) {μ : ℂ} (hμd : μ ^ d 
     Algebra.algebraMap_eq_smul_one, Matrix.smul_apply]
   by_cases hrc : r = c <;> by_cases hl : l = i <;> simp [Matrix.one_apply, hrc, hl] <;> field_simp
 
-/-- The all-copy parity criterion: if `v₂(m) < v₂(d)`, every unambiguous test on any number of copies
-annihilates every reversed loop. -/
+/-- If `v₂(m) < v₂(d)`, every unambiguous test on any number of copies
+annihilates every reversed state. -/
 theorem parity_apply_eq_zero (h : padicValNat 2 m < padicValNat 2 d) (k : ℕ) (E : Op m d k)
     (hE : IsUnambiguous E) (g : Frames m d) (i : Fin m) : E (tpow k (revState i g)) = 0 := by
   have hm : 0 < m := Fin.pos i
   obtain ⟨μ, hμd, hμm⟩ := exists_pow_eq_one_pow_eq_neg_one hm.ne' h
-  -- `Π_W` annihilates `ψ₁(1)^{⊗k}`, hence detects no reversed loop (`lem:tests` (b)).
+  -- `Π_W` annihilates `ψ₁(1)^{⊗k}`, hence detects no reversed state (`lem:tests` (b)).
   have h0 : (unambSpace m d k).starProjection (tpow k (revState ⟨0, hm⟩ 1)) = 0 :=
     QuantumLoops.Tools.starProjection_apply_eq_zero_of_mem_orthogonal _
       ((Submodule.mem_orthogonal _ _).mpr fun v hv =>
@@ -141,7 +141,7 @@ theorem parity_apply_eq_zero (h : padicValNat 2 m < padicValNat 2 d) (k : ℕ) (
   refine (apply_tpow_eq_zero_iff hE.1.1 _).mpr (le_antisymm ?_ (detectionProbability_nonneg hE.1.1 _))
   exact (detectionProbability_le_unambProj hE _).trans hW.le
 
-/-- The all-copy parity criterion: if `v₂(m) < v₂(d)`, no unambiguous test on any number of copies has
+/-- If `v₂(m) < v₂(d)`, no unambiguous test on any number of copies has
 positive power: `p*⁽ᵏ⁾(m, d) = 0` for every `k`. -/
 theorem parity_power_zero (h : padicValNat 2 m < padicValNat 2 d) (k : ℕ) : pStar m d k = 0 := by
   refine le_antisymm (pStar_le fun E hE => ?_) pStar_nonneg
@@ -153,7 +153,7 @@ theorem parity_power_zero (h : padicValNat 2 m < padicValNat 2 d) (k : ℕ) : pS
         rw [detectionProbability, parity_apply_eq_zero h k E hE 1 _, inner_zero_right,
           Complex.zero_re]
 
-/-- All-copy parity criterion. For even `d ≥ 2` the congruences of the central character degree count at
+/-- For even `d ≥ 2` the congruences of `count_centre` at
 link `i` have no solution at any number of copies `k` iff `v₂(m) < v₂(d)`. -/
 theorem parity_congruence_iff (hd : 2 ≤ d) (hev : Even d) (i : Fin m) :
     (¬ ∃ (k : ℕ) (n n' : Fin m → ℕ), ∑ l, n l = k ∧ ∑ l, n' l = k ∧

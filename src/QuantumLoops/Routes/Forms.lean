@@ -241,7 +241,8 @@ private theorem diag_constant_eq_zero {d : ℕ} (hd : 2 < d)
   have he : (z ^ 2 - 1) * c = 0 := by linear_combination e
   exact (mul_eq_zero.mp he).resolve_left (sub_ne_zero.mpr hz2)
 
-/-- The linear and exceptional quadratic spaces in `thm:forms`. -/
+/-- The linear forms, and below the quadratic forms on the two loops of Theorem A, in
+`thm:forms`. -/
 theorem linearForms {m d : ℕ} (hm : 3 ≤ m) (hd : 2 ≤ d) :
     unambSpace m d 1 = ⊥ :=
   Count.unambSpace_one_eq_bot hm hd
@@ -254,7 +255,7 @@ theorem squareForms :
     unambSpace 4 2 2 = formSpan forms11 :=
   Square.unambSpace_four_two_two_eq
 
-/-- Away from the two exceptional loops, quadratic vanishing forms are exactly the
+/-- Away from the two loops of Theorem A, quadratic vanishing forms are exactly the
 zero-sum combinations of the link determinants in dimension two. -/
 theorem nonexceptionalForms {m d : ℕ} (hm : 3 ≤ m) (hd : 2 ≤ d)
     (hmd : ¬ ((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) {v : Copies m d 2}

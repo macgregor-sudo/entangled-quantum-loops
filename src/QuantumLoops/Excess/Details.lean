@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Excess.Converse
 
-/-! Further identities for the two sign readings. -/
+/-! Further identities for the two probabilities `R₊` and `R₋`. -/
 
 @[expose] public section
 noncomputable section
@@ -71,7 +71,8 @@ theorem excess_invariant (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
   unfold excess Rplus Rminus
   simp only [← map_smul, ← map_add, ← map_sub, hg]
 
-/-- The coefficient of t² in the quartic evaluated on a real line is the equal-weight difference. -/
+/-- The coefficient of t² in the quartic evaluated on a real line is the four-point second
+difference. -/
 theorem rDet_real_line (a v : Space 3 3) (t : ℝ) :
     rDet (a + (t : ℂ) • v) =
       rDet a + (4 / 5 * (⟪omegaMap a, B a v⟫_ℂ).re) * t + fourPoint a v * t ^ 2 +

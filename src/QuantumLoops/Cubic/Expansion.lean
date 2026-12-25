@@ -82,7 +82,7 @@ theorem trace_mul_traceless (A B : Mat3) (hA : A.trace = 0) :
     (A * traceless B).trace = (A * B).trace := by
   simp [traceless, mul_sub, Matrix.trace_sub, hA]
 
-/-- `thm:determinant`, the cubic in Fourier scalar and trace-zero coordinates. -/
+/-- `thm:determinant`, the cubic in the scalar and traceless mode coordinates. -/
 theorem Ncubic_fourier (x : Space 3 3) :
     Ncubic x = alpha x 0 * alpha x 1 * alpha x 2 - ∑ s : Fin 3, alpha x s * nu (U x s) +
       (U x 0 * okubo (U x 1) (U x 2)).trace := by

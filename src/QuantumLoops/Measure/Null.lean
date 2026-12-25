@@ -5,31 +5,32 @@ public import QuantumLoops.Measure.NormalForm
 public import QuantumLoops.Triangle.Q
 
 /-!
-# The coherent states and the unit maximizers of `r`
+# The unit zeros and the unit maximizers of `r`
 
-The zero and maximum classification from the complex Albert normal form
-(Yokota's diagonal form, `QuantumLoops.Measure.quoted_a`) and the formula `eq:triangle:rdiag` (`QuantumLoops.Measure.r_normal`).
-Every unit vector is `ζ g (diag(l₁, l₂, l₃), 0, 0)` with `|ζ| = 1`, `g` in compact `E₆` and
-`lᵢ ≥ 0`, `l₁² + l₂² + l₃² = 1`; the three statements reduce to elementary facts about the point
+This file proves `thm:plane` (a) and (c), the stabilizer of `e₀` and the overlap bound, from
+Yokota's diagonal normal form (`thm:diagonal`, `QuantumLoops.Measure.quoted_a`) and the formula
+`eq:triangle:rdiag` (`QuantumLoops.Measure.r_normal`). Every unit vector is
+`ζ g (diag(l₁, l₂, l₃), 0, 0)` with `|ζ| = 1`, `g` in compact `E₆` and `lᵢ ≥ 0`,
+`l₁² + l₂² + l₃² = 1`; the three statements reduce to elementary facts about the point
 `(l₁², l₂², l₃²)` of the simplex.
 
 ## Main results
 
-* `Triangle.isCoherent_iff`, `isCoherent_iff_sharpMap`, `Measure.Null.isCoherent_iff_orbit_E11` (the zero and maximum classification):
-  a unit vector is coherent iff `q(x) = 0`, iff `x^# = 0`, iff it lies in the orbit of
-  `(E₁₁, 0, 0)` under compact `E₆` and the phases.
-* `rDet_le` and `rDet_eq_iff_orbit_e0` (the zero and maximum classification): `r ≤ 2/15` on unit vectors, with
+* `Triangle.isCoherent_iff`, `isCoherent_iff_sharpMap`, `Measure.Null.isCoherent_iff_orbit_E11`
+  (`thm:plane` (a)): a unit vector is a zero of `r` (`IsCoherent`) iff `q(x) = 0`, iff `x^# = 0`,
+  iff it lies in the orbit of `(E₁₁, 0, 0)` under compact `E₆` and the phases.
+* `rDet_le` and `rDet_eq_iff_orbit_e0` (`thm:plane` (c)): `r ≤ 2/15` on unit vectors, with
   equality exactly on the orbit of `e₀`.
 * The coordinate map `albertC` of the statement file is `QuantumLoops.Measure.albertCoord` (an
   abbreviation), so the Albert-coordinate lemmas apply to it directly.
-* `stab_e0_jordanAut` (the zero and maximum classification, vector stabilizer): through `albertC`, the stabilizer of
+* `stab_e0_jordanAut` (vector stabilizer): through `albertC`, the stabilizer of
   `e₀` in compact `E₆` is the group of Jordan automorphisms of the Albert algebra (compact `F₄`).
-* `ray_stab_e0`, `phase_unique_of_stab_e0` (the zero and maximum classification, ray stabilizer): an element of
+* `ray_stab_e0`, `phase_unique_of_stab_e0` (ray stabilizer): an element of
   compact `E₆` times a phase that fixes the ray `[e₀]` is a phase times an element fixing `e₀`,
   the phase being unique; so the ray stabilizer is compact `F₄ × U(1)`.
-* `exists_overlap_ge` and `overlap_le_iff` (the zero and maximum classification): every unit vector has squared
-  overlap at least `1/3` with some coherent state, and all its squared overlaps are at most `1/3`
-  exactly when `r(x) = 2/15`.
+* `exists_overlap_ge` and `overlap_le_iff`: every unit vector has squared
+  overlap `|⟪c, x⟫|²` at least `1/3` with some unit zero `c`, and all its squared overlaps are at
+  most `1/3` exactly when `r(x) = 2/15`.
 
 ## References
 
@@ -98,20 +99,20 @@ theorem inner_smul_map {ζ : ℂ} (hζ : ‖ζ‖ = 1) (g : Space 3 3 ≃ₗᵢ[
   rw [inner_smul_left, inner_smul_right, g.inner_map_map, ← mul_assoc, Complex.conj_mul', hζ]
   simp
 
-/-- A phase times an element of compact `E₆` carries coherent states to coherent states. -/
+/-- A phase times an element of compact `E₆` carries unit zeros of `r` to unit zeros. -/
 theorem isCoherent_smul_map {ζ : ℂ} (hζ : ‖ζ‖ = 1) {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3}
     (hg : g ∈ compactE6) {c : Space 3 3} (hc : IsCoherent c) : IsCoherent (ζ • g c) := by
   rw [Triangle.isCoherent_iff] at hc ⊢
   refine ⟨by rw [norm_smul_map hζ, hc.1], ?_⟩
   rw [← norm_eq_zero, norm_qMap_smul_map hζ hg, hc.2, norm_zero]
 
-/-- Each `(Eᵢᵢ, 0, 0)` is a coherent state. -/
+/-- Each `(Eᵢᵢ, 0, 0)` is a unit zero of `r`. -/
 theorem isCoherent_unitEl (i : Fin 3) : IsCoherent (unitEl i) := by
   obtain ⟨F, hF, -, hFE⟩ := exists_map_E11 i
   have h := isCoherent_smul_map (ζ := 1) (by simp) hF Measure.isCoherent_E11
   rwa [one_smul, hFE] at h
 
-/-- The normal form the Albert normal forms at a unit vector: `x = ζ g (diag l, 0, 0)` with `|ζ| = 1`,
+/-- The normal form `thm:diagonal` at a unit vector: `x = ζ g (diag l, 0, 0)` with `|ζ| = 1`,
 `g` in compact `E₆`, `lᵢ ≥ 0` and `l₁² + l₂² + l₃² = 1`. -/
 theorem exists_normal_unit {x : Space 3 3} (hx : ‖x‖ = 1) :
     ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, g ∈ compactE6 ∧
@@ -122,21 +123,21 @@ theorem exists_normal_unit {x : Space 3 3} (hx : ‖x‖ = 1) :
   rw [← norm_sq_diagState, ← norm_smul_map hζ g, ← hxl', hx, one_pow]
 
 /-- An element of compact `E₆` fixing `e₀` commutes with `τ` and preserves the Jordan product
-(the sharp map formulas(e), through `g 𝟏 = 𝟏`). -/
+(`sharp_e`, through `g 𝟏 = 𝟏`). -/
 theorem stab_e0_commute : ∀ g ∈ compactE6, g e0 = e0 →
     (∀ x, g (tauMap x) = tauMap (g x)) ∧ ∀ x y, g (jmul x y) = jmul (g x) (g y) := by
   intro g hg he
   have h := sharp_e_fix hg (map_one_of_map_e0 he)
   exact ⟨h.1, h.2.2.2⟩
 
-/-! ## Part (a): the coherent states -/
+/-! ## Part (a): the unit zeros -/
 
-/-- **the zero and maximum classification**, in terms of the sharp map: a vector is coherent iff it is a unit vector
+/-- **`thm:plane` (a)**, in terms of the sharp map: `IsCoherent x` holds iff `x` is a unit vector
 with `x^# = 0` (the rank-one condition of the complexified Albert algebra). -/
 theorem isCoherent_iff_sharpMap (x : Space 3 3) : IsCoherent x ↔ ‖x‖ = 1 ∧ sharpMap x = 0 := by
   rw [Triangle.isCoherent_iff, sharpMap_eq_zero_iff]
 
-/-- **the zero and maximum classification**, second equivalence: a vector is coherent iff it lies in the orbit of
+/-- **`thm:plane` (a)**, second equivalence: `IsCoherent x` holds iff `x` lies in the orbit of
 `(E₁₁, 0, 0)` under compact `E₆` and the phases. -/
 theorem isCoherent_iff_orbit_E11 (x : Space 3 3) :
     IsCoherent x ↔ ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, x = ζ • g E11 := by
@@ -176,7 +177,7 @@ theorem isCoherent_iff_orbit_E11 (x : Space 3 3) :
 
 /-! ## Part (b): the maximum of `r` and the stabilizers -/
 
-/-- **the zero and maximum classification**, bound: `r(x) ≤ 2/15` for every unit vector `x`. -/
+/-- **`thm:plane` (c)**, bound: `r(x) ≤ 2/15` for every unit vector `x`. -/
 theorem rDet_le {x : Space 3 3} (hx : ‖x‖ = 1) : rDet x ≤ 2 / 15 := by
   obtain ⟨ζ, hζ, g, hg, l, -, hl1, hxl⟩ := exists_normal_unit hx
   rw [(r_normal hx hζ hg l hxl).2]
@@ -185,7 +186,7 @@ theorem rDet_le {x : Space 3 3} (hx : ‖x‖ = 1) : rDet x ≤ 2 / 15 := by
   nlinarith [sq_nonneg (l 0 ^ 2 - l 1 ^ 2), sq_nonneg (l 1 ^ 2 - l 2 ^ 2),
     sq_nonneg (l 0 ^ 2 - l 2 ^ 2)]
 
-/-- **the zero and maximum classification**, maximizers: a unit vector attains `r(x) = 2/15` exactly on the orbit
+/-- **`thm:plane` (c)**, maximizers: a unit vector attains `r(x) = 2/15` exactly on the orbit
 of `e₀` under compact `E₆` and the phases. -/
 theorem rDet_eq_iff_orbit_e0 {x : Space 3 3} (hx : ‖x‖ = 1) :
     rDet x = 2 / 15 ↔ ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, x = ζ • g e0 := by
@@ -221,7 +222,7 @@ theorem rDet_eq_iff_orbit_e0 {x : Space 3 3} (hx : ‖x‖ = 1) :
     rw [h4]
     norm_num
 
-/-- **the zero and maximum classification**, vector stabilizer, first direction (the real Albert coordinate map): an element of
+/-- **Vector stabilizer of `e₀`** (`theorem_B_null`), first direction: an element of
 compact `E₆` fixing `e₀` restricts through `albertC` to a Jordan automorphism of the Albert
 algebra. -/
 theorem stab_e0_jordanAut :
@@ -229,7 +230,7 @@ theorem stab_e0_jordanAut :
       (∀ a b, f (jordanMul a b) = jordanMul (f a) (f b)) ∧ ∀ y, g (albertC y) = albertC (f y) := by
   exact fun g hg he => (stab_e0_commute g hg he).elim fun hτ hm => exists_jordanAut_of_commute g hτ hm
 
-/-- **the zero and maximum classification**, vector stabilizer, second direction (the real Albert coordinate map): every Jordan
+/-- **Vector stabilizer of `e₀`** (`theorem_B_null`), second direction: every Jordan
 automorphism of the Albert algebra extends through `albertC` to a unique element of compact `E₆`
 fixing `e₀`. -/
 theorem jordanAut_extends_albertC :
@@ -238,8 +239,8 @@ theorem jordanAut_extends_albertC :
         g ∈ compactE6 ∧ g e0 = e0 ∧ ∀ y, g (albertC y) = albertC (f y) := by
   exact jordanAut_extends
 
-/-- **the zero and maximum classification**, ray stabilizer: if a phase times an element of compact `E₆` carries
-`e₀` into its ray, it equals another phase times an element of compact `E₆` fixing `e₀`. -/
+/-- **Ray stabilizer of `e₀`** (`theorem_B_null`): if a phase times an element of compact `E₆`
+carries `e₀` into its ray, it equals another phase times an element of compact `E₆` fixing `e₀`. -/
 theorem ray_stab_e0 :
     ∀ ζ : ℂ, ‖ζ‖ = 1 → ∀ g ∈ compactE6, (∃ c : ℂ, ζ • g e0 = c • e0) →
       ∃ ζ' : ℂ, ‖ζ'‖ = 1 ∧ ∃ h ∈ compactE6, h e0 = e0 ∧ ∀ x, ζ • g x = ζ' • h x := by
@@ -273,8 +274,8 @@ theorem ray_stab_e0 :
   · intro x
     rw [LinearIsometryEquiv.trans_apply, hS, smul_smul, mul_assoc, mul_inv_cancel₀ hω0, mul_one]
 
-/-- **the zero and maximum classification**, uniqueness of the phase: if `ζ h = ζ' h'` with `h`, `h'` fixing `e₀`,
-then `ζ = ζ'`; so the ray stabilizer is a direct product `F₄ × U(1)`. -/
+/-- **Ray stabilizer of `e₀`** (`theorem_B_null`), uniqueness of the phase: if `ζ h = ζ' h'` with
+`h`, `h'` fixing `e₀`, then `ζ = ζ'`; so the ray stabilizer is a direct product `F₄ × U(1)`. -/
 theorem phase_unique_of_stab_e0 :
     ∀ (ζ ζ' : ℂ) (h h' : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3), ‖ζ‖ = 1 → ‖ζ'‖ = 1 → h ∈ compactE6 →
       h' ∈ compactE6 → h e0 = e0 → h' e0 = e0 → (∀ x, ζ • h x = ζ' • h' x) → ζ = ζ' := by
@@ -284,10 +285,10 @@ theorem phase_unique_of_stab_e0 :
   have he0 : e0 ≠ 0 := fun h0 => by simpa [h0] using norm_e0
   exact smul_left_injective ℂ he0 hx0
 
-/-! ## Part (c): overlaps with coherent states -/
+/-! ## Part (c): overlaps with unit zeros -/
 
-/-- **the zero and maximum classification**, lower bound: every unit vector has squared overlap at least `1/3` with
-some coherent state. -/
+/-- **Overlaps with unit zeros** (`theorem_B_null`), lower bound: every unit vector has squared
+overlap at least `1/3` with some unit zero of `r`. -/
 theorem exists_overlap_ge {x : Space 3 3} (hx : ‖x‖ = 1) :
     ∃ c, IsCoherent c ∧ 1 / 3 ≤ ‖⟪c, x⟫_ℂ‖ ^ 2 := by
   obtain ⟨ζ, hζ, g, hg, l, -, hl1, hxl⟩ := exists_normal_unit hx
@@ -300,14 +301,14 @@ theorem exists_overlap_ge {x : Space 3 3} (hx : ‖x‖ = 1) :
   refine ⟨ζ • g (unitEl i), isCoherent_smul_map hζ hg (isCoherent_unitEl i), ?_⟩
   rwa [hxl, inner_smul_map hζ, inner_unitEl_diagState, Complex.norm_real, Real.norm_eq_abs, sq_abs]
 
-/-- **the zero and maximum classification**, equality case: all squared overlaps of a unit vector with coherent
-states are at most `1/3` exactly when `r(x) = 2/15`. -/
+/-- **Overlaps with unit zeros** (`theorem_B_null`), equality case: all squared overlaps of a unit
+vector with unit zeros of `r` are at most `1/3` exactly when `r(x) = 2/15`. -/
 theorem overlap_le_iff {x : Space 3 3} (hx : ‖x‖ = 1) :
     (∀ c, IsCoherent c → ‖⟪c, x⟫_ℂ‖ ^ 2 ≤ 1 / 3) ↔ rDet x = 2 / 15 := by
   constructor
   · intro h
     obtain ⟨ζ, hζ, g, hg, l, -, hl1, hxl⟩ := exists_normal_unit hx
-    -- the overlaps with the coherent states `ζ g (Eᵢᵢ, 0, 0)` are the `lᵢ`
+    -- the overlaps with the unit zeros `ζ g (Eᵢᵢ, 0, 0)` are the `lᵢ`
     have hi : ∀ i, l i ^ 2 ≤ 1 / 3 := fun i => by
       have h' := h _ (isCoherent_smul_map hζ hg (isCoherent_unitEl i))
       rwa [hxl, inner_smul_map hζ, inner_unitEl_diagState, Complex.norm_real, Real.norm_eq_abs,

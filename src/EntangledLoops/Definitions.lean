@@ -18,18 +18,23 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 One maximally entangled pair is in coherent superposition over the links of a consistently oriented loop
 of `m` sites with `d` levels each. Link `ℓ` runs from site `ℓ` to site `ℓ + 1` cyclically.
-The state space is `H = M_d(ℂ)^m`, the
+The Hilbert space is `H = M_d(ℂ)^m`, the
 `m`-tuples of complex `d × d` matrices, in coordinates (`Space m d`). Frames `g ∈ SU(d)^m` give
-the reference state `ψ₀(g)` with blocks `U_ℓ U_{ℓ+1}†`, normalized; the reversed loop `ψᵢ(g)`
-changes the sign of block `i`. A `k`-copy test is an operator `0 ≤ E ≤ 1` on `Symᵏ H`; it is
-unambiguous if it annihilates every `ψ₀(g)^{⊗k}`, and its power is the infimum of the detection
-probabilities on reversed loops. `pStar m d k` is the best power.
+the reference state `ψ₀(g)`, with blocks `U_ℓ U_{ℓ+1}†`, normalized; the reversed state
+`revState i g` changes the sign of block `i`. A `k`-copy test is an operator `0 ≤ E ≤ 1` on
+`Symᵏ H`; it is unambiguous if it annihilates every `ψ₀(g)^{⊗k}`, and its power is the infimum of
+the detection probabilities on reversed states. `pStar m d k` is the optimal power.
 
-Conventions. Links are indexed by `Fin m` (`0, …, m-1`), with numbering starting at zero. Tests are
-operators on the full coordinate space of `k` copies with `0 ≤ E ≤ symProj` (the zero extension
-of a test on `Symᵏ H`). `⟪·,·⟫` is conjugate-linear in the first slot. The projectors `Π₂₇`,
-`Π₈`, `Π₁₀`, `Π₁₁` are the orthogonal projectors onto the spans of the vectors representing their
-quadratic forms (`formProj`). The objects attached to a unit maximizer `e` (`τ_e`, `x^{#_e}`,
+Conventions. Links are indexed by `Fin m` (`0, …, m-1`), with numbering starting at zero. In
+the comments of the library `ψ₁, …, ψ_m` are the reversals of links `1, …, m`; link number `i + 1`
+has Lean index `i`.
+In the comments a triangle is a loop with three links and a square a loop with four. Where `d` is not
+given, `d = 3` for the triangle and `d = 2` for the square; the paper speaks of three qutrit blocks and
+four qubit blocks.
+Tests are operators on the full coordinate space of `k` copies with `0 ≤ E ≤ symProj` (the zero
+extension of a test on `Symᵏ H`). `⟪·,·⟫` is conjugate-linear in the first slot. The projectors
+`Π₂₇`, `Π₈`, `Π₁₀`, `Π₁₁` are the orthogonal projectors onto the spans of the vectors representing
+their quadratic forms (`formProj`). The objects attached to a unit maximizer `e` (`τ_e`, `x^{#_e}`,
 `F_e`) are defined by explicit formulas whose pairing laws are clauses of `theorem_B_real`.
 
 The definitions below carry the same names and the same text as those of
@@ -101,11 +106,11 @@ abbrev Frames (m d : ℕ) := Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ
 def link {m d : ℕ} (g : Frames m d) (l : Fin m) : Matrix (Fin d) (Fin d) ℂ :=
   (g l : Matrix (Fin d) (Fin d) ℂ) * star (g (finRotate m l) : Matrix (Fin d) (Fin d) ℂ)
 
-/-- The reference state `ψ₀(g) = (U₁U₂†, …, U_mU₁†)/√(md)`. -/
+/-- The reference state of the paper, `ψ₀(g) = (U₁U₂†, …, U_mU₁†)/√(md)`. -/
 def refState {m d : ℕ} (g : Frames m d) : Space m d :=
   ((Real.sqrt (m * d) : ℂ)⁻¹) • ofBlocks (link g)
 
-/-- The reversed loop `ψᵢ(g)`: the reference state with the sign of block `i` changed. -/
+/-- The reversed state: the reference state `ψ₀(g)` with the sign of block `i` changed. -/
 def revState {m d : ℕ} (i : Fin m) (g : Frames m d) : Space m d :=
   ((Real.sqrt (m * d) : ℂ)⁻¹) • ofBlocks (fun l => if l = i then -link g l else link g l)
 
@@ -117,7 +122,7 @@ def IsUnambiguous {m d k : ℕ} (E : Op m d k) : Prop :=
 def detectionProbability {m d k : ℕ} (E : Op m d k) (x : Space m d) : ℝ :=
   (⟪tpow k x, E (tpow k x)⟫_ℂ).re
 
-/-- Power: the infimum of the detection probability over all reversed loops. -/
+/-- Power: the infimum of the detection probability over all reversed states. -/
 def power {m d k : ℕ} (E : Op m d k) : ℝ :=
   ⨅ g : Frames m d, ⨅ i : Fin m, detectionProbability E (revState i g)
 
@@ -161,28 +166,28 @@ def Ncubic (x : Space 3 3) : ℂ :=
 /-- Compact `E₆`: the unitaries of `ℂ²⁷` preserving `N`. -/
 def compactE6 : Set (Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) := {g | ∀ x, Ncubic (g x) = Ncubic x}
 
-/-- A coherent state of `Π₂₇`: a unit vector that the test annihilates. -/
+/-- A unit zero of the detection probability `r` of `Π₂₇`: a unit vector `Π₂₇` annihilates. -/
 def IsCoherent (x : Space 3 3) : Prop := ‖x‖ = 1 ∧ Pi27 (tpow 2 x) = 0
 
 /-- The detection probability `r(x)` of `Π₂₇`. -/
 def rDet (x : Space 3 3) : ℝ := detectionProbability Pi27 x
 
-/-- The conjugation `τ(X, Y, Z) = (X†, Z†, Y†)`. -/
+/-- The antiunitary map `τ(X, Y, Z) = (X†, Z†, Y†)`. -/
 def tauMap (x : Space 3 3) : Space 3 3 := ofBlocks ![(block x 0)ᴴ, (block x 2)ᴴ, (block x 1)ᴴ]
 
-/-- The sharp map `x^# = Sq(x) = (adj X − YZ, adj Z − XY, adj Y − ZX)`. -/
+/-- The Jordan adjugate (sharp map) `x^# = Sq(x) = (adj X − YZ, adj Z − XY, adj Y − ZX)`. -/
 def sharpMap (x : Space 3 3) : Space 3 3 := ofBlocks ![
   (block x 0).adjugate - block x 1 * block x 2,
   (block x 2).adjugate - block x 0 * block x 1,
   (block x 1).adjugate - block x 2 * block x 0]
 
-/-- The unit `𝟏 = (I, 0, 0)`. -/
+/-- The identity element `𝟏 = (I, 0, 0)`. -/
 def one : Space 3 3 := ofBlocks ![1, 0, 0]
 
 /-- The unit maximizer `e₀ = 𝟏/√3`. -/
 def e0 : Space 3 3 := ((Real.sqrt 3 : ℂ)⁻¹) • one
 
-/-- The coherent state `(E₁₁, 0, 0)`. -/
+/-- The unit zero `(E₁₁, 0, 0)`. -/
 def E11 : Space 3 3 := ofBlocks ![Matrix.single 0 0 1, 0, 0]
 
 /-- The symmetrized product `w ⊙ z = (w ⊗ z + z ⊗ w)/2`. -/
@@ -207,7 +212,7 @@ def oneE (e : Space 3 3) : Space 3 3 := (Real.sqrt 3 : ℂ) • e
 /-- `Tr_e z = ⟪𝟏_e, z⟫`. -/
 def trE (e z : Space 3 3) : ℂ := ⟪oneE e, z⟫_ℂ
 
-/-- The conjugation `τ_e`. Its pairing law is a clause of `theorem_B_real`. -/
+/-- The antiunitary map `τ_e`. Its pairing law is a clause of `theorem_B_real`. -/
 def tauE (e w : Space 3 3) : Space 3 3 :=
   let S := Pi27 (tpow 2 (oneE e))
   star (trE e w) • oneE e -
@@ -281,7 +286,7 @@ abbrev Var11 := Var10 ⊕ Unit
 def forms8 : Var8 → Space 4 2 → ℂ :=
   Sum.elim (fun ij x => pForm x ij.1 ij.2) (fun ij x => rForm x ij.1 ij.2)
 
-/-- The ten forms: the entries of `P` and `R`, `ρ₁`, `ρ₂`. -/
+/-- The ten quadratic forms of the square: the entries of `P` and `R`, `ρ₁`, `ρ₂`. -/
 def forms10 : Var10 → Space 4 2 → ℂ := Sum.elim forms8 ![rho1, rho2]
 
 /-- The eleven forms: the ten and `ρ₀`. -/
@@ -308,11 +313,12 @@ def Gamma0 : MvPolynomial Var11 ℂ :=
 
 /-! ## Holonomy -/
 
-/-- The loop state with arbitrary links `V`, normalized; its holonomy need not be `1`. -/
+/-- The state with special unitary links `V`, normalized; its holonomy need not be `1`. -/
 def loopState {m d : ℕ} (V : Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ) : Space m d :=
   ((Real.sqrt (m * d) : ℂ)⁻¹) • ofBlocks (fun l => (V l : Matrix (Fin d) (Fin d) ℂ))
 
-/-- The Wilson value `Re tr(V₁ ⋯ V_m)/d`. -/
+/-- The normalized real trace `𝒲 = Re tr(V₁ ⋯ V_m)/d` of the holonomy; Wilson's plaquette term is
+`1 − 𝒲`. -/
 def wilson {m d : ℕ} (V : Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ) : ℝ :=
   ((List.ofFn fun l => (V l : Matrix (Fin d) (Fin d) ℂ)).prod.trace).re / d
 
@@ -330,7 +336,7 @@ def octConj (x : Octonion) : Octonion := (star x.1, -x.2)
 /-- The real scalar embedded in the first quaternion of an octonion. -/
 def octScalar (r : ℝ) : Octonion := ((r : Quaternion ℝ), 0)
 
-/-- Real diagonal and upper entries in positions 01, 02, and 12 of an octonionic Hermitian matrix. -/
+/-- Real diagonal and upper entries in positions 01, 02, and 12 of a Hermitian octonionic matrix. -/
 abbrev Hermitian3 := (Fin 3 → ℝ) × (Fin 3 → Octonion)
 /-- The Hermitian matrix reconstructed from its real diagonal and upper entries. -/
 def hermitianMatrix (x : Hermitian3) : Matrix (Fin 3) (Fin 3) Octonion :=
@@ -355,13 +361,13 @@ def jordanTraceLinear : Hermitian3 →ₗ[ℝ] ℝ where
   toFun := jordanTrace
   map_add' _ _ := Finset.sum_add_distrib
   map_smul' r x := by simp [jordanTrace, Finset.mul_sum]
-/-- The real trace-zero subspace of the octonionic Hermitian Jordan algebra. -/
+/-- The real traceless subspace of the Hermitian octonionic Jordan algebra. -/
 def TracelessHermitian3 : Submodule ℝ Hermitian3 := jordanTraceLinear.ker
 
 section CartanForms
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- An octonionic Hermitian trace cube, transported by an isometry for the trace metric. -/
+/-- A Hermitian octonionic trace cube, transported by an isometry for the trace metric. -/
 def AlbertCartanForm (W : V → ℝ) (scale : ℝ) : Prop :=
   ∃ I : V ≃ₗ[ℝ] TracelessHermitian3,
     (∀ x y, ⟪x, y⟫_ℝ = jordanTrace (jordanMul (I x) (I y))) ∧
@@ -386,13 +392,15 @@ def titsBlockA (y : Hermitian3) : Matrix (Fin 3) (Fin 3) ℂ :=
 def titsBlockB (y : Hermitian3) : Matrix (Fin 3) (Fin 3) ℂ :=
   Matrix.of ![titsTail (y.2 2), -titsTail (y.2 1), titsTail (y.2 0)]
 
-/-- The octonionic coordinate map `Hermitian3 → ℂ²⁷`, `y ↦ (A, B, B†)`, real-linear.
-This is the first Tits identification. The Fourier identification in Section 7 is a separate map.
+/-- The octonionic coordinate map `Hermitian3 → ℂ²⁷`, `y ↦ (A, B, B†)`, real linear.
+This is the first Tits identification. The Fourier identification in Section 7 of the paper is
+a separate map.
 For `y` with diagonal `d` and upper
 entries `o₀₁ = y.2 0`, `o₀₂ = y.2 1`, `o₁₂ = y.2 2`, `A = titsBlockA y` is the complex Hermitian
 matrix with diagonal `d` and upper entries `titsHead o₀₁`, `titsHead o₀₂`, `titsHead o₁₂`, and
 `B = titsBlockB y` has rows `titsTail o₁₂`, `−titsTail o₀₂`, `titsTail o₀₁`; no scalar factor.
-These are the compact first Tits coordinates of the native Albert algebra in cartan-cubic-planes
+These are the compact first Tits coordinates of the Albert algebra of Hermitian octonionic
+matrices in cartan-cubic-planes
 (`ThirteenPlanes.nativeToCompactTits`), following Yokota's identification of the first Tits
 construction on `M₃(ℂ)` with the complexified Albert algebra (Yokota, *Exceptional Lie groups*,
 2009, §2.12; McCrimmon 1969, Sect. 5). -/
@@ -410,7 +418,10 @@ def albertC : Hermitian3 →ₗ[ℝ] Space 3 3 where
 
 namespace Observation
 
-/-! ### Measurements on the triangle and real directions at a maximizer -/
+/-! ### Measurements on the triangle and real directions at a maximizer
+
+At a unit maximizer `a`, `directions a` is the space `L_a` of real directions of the paper and
+`contrast a` is its cubic `F_a`. -/
 
 def Rplus (a v : Space 3 3) : ℝ :=
   rDet ((Real.sqrt 3 : ℂ)⁻¹ • (a + (Real.sqrt 2 : ℂ) • v))
@@ -482,7 +493,7 @@ def compressed (ι : Space 4 2 →ₗᵢ[ℂ] Space 3 3) : Op 4 2 2 :=
   symProj 4 2 2 ∘L (ContinuousLinearMap.adjoint (tensorSquare ι) ∘L Pi27 ∘L tensorSquare ι) ∘L
     symProj 4 2 2
 
-/-- The symmetric square of the sixteen-dimensional state space. -/
+/-- The symmetric square of the sixteen-dimensional Hilbert space. -/
 abbrev S := ↥(symSub 4 2 2)
 
 /-- The endomorphism on the symmetric square represented by an ambient operator. -/

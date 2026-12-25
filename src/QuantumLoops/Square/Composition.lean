@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Square.Spinors
 
 /-!
-# The complex octonions as a composition algebra and their real form
+# The complexified octonions as a composition algebra and their real form
 
 On `𝕆_ℂ = M₂(ℂ) ⊕ M₂(ℂ)` with the Cayley–Dickson product
 `(a, b)(c, d) = (ac − adj d · b, da + b · adj c)` and norm `ν(a, b) = det a + det b`, the pair `(I, 0)`
@@ -17,7 +17,7 @@ form `ν` is half the squared Frobenius norm.
 
 * `octCMul_one_left`, `octCMul_one_right`: `(I, 0)` is the identity.
 * `octCPolar_nondegenerate`: the polar form of `ν` is nondegenerate.
-* `octC_composition`: unit, nondegeneracy and multiplicativity together.
+* `octC_composition`: identity element, nondegeneracy and multiplicativity together.
 * `isRealQuat_iff_exists_smul_specialUnitary`: `ℍ = ℝ · SU(2)`, with `ℍ` described by entries as the
   matrices `[[α, β], [−β̄, ᾱ]]` (`IsRealQuat`).
 * `adjugate_eq_star_of_isRealQuat`: on `ℍ` the adjugate is the conjugate transpose, the quaternion
@@ -28,7 +28,7 @@ form `ν` is half the squared Frobenius norm.
 * `exists_unique_isRealQuat_add_I_smul`: `M₂(ℂ) = ℍ ⊕ i ℍ`, so the pairs of real quaternions are a
   real form of `𝕆_ℂ`.
 
-The paper extends multiplicativity from real to complex octonions by polynomiality.
+The paper extends multiplicativity from real to complexified octonions by polynomiality.
 The identity `octCNorm_mul` follows by expanding the doubling formula.
 
 ## References
@@ -90,7 +90,8 @@ theorem octCPolar_nondegenerate (s : OctC) (h : ∀ t, octCPolar s t = 0) : s = 
     | linear_combination -a11 | linear_combination -b00 | linear_combination -b01
     | linear_combination -b10
 
-/-- The complex octonion algebra has identity `(I, 0)` and nondegenerate multiplicative norm `ν`. -/
+/-- The algebra of complexified octonions has identity `(I, 0)` and nondegenerate multiplicative
+norm `ν`. -/
 theorem octC_composition :
     (∀ s, octCMul octCOne s = s ∧ octCMul s octCOne = s) ∧
       (∀ s, (∀ t, octCPolar s t = 0) → s = 0) ∧

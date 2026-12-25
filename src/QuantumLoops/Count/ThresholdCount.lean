@@ -13,8 +13,8 @@ power of an unambiguous test of `k` copies forces one of
 * `d` odd and `k ≥ d`;
 * `g > 1`, `j` odd and `k ≥ (m − m/g) j`.
 
-The proof is the integer arithmetic of the counting lemma (`QuantumLoops.Count.count_centre`,
-The central character degree count): two link-count vectors `n, n'` of `k` copies whose differences
+The proof is the integer arithmetic of the counting lemma (`QuantumLoops.Count.count_centre`):
+two link-count vectors `n, n'` of `k` copies whose differences
 `w = n − n'` are all congruent modulo `d`, with `w_i` odd. Write `c ∈ [0, d)` for the common
 residue. The sum of `w` vanishes, so `d ∣ m c`, hence `j ∣ c`, and `j` is odd since `w_i` is.
 If `c = 0`, then `w_i` is a nonzero multiple of `d`, `d` is odd and `k ≥ |w_i| ≥ d`. If `c > 0`,
@@ -210,7 +210,7 @@ theorem count_threshold_bound {m d k : ℕ} (hd : 0 < d) (w : Fin m → ℤ) (hs
 end Threshold
 
 /-- Positive power on the loop gives two link-count vectors of `k` copies whose differences are
-all congruent modulo `d`, one of them odd (the central character degree count). -/
+all congruent modulo `d`, one of them odd (`count_centre`). -/
 theorem exists_count_of_pStar_pos {m d k : ℕ} (hd : 0 < d) (h : 0 < pStar m d k) :
     ∃ (n n' : Fin m → ℕ) (i : Fin m), ∑ l, n l = k ∧ ∑ l, n' l = k ∧
       (∀ l l' : Fin m, ((n l : ℤ) - n' l) ≡ ((n l' : ℤ) - n' l') [ZMOD d]) ∧

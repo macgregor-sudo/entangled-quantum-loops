@@ -10,23 +10,26 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
-# The conjugation, the sharp map and the trace form on `ℂ²⁷`
+# The antiunitary map `τ`, the sharp map and the trace form on `ℂ²⁷`
 
-The triangle algebra and overlap identities. On `ℂ²⁷ = M₃(ℂ)³` the
-definitions give the conjugation `τ(X, Y, Z) = (X†, Z†, Y†)` (`tauMap`), the sharp map
-`x^# = (adj X − YZ, adj Z − XY, adj Y − ZX)` (`sharpMap`), the unit `𝟏 = (I, 0, 0)` (`one`) and the
-cubic `N = det X + det Y + det Z − tr(XYZ)` (`Ncubic`). The mixed term of the sharp map determines the trace pairing.
+This file proves the identities of the Albert algebra on `ℂ²⁷` and the bound for overlaps. On
+`ℂ²⁷ = M₃(ℂ)³` the definitions give the antiunitary map `τ(X, Y, Z) = (X†, Z†, Y†)` (`tauMap`), the
+sharp map (the Jordan adjugate of the paper) `x^# = (adj X − YZ, adj Z − XY, adj Y − ZX)`
+(`sharpMap`), the identity element `𝟏 = (I, 0, 0)` (`one`) and the cubic
+`N = det X + det Y + det Z − tr(XYZ)` (`Ncubic`). The mixed term of the sharp map determines the
+trace form.
 
 ## Main results
 
 * `tauMap` is an antiunitary involution fixing `one`, `e0`, `E11`; the pairing `⟪τ w, z⟫` is
   complex bilinear and symmetric, equal to `tr(W₀Z₀) + tr(W₂Z₁) + tr(W₁Z₂)`
   (`inner_tauMap_eq_trace`, `tau_pairing_symm`); `J = {x : τx = x}` is described by blocks (`J_eq`)
-  (the recovered Jordan product).
+  with `X` Hermitian and `Z = Y†`.
 * `sharpMap` is `qMap` followed by the exchange of blocks 1 and 2 (`sharpMap_eq_swap_qMap`).
-* `jmul x x = jsq x`, and `J` is closed under `jmul` (the Jordan square formula).
+* `jmul x x = jsq x` (`jmul_self`), and `J` is closed under `jmul`.
 * The sharp map formulas (a)–(e): `sharp_a` … `sharp_e`.
-* `eq:prep:overlap`: a coherent state `c` has `|⟨e₀, c⟩|² = |Tr c|²/3 ≤ 1/3` (`overlap_e0`).
+* `eq:prep:overlap`: a unit zero `c` of `r` (`IsCoherent`) has `|⟨e₀, c⟩|² = |Tr c|²/3 ≤ 1/3`
+  (`overlap_e0`).
 
 ## The projector and the overlap
 
@@ -70,7 +73,7 @@ theorem inner_eq_trace3 (x y : Space 3 3) :
       ((block x 2)ᴴ * block y 2).trace := by
   rw [Core.inner_eq_sum_trace, Fin.sum_univ_three]
 
-/-! ## The conjugation `τ` (the recovered Jordan product) -/
+/-! ## The antiunitary map `τ` -/
 
 /-- Block 0 of `τx` is `X†`. -/
 @[simp] theorem block_tauMap_zero (x : Space 3 3) : block (tauMap x) 0 = (block x 0)ᴴ := rfl
@@ -118,7 +121,7 @@ theorem norm_tauMap (x : Space 3 3) : ‖tauMap x‖ = ‖x‖ := by
   have h' : ‖tauMap x‖ ^ 2 = ‖x‖ ^ 2 := by exact_mod_cast h
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h'
 
-/-- `τ` fixes the unit `𝟏`. -/
+/-- `τ` fixes the identity element `𝟏`. -/
 theorem tauMap_one : tauMap one = one := by
   apply Core.ext_block; intro l; fin_cases l <;> simp [one]
 
@@ -132,7 +135,7 @@ theorem tauMap_e0 : tauMap e0 = e0 := by
 theorem tauMap_E11 : tauMap E11 = E11 := by
   apply Core.ext_block; intro l; fin_cases l <;> simp [E11]
 
-/-- The recovered Jordan product: the pairing `⟪τ w, z⟫ = tr(W₀Z₀) + tr(W₂Z₁) + tr(W₁Z₂)` (blocks indexed from `0`). -/
+/-- The pairing `⟪τ w, z⟫ = tr(W₀Z₀) + tr(W₂Z₁) + tr(W₁Z₂)` (blocks indexed from `0`). -/
 theorem inner_tauMap_eq_trace (w z : Space 3 3) :
     ⟪tauMap w, z⟫_ℂ = (block w 0 * block z 0).trace + (block w 2 * block z 1).trace +
       (block w 1 * block z 2).trace := by
@@ -140,7 +143,7 @@ theorem inner_tauMap_eq_trace (w z : Space 3 3) :
   simp only [block_tauMap_zero, block_tauMap_one, block_tauMap_two,
     Matrix.conjTranspose_conjTranspose]
 
-/-- The recovered Jordan product: the pairing `⟪τ w, z⟫` is symmetric. -/
+/-- The pairing `⟪τ w, z⟫` is symmetric. -/
 theorem tau_pairing_symm (w z : Space 3 3) : ⟪tauMap w, z⟫_ℂ = ⟪tauMap z, w⟫_ℂ := by
   rw [inner_tauMap_eq_trace, inner_tauMap_eq_trace, Matrix.trace_mul_comm (block w 0),
     Matrix.trace_mul_comm (block w 2), Matrix.trace_mul_comm (block w 1)]
@@ -156,7 +159,7 @@ theorem tau_pairing_add_left (w w' z : Space 3 3) :
     ⟪tauMap (w + w'), z⟫_ℂ = ⟪tauMap w, z⟫_ℂ + ⟪tauMap w', z⟫_ℂ := by
   rw [tauMap_add, inner_add_left]
 
-/-- The recovered Jordan product: the fixed space `J = {(X, Y, Y†) : X = X†}`. -/
+/-- The fixed space `J = {(X, Y, Y†) : X = X†}`. -/
 theorem J_eq : Jset = {x | (block x 0)ᴴ = block x 0 ∧ block x 2 = (block x 1)ᴴ} := by
   ext x
   simp only [Jset, Set.mem_ofPred_eq]
@@ -290,7 +293,7 @@ theorem inner_E11_self : ⟪E11, E11⟫_ℂ = 1 := by
   rw [inner_self_eq_norm_sq_to_K, norm_E11]
   simp
 
-/-- `(E₁₁, 0, 0)` is a coherent state of `Π₂₇`. -/
+/-- `(E₁₁, 0, 0)` is a unit zero of `r`. -/
 theorem isCoherent_E11 : IsCoherent E11 :=
   (Triangle.isCoherent_iff E11).2 ⟨norm_E11, Measure.qMap_E11⟩
 
@@ -362,7 +365,7 @@ theorem tau_pairing_eq_tr_sharpPol (w z : Space 3 3) :
     Fin.sum_univ_three]
   ring
 
-/-! ## The Jordan square (the Jordan square formula) -/
+/-! ## The Jordan square -/
 
 /-- The Jordan square is quadratic. -/
 theorem jsq_smul (c : ℂ) (x : Space 3 3) : jsq (c • x) = c ^ 2 • jsq x := by
@@ -815,7 +818,7 @@ theorem pi27_tpow_one : Pi27 (tpow 2 one) = (2 / 5 : ℂ) • Qadj one := by
 
 /-! ## The sharp map formulas -/
 
-/-- The sharp map formulas: the derivative of `N` along `z` is `⟪τ x^#, z⟫`, and `3 N(x) = ⟪τ x^#, x⟫`
+/-- The derivative of `N` along `z` is `⟪τ x^#, z⟫`, and `3 N(x) = ⟪τ x^#, x⟫`
 (Euler's identity). -/
 theorem sharp_a (x z : Space 3 3) :
     HasDerivAt (fun s : ℂ => Ncubic (x + s • z)) ⟪tauMap (sharpMap x), z⟫_ℂ 0 ∧
@@ -841,7 +844,7 @@ theorem sharp_a (x z : Space 3 3) :
     rw [one_smul, ← two_smul ℂ x, Ncubic_smul] at h
     linear_combination h / 2
 
-/-- The sharp map formulas: `𝟏 ♯ w = Tr(w) 𝟏 − w`, `Tr(x^#) = (Tr(x)² − ⟪τx, x⟫)/2` and
+/-- `𝟏 ♯ w = Tr(w) 𝟏 − w`, `Tr(x^#) = (Tr(x)² − ⟪τx, x⟫)/2` and
 `(τx)^# = τ(x^#)`. -/
 theorem sharp_b (w x : Space 3 3) :
     sharpPol one w = trUnit w • one - w ∧
@@ -849,7 +852,7 @@ theorem sharp_b (w x : Space 3 3) :
       sharpMap (tauMap x) = tauMap (sharpMap x) :=
   ⟨sharpPol_one_left w, trUnit_sharpMap x, sharpMap_tauMap x⟩
 
-/-- The sharp map formulas: `⟪τw, z⟫ = Tr(w) Tr(z) − Tr(w ♯ z) = Tr(w) Tr(z) − 5 ⟪𝟏 ⊗ 𝟏, Π₂₇(w ⊙ z)⟫`. -/
+/-- `⟪τw, z⟫ = Tr(w) Tr(z) − Tr(w ♯ z) = Tr(w) Tr(z) − 5 ⟪𝟏 ⊗ 𝟏, Π₂₇(w ⊙ z)⟫`. -/
 theorem sharp_c (w z : Space 3 3) :
     ⟪tauMap w, z⟫_ℂ = trUnit w * trUnit z - trUnit (sharpPol w z) ∧
       ⟪tauMap w, z⟫_ℂ = trUnit w * trUnit z - 5 * ⟪tpow 2 one, Pi27 (symTensor w z)⟫_ℂ := by
@@ -862,7 +865,7 @@ theorem sharp_c (w z : Space 3 3) :
   rw [h, trUnit_qPolar]
   ring
 
-/-- The sharp map formulas: if `q(x) = 0` then `Tr(x)² = ⟪τx, x⟫`, so `|Tr x| ≤ |x|`. -/
+/-- If `q(x) = 0` then `Tr(x)² = ⟪τx, x⟫`, so `|Tr x| ≤ |x|`. -/
 theorem sharp_d {x : Space 3 3} (hx : qMap x = 0) :
     trUnit x ^ 2 = ⟪tauMap x, x⟫_ℂ ∧ ‖trUnit x‖ ≤ ‖x‖ := by
   have hs : sharpMap x = 0 := (sharpMap_eq_zero_iff x).2 hx
@@ -876,7 +879,7 @@ theorem sharp_d {x : Space 3 3} (hx : qMap x = 0) :
       _ = ‖x‖ ^ 2 := by rw [norm_tauMap, sq]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hle
 
-/-- The sharp map formulas(e), first part: for `g` in compact `E₆`, `(g x)^# = τ g τ (x^#)`. -/
+/-- First part of `sharp_e`: for `g` in compact `E₆`, `(g x)^# = τ g τ (x^#)`. -/
 theorem sharp_e_sharp {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) (x : Space 3 3) :
     sharpMap (g x) = tauMap (g (tauMap (sharpMap x))) := by
   -- differentiate `N(g(x + s z)) = N(x + s z)` at `s = 0`
@@ -901,7 +904,7 @@ theorem sharp_e_sharp {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compa
     exact sub_eq_zero.1 this
   rw [← key, tauMap_tauMap]
 
-/-- The sharp map formulas(e), second part: if moreover `g 𝟏 = 𝟏`, then `gτ = τg`, `(g x)^# = g x^#`,
+/-- Second part of `sharp_e`: if moreover `g 𝟏 = 𝟏`, then `gτ = τg`, `(g x)^# = g x^#`,
 `g` maps `J` onto `J`, and `g` preserves the Jordan product (an automorphism of `(J, ∘)`). -/
 theorem sharp_e_fix {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) (h1 : g one = one) :
     (∀ x, g (tauMap x) = tauMap (g x)) ∧ (∀ x, sharpMap (g x) = g (sharpMap x)) ∧
@@ -948,7 +951,7 @@ theorem sharp_e_fix {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compact
   · intro x y
     simp only [jmul, map_smul, map_sub, hjsq, map_add]
 
-/-- The sharp map formulas(e), both parts. -/
+/-- `sharp_e_sharp` and `sharp_e_fix` together. -/
 theorem sharp_e {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) :
     (∀ x, sharpMap (g x) = tauMap (g (tauMap (sharpMap x)))) ∧
       (g one = one → (∀ x, g (tauMap x) = tauMap (g x)) ∧ (∀ x, sharpMap (g x) = g (sharpMap x)) ∧
@@ -957,7 +960,7 @@ theorem sharp_e {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) 
 
 /-! ## `eq:prep:overlap` -/
 
-/-- `eq:prep:overlap`: every coherent state `c` has `|⟨e₀, c⟩|² = |Tr c|²/3 ≤ 1/3`. -/
+/-- `eq:prep:overlap`: every unit zero `c` of `r` has `|⟨e₀, c⟩|² = |Tr c|²/3 ≤ 1/3`. -/
 theorem overlap_e0 {c : Space 3 3} (hc : IsCoherent c) :
     ‖⟪e0, c⟫_ℂ‖ ^ 2 = ‖trUnit c‖ ^ 2 / 3 ∧ ‖trUnit c‖ ^ 2 / 3 ≤ 1 / 3 := by
   have hq : qMap c = 0 := (Triangle.Pi27_tpow_eq_zero_iff c).1 hc.2

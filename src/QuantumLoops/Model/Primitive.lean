@@ -60,10 +60,10 @@ private theorem toSequential_mul (p q : Hermitian3) :
 private theorem toSequential_trace (p : Hermitian3) :
     AlbertChallenge.albertTrace (toSequential p) = jordanTrace p := rfl
 
-/-- In compact (H_3(mathbb O)), primitive idempotents are exactly the trace-one
-idempotents. The prior Albert package proves primitivity from diagonalization and
-splitting of diagonal idempotents. The coordinate comparison above identifies the
-Jordan products used in its theorem and in the triangle model. -/
+/-- In compact `H₃(𝕆)`, primitive idempotents are exactly the
+idempotents of trace one. The package albert-sequential-measurements proves primitivity from
+diagonalization and splitting of diagonal idempotents. The coordinate comparison above identifies
+the Jordan products used in its theorem and in the triangle model. -/
 theorem primitive_idempotent_iff_trace_one (p : Hermitian3) :
     IsPrimitiveIdempotent p ↔ jordanMul p p = p ∧ jordanTrace p = 1 := by
   have h := (AlbertChallenge.Bridge.isAtom_iff_primitive_bridge (toSequential p)).symm

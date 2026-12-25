@@ -4,10 +4,10 @@ module
 public import QuantumLoops.Measure.Null
 
 /-!
-# The compared theorem on the coherent states and the unit maximizers
+# The compared theorem on the unit zeros and the unit maximizers
 
 Assembles the clauses of the compared theorem `theorem_B_null` of the statement file
-(the zero and maximum classification with real Albert coordinates) from
+(`thm:plane` (a) and (c), the stabilizer of `e₀` and the overlap bound) from
 `QuantumLoops.Measure.Null`.
 
 ## Main result
@@ -24,16 +24,17 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Main
 
-/-- The coherent states and the unit maximizers of `r` (the zero and maximum classification, the real Albert coordinate map).
-(a) A vector is coherent iff it is a unit vector with `q(x) = 0`, iff it is a phase times an element
-of compact `E₆` applied to `(E₁₁, 0, 0)`, iff it is a unit vector with `x^# = 0`. (b) On unit
-vectors `r ≤ 2/15`, with equality exactly on the orbit of `e₀`; `albertC` is an injective real-linear
-map onto `J` sending the unit to `𝟏`, the Jordan product to `∘` and the trace form to `⟪·,·⟫`;
-through it the stabilizer of `e₀` in compact `E₆` is the group of Jordan automorphisms (compact
-`F₄`), each automorphism extending uniquely; a phase times an element of compact `E₆` fixing the
-ray of `e₀` is a phase times an element fixing `e₀`, the phase being unique. (c) Every unit vector
-has squared overlap at least `1/3` with some coherent state, and all its squared overlaps are at
-most `1/3` exactly when `r(x) = 2/15`. -/
+/-- The unit zeros (`IsCoherent`) and the unit maximizers of `r` (`thm:plane` (a) and (c),
+`albert_real_form`).
+(a) A vector satisfies `IsCoherent` iff it is a unit vector with `q(x) = 0`, iff it is a phase times
+an element of compact `E₆` applied to `(E₁₁, 0, 0)`, iff it is a unit vector with `x^# = 0`. (b) On
+unit vectors `r ≤ 2/15`, with equality exactly on the orbit of `e₀`; `albertC` is an injective real
+linear map onto `J` sending the identity to `𝟏`, the Jordan product to `∘` and the trace form to
+`⟪·,·⟫`; through it the stabilizer of `e₀` in compact `E₆` is the group of Jordan automorphisms
+(compact `F₄`), each automorphism extending uniquely; a phase times an element of compact `E₆`
+fixing the ray of `e₀` is a phase times an element fixing `e₀`, the phase being unique. (c) Every
+unit vector has squared overlap `|⟪c, x⟫|²` at least `1/3` with some unit zero `c`, and all its
+squared overlaps are at most `1/3` exactly when `r(x) = 2/15`. -/
 theorem theorem_B_null :
     (∀ x, IsCoherent x ↔ ‖x‖ = 1 ∧ qMap x = 0) ∧
     (∀ x, IsCoherent x ↔ ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, x = ζ • g E11) ∧

@@ -23,14 +23,14 @@ theorem opposite_route (F B : RouteMatrix 2) :
   rw [routeDifference, routeDifference, h, QuantumLoops.Square.SqSpace.adjugate_adjugate_two,
     neg_sub]
 
-/-- Determinant expansion used in the two square route products. -/
+/-- Determinant expansion used in the two product differences of the square. -/
 theorem det_sub_adjugate (F B : RouteMatrix 2) :
     (F - B.adjugate).det = F.det + B.det - (F * B).trace := by
   simp [Matrix.det_fin_two, Matrix.adjugate_fin_two, Matrix.trace_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
-/-- The three listed determinant differences span every zero-sum linear combination of
+/-- The three determinant differences `ρ₀, ρ₁, ρ₂` span every zero-sum linear combination of
 the four link determinants. -/
 theorem square_determinant_basis (c : Fin 4 → ℂ) (hc : ∑ j, c j = 0) (x : Space 4 2) :
     (∑ j, c j * (block x j).det) =
@@ -39,7 +39,7 @@ theorem square_determinant_basis (c : Fin 4 → ℂ) (hc : ∑ j, c j = 0) (x : 
   simp only [Fin.sum_univ_four, rho0, rho1, rho2] at hc ⊢
   linear_combination ((block x 1).det + (block x 3).det) / 2 * hc
 
-/-- The spinor coordinates form a complex-linear bijection, with squared-norm
+/-- The spinor coordinates form a complex linear bijection, with squared-norm
 preservation given by `Square.frob_spinor`. -/
 def spinorLinearEquiv : Space 4 2 ≃ₗ[ℂ] QuantumLoops.Square.OctC × QuantumLoops.Square.OctC :=
   LinearEquiv.ofBijective
@@ -54,7 +54,7 @@ def spinorLinearEquiv : Space 4 2 ≃ₗ[ℂ] QuantumLoops.Square.OctC × Quantu
           Fintype.card_fin, smul_smul, mul_comm] }
     QuantumLoops.Square.spinor_bijective
 
-/-- The square's ten-form detection probability in the norm and product coordinates. -/
+/-- The detection probability of the square test `Π₁₀` in the norm and product coordinates. -/
 theorem square_octonion_probability (x : Space 4 2) :
     let u := QuantumLoops.Square.spinorU x
     let v := QuantumLoops.Square.spinorV x
@@ -86,7 +86,7 @@ theorem square_relation_partial_rho0 :
     MvPolynomial.pderiv (Sum.inr ()) Gamma0 = 0 := by
   simp [Gamma0, MvPolynomial.pderiv_X]
 
-/-- The first derivatives of the unique quadratic relation span the ten distinguished forms. -/
+/-- The first derivatives of the unique quadratic relation span the ten forms. -/
 theorem square_relation_partial_span :
     formSpan (fun v : Var11 => fun x : Space 4 2 =>
       MvPolynomial.eval (fun i => forms11 i x) (MvPolynomial.pderiv v Gamma0)) =

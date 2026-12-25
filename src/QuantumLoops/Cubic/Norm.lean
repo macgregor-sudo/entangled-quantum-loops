@@ -30,8 +30,8 @@ private theorem trace_BABA (A B : Mat3) :
     (B * A * (B * A)).trace = (B * (A * B) * A).trace := by simp only [Matrix.mul_assoc]
     _ = _ := Matrix.trace_mul_cycle _ _ _
 
-/-- `lem:norm`: the Okubo product multiplies the complex quadratic norm on
-traceless three-by-three matrices. -/
+/-- `lem:norm`: the quadratic form `ν` on traceless three-by-three matrices is
+multiplicative for Okubo's product. -/
 theorem nu_okubo (A B : Mat3) (hA : A.trace = 0) (hB : B.trace = 0) :
     nu (okubo A B) = nu A * nu B := by
   let a := (sqrt3 + Complex.I) / 2

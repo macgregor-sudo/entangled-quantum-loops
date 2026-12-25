@@ -8,7 +8,7 @@ public import QuantumLoops.Waves.Identification
 /-!
 # Transport of the compression to an arbitrary zero
 
-The directions found by the four probabilities move by the same unitary as
+The directions of zero excess move by the same unitary as
 the zero. Thus the transported inverse Fourier map is a tangent isometry
 and carries the same compressed operator, irrespective of the chosen symmetry.
 -/
@@ -42,8 +42,8 @@ theorem directions_map (u : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
   simp only [directions, Set.mem_ofPred_eq, u.inner_map_map, map_eq_zero_iff _ u.injective,
     u.norm_map, ← map_smul, excess_invariant u hu]
 
-/-- The conclusion holds for any tangent coordinates with the specified term norm.
-Here `ι` is the inverse map from the square. -/
+/-- The conclusion holds for any tangent coordinates `ι` for which `r(ι x)` is 4/5 of the square's
+detection probability. The inverse map from the square is such an `ι`. -/
 theorem transport (ι : Space 4 2 →ₗᵢ[ℂ] Space 3 3)
     (hi : LinearMap.range ι.toLinearMap = Tp)
     (hr : ∀ x, rDet (ι x) = 4 / 5 * detectionProbability Pi10 x)

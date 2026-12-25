@@ -26,7 +26,7 @@ equivalent:
 ## Proof
 
 If `r ∘ V = r`, then `V` preserves the zero set of `q` (`r = (2/5)‖q‖²`), so `V ⊗ V` commutes with
-`Π₂₇` (`Triangle.commute_of_image_zeroSet`, the cubic and its symmetries); conversely commuting with `Π₂₇`
+`Π₂₇` (`Triangle.commute_of_image_zeroSet`); conversely commuting with `Π₂₇`
 preserves every pairing `⟪u, Π₂₇ v⟫` and hence `r`. The vector `V e₀` is a unit vector with
 `r(V e₀) = r(e₀) = 2/15`, so it is `ζ g e₀` (`exists_phase_of_rDet_max`). The unitary
 `U = ζ̄ g⁻¹ V` preserves `r` and fixes `e₀`. The sharp map is `x^# = x^{#_{e₀}}`, which is defined

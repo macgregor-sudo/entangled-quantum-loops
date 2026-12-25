@@ -19,7 +19,7 @@ reference state are exactly the linear combinations of the 27 entries of
 ## Main results
 
 * `QuantumLoops.Triangle.formSpan_le_unambSpace`: the entries of `q` vanish on the reference
-  states (adjugate rule).
+  states (`qMap_ofBlocks_eq_zero`).
 * `QuantumLoops.Triangle.unambSpace_le_formSpan`: every vanishing form is a combination of them.
 * `QuantumLoops.Triangle.space_eq`: `unambSpace 3 3 2 = formSpan qEntries`, the set-equality part
   of `thm:forms` (linear independence of the entries is proved with the Gram matrix of
@@ -28,12 +28,12 @@ reference state are exactly the linear combinations of the 27 entries of
 ## Proof
 
 A vanishing vector is split by the central characters (`Tools.classProj`) into three
-classes; class `l` lives on the coordinate pairs of blocks `(l, l)`, `(l+1, l+2)`, `(l+2, l+1)`.
-For a vector `w` of class `l` the form is `α(x_l) + β(x_{l+1}, x_{l+2})` with `β` bilinear. Loop
-points give `β(Y, Z) = β(I, YZ)` on `SL(3)`; linearity and the fact that a linear form vanishing on
-`SU(3)` is zero extend this to all matrices, so `β(Y, Z) = μ(YZ)` with `μ = β(I, ·)`. Adding the
-form `μ ∘ q_l` leaves a form depending on block `l` alone and vanishing on `SU(3)`, hence zero
-(`Tools.Extend.inner_tpow_eq_zero_of_su`). The cyclic cases are covered by
+phase classes; class `l` lives on the coordinate pairs of blocks `(l, l)`, `(l+1, l+2)`,
+`(l+2, l+1)`. For a vector `w` of class `l` the form is `α(x_l) + β(x_{l+1}, x_{l+2})` with `β`
+bilinear. Special linear loops give `β(Y, Z) = β(I, YZ)` on `SL(3)`; linearity and the fact that a
+linear form vanishing on `SU(3)` is zero extend this to all matrices, so `β(Y, Z) = μ(YZ)` with
+`μ = β(I, ·)`. Adding the form `μ ∘ q_l` leaves a form depending on block `l` alone and vanishing on
+`SU(3)`, hence zero (`Tools.Extend.inner_tpow_eq_zero_of_su`). The cyclic cases are covered by
 carrying the block index `l` through the argument.
 
 The representing vectors `qVec p` of the entries of `q` (five signed monomials each) are those of
@@ -59,7 +59,7 @@ theorem adjugate_eq_of_mul {A B C : Matrix (Fin 3) (Fin 3) ℂ} (hA : A.det = 1)
   calc A.adjugate = A.adjugate * (A * (B * C)) := by rw [← Matrix.mul_assoc A B C, h, Matrix.mul_one]
     _ = B * C := by rw [← Matrix.mul_assoc, Matrix.adjugate_mul, hA, one_smul, Matrix.one_mul]
 
-/-- The adjugate rule on the triangle: `q` vanishes at `(V₀, V₁, V₂)` with `Vₗ ∈ SU(3)` and
+/-- `q` vanishes at `(V₀, V₁, V₂)` with `Vₗ ∈ SU(3)` and
 `V₀V₁V₂ = I`. -/
 theorem qMap_ofBlocks_eq_zero (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ)
     (hV : (List.ofFn fun l => (V l : Matrix (Fin 3) (Fin 3) ℂ)).prod = 1) :
@@ -195,7 +195,7 @@ theorem inner_tpow_pt {l : Fin 3} {w : Copies 3 3 2} (hw : IsClass l w)
     bil_embed_eq_zero hw n4, bil_embed_eq_zero hw n5, bil_embed_eq_zero hw n6]
   ring
 
-/-! ## Loop points -/
+/-! ## Special linear loops -/
 
 /-- The triple of `SL(3)` matrices with `A, B, C` at `l, l+1, l+2`. -/
 def triSL (l : Fin 3) (A B C : Matrix.SpecialLinearGroup (Fin 3) ℂ) :
@@ -218,7 +218,7 @@ theorem ofBlocks_triSL (l : Fin 3) (A B C : Matrix.SpecialLinearGroup (Fin 3) �
   fin_cases l <;> fin_cases l' <;> simp [triSL, pt, embed_apply, ofBlocks]
 
 /-- A form vanishing on the reference states vanishes at `(A, B, C)` placed at `l, l+1, l+2`
-whenever `A, B, C ∈ SL(3)` and `ABC = I` (extension to complex determinant-one frames). -/
+whenever `A, B, C ∈ SL(3)` and `ABC = I` (`inner_tpow_eq_zero_of_prod`). -/
 theorem inner_pt_eq_zero {w : Copies 3 3 2} (hw : ∀ g : Frames 3 3, ⟪w, tpow 2 (refState g)⟫_ℂ = 0)
     (l : Fin 3) {A B C : Matrix.SpecialLinearGroup (Fin 3) ℂ} (h : A * B * C = 1) :
     ⟪w, tpow 2 (pt l A B C)⟫_ℂ = 0 := by
@@ -302,7 +302,7 @@ is a combination of the vectors representing the entries of block `l` of `q`. -/
 theorem mem_formSpan_of_isClass {l : Fin 3} {w : Copies 3 3 2} (hw : w ∈ unambSpace 3 3 2)
     (hc : IsClass l w) : w ∈ formSpan qEntries := by
   have href := Count.inner_tpow_refState_of_mem_unambSpace hw
-  -- `β(Y, Z) = β(I, YZ)` for `Y, Z ∈ SL(3)`, from the loop points `((YZ)⁻¹, Y, Z)`, `((YZ)⁻¹, I, YZ)`
+  -- `β(Y, Z) = β(I, YZ)` for `Y, Z ∈ SL(3)`, from the special linear loops `((YZ)⁻¹, Y, Z)`, `((YZ)⁻¹, I, YZ)`
   have hSL : ∀ Y Z : Matrix.SpecialLinearGroup (Fin 3) ℂ,
       betaL w l Y Z = betaL w l 1 ((Y : Matrix (Fin 3) (Fin 3) ℂ) * Z) := by
     intro Y Z
@@ -334,7 +334,7 @@ theorem mem_formSpan_of_isClass {l : Fin 3} {w : Copies 3 3 2} (hw : w ∈ unamb
         exact hZ U hU Y
     have := LinearMap.congr_fun hL Z
     simpa [sub_eq_zero] using this
-  -- `α(U) + μ(adj U) = 0` on `SU(3)`, from the loop point `(U, I, U⁻¹)`
+  -- `α(U) + μ(adj U) = 0` on `SU(3)`, from the unscaled loop `(U, I, U⁻¹)`
   have hα : ∀ U ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ,
       bil w (embed l U) (embed l U) + betaL w l 1 U.adjugate = 0 := by
     intro U hU
@@ -354,7 +354,7 @@ theorem mem_formSpan_of_isClass {l : Fin 3} {w : Copies 3 3 2} (hw : w ∈ unamb
     rw [betaL_apply] at hb
     rw [inner_add_left, hx, hb, inner_muVec_tpow, block_qMap, map_sub]
     ring
-  -- so it vanishes on `SU(3)` in block `l`, hence everywhere (extension to complex determinant-one frames)
+  -- so it vanishes on `SU(3)` in block `l`, hence everywhere (`inner_tpow_eq_zero_of_su`)
   have hres : ∀ y : Space 1 3, ⟪restrict (w + muVec w l) l, tpow 2 y⟫_ℂ = 0 :=
     Tools.Extend.inner_tpow_eq_zero_of_su _ fun U hU => by
       rw [inner_restrict, hform, block_embed_self]
@@ -371,7 +371,7 @@ theorem mem_formSpan_of_isClass {l : Fin 3} {w : Copies 3 3 2} (hw : w ∈ unamb
 
 /-! ## The three classes -/
 
-/-- The central key of class `l`, that of the link-count vector `2 e_l`. -/
+/-- The key of class `l`, that of the link-count vector `2 e_l`. -/
 def classKey (l : Fin 3) : Fin 3 → ZMod 3 := Tools.linkKey 3 (fun l' => if l' = l then 2 else 0)
 
 /-- The link counts of a pair of coordinates. -/
@@ -417,7 +417,7 @@ end FormSpace
 open Challenge.EntangledLoops FormSpace
 
 /-- `thm:forms`, easy inclusion: every vector representing an entry of `q` lies in `W⁽²⁾`,
-since the entries of `q` vanish at the reference states (adjugate rule). -/
+since the entries of `q` vanish at the reference states (`qMap_ofBlocks_eq_zero`). -/
 theorem formSpan_le_unambSpace : formSpan qEntries ≤ unambSpace 3 3 2 := by
   rw [formSpan, Submodule.span_le]
   rintro w ⟨p, hw⟩

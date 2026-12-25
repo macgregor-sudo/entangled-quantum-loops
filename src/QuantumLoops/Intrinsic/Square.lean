@@ -5,11 +5,11 @@ public import QuantumLoops.Square.Optimal
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
-# Recovering the ten forms from the eight route forms
+# Recovering the ten forms from the eight entries of the product differences
 
-At a common zero of the eight route forms, their differential fails to be onto exactly
-when the two opposite determinant differences vanish. The quadratic forms vanishing on
-these critical zeros recover the rank-ten projector.
+At a common zero of the eight entries of the product differences `P` and `R`, their differential
+fails to be onto exactly when the two determinant differences `ρ₁`, `ρ₂` vanish. We call such zeros
+the critical zeros. The quadratic forms vanishing on them recover the square test `Π₁₀`.
 -/
 
 @[expose] public section
@@ -24,17 +24,17 @@ namespace QuantumLoops.Intrinsic
 /-- A complex two by two matrix. -/
 abbrev M2 := Matrix (Fin 2) (Fin 2) ℂ
 
-/-- The eight-dimensional space consisting of a pair of route matrices. -/
+/-- The eight-dimensional space of pairs of product differences `(P, R)`. -/
 abbrev RoutePair := M2 × M2
 
-/-- The pair of square route forms in the original cut basis. -/
+/-- The pair `(P, R)` of product differences of the square. -/
 def routeMap (x : Space 4 2) : RoutePair := (pForm x, rForm x)
 
 /-- The term linear in the variation of a product of two blocks. -/
 def blockProductDerivative (x h : Space 4 2) (i j : Fin 4) : M2 :=
   block x i * block h j + block h i * block x j
 
-/-- The directional differential of the two route matrices at x. -/
+/-- The directional differential of the two product differences at x. -/
 def routeDerivative (x : Space 4 2) : Space 4 2 →ₗ[ℂ] RoutePair where
   toFun h := (blockProductDerivative x h 0 1 - (blockProductDerivative x h 2 3).adjugate,
     blockProductDerivative x h 1 2 - (blockProductDerivative x h 3 0).adjugate)
@@ -86,10 +86,10 @@ def detDifferenceDerivative (x : Space 4 2) (i j : Fin 4) : Space 4 2 →ₗ[ℂ
   map_add' h k := by simp [detPolar, block]; ring
   map_smul' c h := by simp [detPolar, block,  smul_eq_mul]; ring
 
-/-- The determinant difference of the two route matrices. -/
+/-- The difference `det P − det R` of a pair `(P, R)`. -/
 def routeDet (y : RoutePair) : ℂ := y.1.det - y.2.det
 
-/-- The bilinear polarization of the route determinant difference. -/
+/-- The bilinear polarization of `routeDet`. -/
 def routeDetPolar (y z : RoutePair) : ℂ := detPolar y.1 z.1 - detPolar y.2 z.2
 
 theorem routeDet_add (y z : RoutePair) :
@@ -126,7 +126,7 @@ theorem rho2_add_direction (x h : Space 4 2) (t : ℂ) :
       smul_eq_mul]
   ring
 
-/-- At a route zero, compare the quadratic coefficient of the determinant relation. -/
+/-- At a common zero of `P` and `R`, the quadratic coefficient of the determinant relation. -/
 theorem routeDet_derivative_at_zero (x h : Space 4 2) (hx : routeMap x = 0) :
     routeDet (routeDerivative x h) =
       rho1 x * rho2 h + detDifferenceDerivative x 0 2 h * detDifferenceDerivative x 1 3 h +
@@ -232,27 +232,29 @@ private theorem not_onto_of_rhos_zero (x : Space 4 2) (hx : routeMap x = 0)
   rw [hD] at h₁
   omega
 
-/-- At a zero of the eight route forms, the differential fails to be onto exactly when both
-opposite determinant differences vanish. -/
+/-- At a common zero of the eight entries of `P` and `R`, the differential fails to be onto exactly
+when both determinant differences `ρ₁`, `ρ₂` vanish. -/
 theorem routeDerivative_not_onto_iff (x : Space 4 2) (hx : routeMap x = 0) :
     (¬ Function.Surjective (routeDerivative x)) ↔ rho1 x = 0 ∧ rho2 x = 0 := by
   exact ⟨fun h => ⟨not_not.mp fun h1 => h (onto_of_nonzero_rho1 x hx h1),
     not_not.mp fun h2 => h (onto_of_nonzero_rho2 x hx h2)⟩,
     fun h => not_onto_of_rhos_zero x hx h.1 h.2⟩
 
-/-- A zero of the route map where its differential is not onto. -/
+/-- The critical zeros: the common zeros of the entries of `P` and `R` at which their differential
+is not onto. -/
 def routeCriticalZeros : Set (Space 4 2) :=
   {x | routeMap x = 0 ∧ ¬ Function.Surjective (routeDerivative x)}
 
-/-- An invertible linear change of route coordinates carries the directional differential to
-its composition with that change of coordinates. -/
+/-- An invertible linear change of coordinates on the pairs `(P, R)` carries the directional
+differential to its composition with that change of coordinates. -/
 theorem routeMap_change_basis_add_direction (e : RoutePair ≃ₗ[ℂ] RoutePair)
     (x h : Space 4 2) (t : ℂ) :
     e (routeMap (x + t • h)) =
       e (routeMap x) + t • (e.toLinearMap.comp (routeDerivative x)) h + t ^ 2 • e (routeMap h) := by
   simp [routeMap_add_direction]
 
-/-- The route derivative criterion is independent of the chosen basis of route entries. -/
+/-- The criterion for a critical zero is independent of the chosen basis of the entries of `P` and
+`R`. -/
 theorem routeCriticalZero_change_basis (e : RoutePair ≃ₗ[ℂ] RoutePair) (x : Space 4 2) :
     (e (routeMap x) = 0 ∧ ¬ Function.Surjective (e.toLinearMap.comp (routeDerivative x))) ↔
       x ∈ routeCriticalZeros := by
@@ -274,7 +276,7 @@ private theorem routeMap_eq_zero_iff (x : Space 4 2) :
   · rintro ⟨hp, hr⟩
     simp [routeMap, hp, hr]
 
-/-- The route critical zeros are exactly the common zeros of the ten forms. -/
+/-- The critical zeros are exactly the common zeros of the ten forms. -/
 theorem routeCriticalZeros_iff_forms10 (x : Space 4 2) :
     x ∈ routeCriticalZeros ↔ ∀ j, forms10 j x = 0 := by
   constructor
@@ -300,7 +302,7 @@ private theorem refState_mem_routeCriticalZeros (g : Frames 4 2) :
     refState g ∈ routeCriticalZeros :=
   (routeCriticalZeros_iff_forms10 _).mpr fun j => forms11_refState (Sum.inl j) g
 
-/-- A critical zero that detects the eleventh form. -/
+/-- A critical zero at which the eleventh form `ρ₀` does not vanish. -/
 def separatingState : Space 4 2 := ofBlocks ![1, 0, 1, 0]
 
 private theorem block_ofBlocks (B : Fin 4 → M2) (l : Fin 4) : block (ofBlocks B) l = B l := rfl
@@ -314,7 +316,7 @@ theorem separatingState_mem : separatingState ∈ routeCriticalZeros := by
 theorem separatingState_rho0 : rho0 separatingState = 2 := by
   norm_num [rho0, separatingState, block_ofBlocks]
 
-/-- A homogeneous quadratic form vanishes on all route critical zeros if and only if it is a
+/-- A homogeneous quadratic form vanishes on all critical zeros if and only if it is a
 linear combination of the ten forms, with no contribution from the eleventh. -/
 theorem inner_tpow_routeCriticalZeros_eq_zero_iff (v : Copies 4 2 2) :
     (∀ x ∈ routeCriticalZeros, ⟪v, tpow 2 x⟫_ℂ = 0) ↔
@@ -332,7 +334,7 @@ theorem inner_tpow_routeCriticalZeros_eq_zero_iff (v : Copies 4 2 2) :
   · rintro ⟨a, ha⟩ x hx
     simp [ha x, (routeCriticalZeros_iff_forms10 x).mp hx]
 
-/-- Symmetric tensors representing the homogeneous quadratics vanishing at every route critical
+/-- Symmetric tensors representing the homogeneous quadratics vanishing at every critical
 zero. -/
 def criticalQuadratics : Submodule ℂ (Copies 4 2 2) where
   carrier := {v | v ∈ symSub 4 2 2 ∧ ∀ x ∈ routeCriticalZeros, ⟪v, tpow 2 x⟫_ℂ = 0}
@@ -344,7 +346,7 @@ def criticalQuadratics : Submodule ℂ (Copies 4 2 2) where
     rintro c v ⟨hv, hv'⟩
     exact ⟨Submodule.smul_mem _ c hv, fun x hx => by simp [inner_smul_left, hv' x hx]⟩
 
-/-- The vanishing quadratics on the route critical zeros span precisely the ten forms. -/
+/-- The vanishing quadratics on the critical zeros span precisely the ten forms. -/
 theorem criticalQuadratics_eq_formSpan : criticalQuadratics = formSpan forms10 := by
   apply le_antisymm
   · intro v hv
@@ -368,8 +370,8 @@ theorem criticalQuadratics_eq_formSpan : criticalQuadratics = formSpan forms10 :
     rintro v ⟨j, hj⟩
     exact ⟨hj.1, fun x hx => (hj.2 x).trans ((routeCriticalZeros_iff_forms10 x).mp hx j)⟩
 
-/-- Projecting onto the vanishing quadratics of the critical-zero set recovers the rank-ten
-square test from the eight route entries. -/
+/-- Projecting onto the vanishing quadratics of the critical-zero set recovers the
+square test `Π₁₀` from the eight entries of the product differences. -/
 theorem criticalQuadratics_starProjection : criticalQuadratics.starProjection = Pi10 := by
   rw [criticalQuadratics_eq_formSpan]
   rfl

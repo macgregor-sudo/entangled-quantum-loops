@@ -8,20 +8,20 @@ public import QuantumLoops.Triangle.QRev
 /-!
 # The test `Π₂₇` of the triangle
 
-`def:routes:test`, the triangle route map, `thm:optimal`, `thm:power` and the rank of the triangle test of the
+`def:routes:test`, `def:routes:omega` for the triangle, `thm:power` and `thm:optimal` (a) of the
 paper. The statement file defines `Π₂₇` (`Pi27`) as the orthogonal projector onto the span of the
 vectors of `Sym² ℂ²⁷` representing the 27 entries of `q`. The vectors `qVec p` of
 `QuantumLoops.Triangle.QMono` represent these entries and are pairwise orthogonal with squared norm
 `5/2` (`QQ† = (5/2)·1`). This file expresses `Π₂₇` using `Q`:
 
 * `Π₂₇ = (2/5) Q†Q` (`Pi27_apply`, `Pi27_eq`), with `Q` the linear map with `Q(x ⊗ x) = q(x)`;
-  equivalently `⟪v, Π₂₇ v'⟫ = (2/5)⟪Qv, Qv'⟫` (`inner_Pi27`, the rank of the triangle test);
+  equivalently `⟪v, Π₂₇ v'⟫ = (2/5)⟪Qv, Qv'⟫` (`inner_Pi27`);
 * `Π₂₇` has rank `27`, range `Q† ℂ²⁷` and kernel `ker Q` (`range_Pi27`, `ker_Pi27`,
   `finrank_formSpan_qEntries`);
 * its detection probability is `r(x) = (2/5)‖q(x)‖²` (`rDet_eq`) and its pairings on pure squares are
   `⟪x ⊗ x, Π₂₇ y ⊗ y⟫ = (2/5)⟪q(x), q(y)⟫` (`inner_tpow_Pi27_tpow`);
-* a unit vector is coherent iff `q(x) = 0` (`isCoherent_iff`);
-* `r(ψᵢ(g)) = 16/135` and `r(ψ₀(g)) = 0` (`rDet_revState`, `rDet_refState`);
+* a unit vector is a unit zero of `r` iff `q(x) = 0` (`isCoherent_iff`);
+* `r(revState i g) = 16/135` and `r(ψ₀(g)) = 0` (`rDet_revState`, `rDet_refState`);
 * `q` is covariant under the frame action and the cyclic shift (`block_qMap_frameAction`,
   `qMap_shiftMap`).
 -/
@@ -84,7 +84,7 @@ theorem Pi27_eq :
   rw [adjoint_Qlin]
   exact Pi27_apply v
 
-/-- The rank of the triangle test: `⟪v, Π₂₇ v'⟫ = (2/5)⟪Qv, Qv'⟫` for all `v, v'`, where `Q` is the linear map with
+/-- `⟪v, Π₂₇ v'⟫ = (2/5)⟪Qv, Qv'⟫` for all `v, v'`, where `Q` is the linear map with
 `Q(x ⊗ x) = q(x)` (`Qlin_tpow`) and `Q((x ⊗ y + y ⊗ x)/2) = (q(x + y) − q(x) − q(y))/2`
 (`Qlin_symTensor`). -/
 theorem inner_Pi27 (v v' : Copies 3 3 2) :
@@ -133,17 +133,18 @@ theorem Pi27_tpow_eq_zero_iff (x : Space 3 3) : Pi27 (tpow 2 x) = 0 ↔ qMap x =
     exact norm_eq_zero.1 (pow_eq_zero_iff (by norm_num) |>.1 this)
   · intro h; rw [h, norm_zero]; norm_num
 
-/-- The coherent states of `Π₂₇` are the unit vectors in the zero set of `q`. -/
+/-- The unit zeros of `r`, the unit vectors annihilated by `Π₂₇`, are the unit vectors in the zero
+set of `q`. -/
 theorem isCoherent_iff (x : Space 3 3) : IsCoherent x ↔ ‖x‖ = 1 ∧ qMap x = 0 := by
   rw [IsCoherent, Pi27_tpow_eq_zero_iff]
 
-/-! ## Reference states and reversed loops -/
+/-! ## Reference states and reversed states -/
 
 /-- `Π₂₇` detects no reference state: `r(ψ₀(g)) = 0`. -/
 theorem rDet_refState (g : Frames 3 3) : rDet (refState g) = 0 := by
   rw [rDet_eq, qMap_refState]; simp
 
-/-- `thm:power`, numerical clause: `r(ψᵢ(g)) = 16/135` for every frame and every link. -/
+/-- `thm:power`, numerical clause: `r(revState i g) = 16/135` for every frame and every link. -/
 theorem rDet_revState (i : Fin 3) (g : Frames 3 3) : rDet (revState i g) = 16 / 135 := by
   rw [rDet_eq, norm_sq_qMap_revState]; norm_num
 

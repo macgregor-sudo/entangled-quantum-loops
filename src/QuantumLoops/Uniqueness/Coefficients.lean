@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Uniqueness.Support
 
-/-! A symmetric contraction of the route differences has scalar coefficients in trace pairing. -/
+/-! A symmetric contraction of the product differences has scalar coefficients in trace pairing. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,8 @@ open scoped BigOperators
 
 namespace QuantumLoops.Uniqueness
 
-/-- The second directional derivative of a quadratic route combination in coordinate directions. -/
+/-- The second directional derivative of a combination of the product differences in coordinate
+directions. -/
 def contraction (C : Index → Index → ℂ) (i j k : Index) : ℂ :=
   ∑ p, C i p * twoPolar (e j) (e k) p
 

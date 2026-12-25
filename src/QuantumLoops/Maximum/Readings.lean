@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 /-!
 # The two signs at a maximizer
 
-The equality directions and the cubic are defined from the test. The involution
+The real directions and the cubic are defined from the test. The involution
 serves to identify those directions with the traceless real subspace. The two
 angles with tangent `±√2` give the required weights in the probability formula.
 -/
@@ -21,11 +21,12 @@ open Challenge.EntangledLoops QuantumLoops.Measure QuantumLoops.Excess
 
 namespace QuantumLoops.Maximum
 
-/-- The equality directions at `a`, using only the probabilities of normalized inputs. -/
+/-- The real directions `L_a` at `a`, using only the probabilities of normalized inputs. -/
 def directions (a : Space 3 3) : Set (Space 3 3) :=
   {v | ⟪a, v⟫_ℂ = 0 ∧ (v = 0 ∨ excess a ((‖v‖ : ℂ)⁻¹ • v) = 0)}
 
-/-- The signed difference of the two measured probabilities, normalized by the optimal power. -/
+/-- The signed difference of the two measured probabilities, normalized by the optimal power. On
+unit vectors of `L_a` it is the cubic `F_a` of the paper, here called the contrast. -/
 def contrast (a v : Space 3 3) : ℝ := 135 / 16 * (Rminus a v - Rplus a v)
 
 variable {a v : Space 3 3}
@@ -33,7 +34,7 @@ variable {a v : Space 3 3}
 theorem tauE_zero (a : Space 3 3) : tauE a 0 = 0 := by
   simpa using tauE_smul a 0 0
 
-/-- At a maximizer the equality directions are precisely the orthogonal vectors
+/-- At a maximizer the real directions are precisely the orthogonal vectors
 fixed by the involution associated with that maximizer. -/
 theorem mem_directions (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) :
     v ∈ directions a ↔ ⟪a, v⟫_ℂ = 0 ∧ tauE a v = v := by
@@ -69,8 +70,8 @@ private theorem angles : ∃ t : ℝ, Real.cos t = (Real.sqrt 3)⁻¹ ∧
   · rw [Real.sin_arctan, Real.sq_sqrt (by norm_num), div_eq_inv_mul]
     norm_num
 
-/-- At a unit equality direction the sum is fixed and the difference gives
-the real part of the cubic defined by the adjoint of the determinant. -/
+/-- At a unit real direction the sum is fixed and the difference gives
+the real part of the cubic defined by the sharp map. -/
 theorem readings_eq (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
     (hv : v ∈ directions a) (h1 : ‖v‖ = 1) :
     Rplus a v = 8 / 135 * (1 - (FE a v).re) ∧
@@ -101,7 +102,7 @@ theorem readings_eq (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
       show (Real.sqrt 3)^4 = 9 by rw [show (4:ℕ) = 2*2 by decide, pow_mul, h3]; norm_num]
     ring
 
-/-- On the unit sphere the intrinsic contrast agrees with the algebraic cubic. -/
+/-- On the unit sphere the contrast agrees with the algebraic cubic. -/
 theorem contrast_eq (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
     (hv : v ∈ directions a) (h1 : ‖v‖ = 1) :
     contrast a v = (FE a v).re := by
@@ -109,7 +110,7 @@ theorem contrast_eq (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
   rw [contrast, hp, hm]
   ring
 
-/-- The sum and both readings in terms of their normalized difference. -/
+/-- The sum and both detection probabilities in terms of their normalized difference. -/
 theorem readings (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
     (hv : v ∈ directions a) (h1 : ‖v‖ = 1) :
     Rplus a v + Rminus a v = 16 / 135 ∧
@@ -120,7 +121,7 @@ theorem readings (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
   exact ⟨by rw [hp, hm]; ring, hp, hm⟩
 
 
-/-- Transport to the standard real slice preserves the intrinsic contrast.
+/-- Transport to `J ∩ e₀⊥` preserves the contrast.
 Only the transported vector enters the cubic on the right. -/
 theorem contrast_transport {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6)
@@ -133,8 +134,8 @@ theorem contrast_transport {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     exact ⟨by rw [e0, inner_smul_left, hv.2, mul_zero], hv.1⟩
   rw [contrast_eq ha hr hd (by rw [norm_phase hζ, hn]), FE_phase hg hζ, FE_e0_eq]
 
-/-- The measured contrast attains every value in the closed unit interval
-with endpoints `-1` and `1`. -/
+/-- The contrast attains exactly the values in the closed interval
+from `-1` to `1`. -/
 theorem contrast_range (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) :
     contrast a '' {v | v ∈ directions a ∧ ‖v‖ = 1} = Set.Icc (-1) 1 := by
   rw [← image_FE_e ha hr]

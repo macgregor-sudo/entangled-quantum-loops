@@ -4,21 +4,22 @@ module
 public import QuantumLoops.Measure.Transport
 
 /-!
-# Reversing the component of a coherent state in the direction of a unit maximizer
+# The reflection of a unit zero of `r` along a unit maximizer
 
-`thm:reflection` of the paper. Let `e` be a unit maximizer of `r`, `c` a coherent state and
-`α = ⟪e, c⟫`. Then `r(c − 2α e) = (8/15)|α|²(1 − |α|²)`; over coherent states the maximum is
-`16/135`, attained exactly when `|α|² = 1/3`.
+`thm:reflection` of the paper. Let `e` be a unit maximizer of `r`, `c` a unit zero of `r`
+(`IsCoherent`) and `α = ⟪e, c⟫`. Then `r(c − 2α e) = (8/15)|α|²(1 − |α|²)`; over unit zeros the
+maximum is `16/135`, attained exactly when `|α|² = 1/3`. The map `c ↦ c − 2α e` is the reflection in
+the hyperplane orthogonal to `e`.
 
 This file proves the statement at `e₀ = 𝟏/√3` (`rDet_reflection_e0`) and, by transport, at every
 `e = ζ g e₀` with `g` in compact `E₆` and `|ζ| = 1` (`reflection`); that every unit maximizer has
-this form is the zero and maximum classification, proved elsewhere.
+this form is `thm:plane` (c), proved elsewhere.
 
 ## Main results
 
 * `sharpMap_add_smul_one`: `(x + s𝟏)^# = x^# + s(Tr(x)𝟏 − x) + s²𝟏` (from `𝟏^# = 𝟏` and
-  `𝟏 ♯ w = Tr(w)𝟏 − w`, the sharp map formulas).
-* `sharpMap_reflection_e0`: for coherent `c`, `(c − 2αe₀)^# = (2α/√3)(c − αe₀)`.
+  `𝟏 ♯ w = Tr(w)𝟏 − w`, `sharp_b`).
+* `sharpMap_reflection_e0`: for a unit zero `c`, `(c − 2αe₀)^# = (2α/√3)(c − αe₀)`.
 * `rDet_reflection_e0`, `rDet_reflection_e0_le`, `rDet_reflection_e0_eq_iff`.
 * `reflection`: the three clauses of `thm:reflection` at `e = ζ g e₀`.
 -/
@@ -42,7 +43,7 @@ theorem sharpMap_add_smul_one (x : Space 3 3) (s : ℂ) :
     simp [sharpMap, one, Matrix.adjugate_fin_three, Matrix.trace_fin_three, Matrix.mul_apply,
       Fin.sum_univ_three] <;> ring
 
-/-- For a coherent state `c` and `α = ⟪e₀, c⟫`: `(c − 2αe₀)^# = (2α/√3)(c − αe₀)`. -/
+/-- For a unit zero `c` of `r` and `α = ⟪e₀, c⟫`: `(c − 2αe₀)^# = (2α/√3)(c − αe₀)`. -/
 theorem sharpMap_reflection_e0 {c : Space 3 3} (hc : IsCoherent c) :
     sharpMap (c - (2 * ⟪e0, c⟫_ℂ) • e0) =
       (2 * ⟪e0, c⟫_ℂ / (Real.sqrt 3 : ℂ)) • (c - ⟪e0, c⟫_ℂ • e0) := by
@@ -70,7 +71,7 @@ theorem norm_sub_inner_e0_sq {c : Space 3 3} (hc : ‖c‖ = 1) :
   simp only [RCLike.re_to_complex, ← Complex.ofReal_pow, Complex.ofReal_re]
   ring
 
-/-- `thm:reflection` at `e₀`: `r(c − 2αe₀) = (8/15)|α|²(1 − |α|²)` for coherent `c`,
+/-- `thm:reflection` at `e₀`: `r(c − 2αe₀) = (8/15)|α|²(1 − |α|²)` for a unit zero `c`,
 `α = ⟪e₀, c⟫`. -/
 theorem rDet_reflection_e0 {c : Space 3 3} (hc : IsCoherent c) :
     rDet (c - (2 * ⟪e0, c⟫_ℂ) • e0) = 8 / 15 * ‖⟪e0, c⟫_ℂ‖ ^ 2 * (1 - ‖⟪e0, c⟫_ℂ‖ ^ 2) := by
@@ -88,7 +89,7 @@ theorem reflection_value_le (t : ℝ) (ht : t ≤ 1 / 3) :
   have h0 : (t - 1 / 3) * (t - 2 / 3) = 0 := by linarith
   rcases mul_eq_zero.1 h0 with h1 | h1 <;> linarith
 
-/-- `thm:reflection` at `e₀`, the bound: `r(c − 2αe₀) ≤ 16/135` for coherent `c`. -/
+/-- `thm:reflection` at `e₀`, the bound: `r(c − 2αe₀) ≤ 16/135` for a unit zero `c`. -/
 theorem rDet_reflection_e0_le {c : Space 3 3} (hc : IsCoherent c) :
     rDet (c - (2 * ⟪e0, c⟫_ℂ) • e0) ≤ 16 / 135 := by
   obtain ⟨h1, h2⟩ := overlap_e0 hc
@@ -102,7 +103,7 @@ theorem rDet_reflection_e0_eq_iff {c : Space 3 3} (hc : IsCoherent c) :
   rw [rDet_reflection_e0 hc]
   exact (reflection_value_le _ (h1 ▸ h2)).2
 
-/-- `|⟨ζ g e₀, c⟩|² ≤ 1/3` for every coherent state `c` (`eq:prep:overlap`, transported). -/
+/-- `|⟨ζ g e₀, c⟩|² ≤ 1/3` for every unit zero `c` (`eq:prep:overlap`, transported). -/
 theorem overlap_phase_le {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) {ζ : ℂ}
     (hζ : ‖ζ‖ = 1) {c : Space 3 3} (hc : IsCoherent c) : ‖⟪ζ • g e0, c⟫_ℂ‖ ^ 2 ≤ 1 / 3 := by
   have hc' : IsCoherent (star ζ • g.symm c) := by
@@ -125,8 +126,8 @@ theorem rDet_reflection_phase {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g �
     module
   rw [hV, rDet_phase hg hζ, rDet_reflection_e0 hc']
 
-/-- `thm:reflection` at `e = ζ g e₀`, `g` in compact `E₆`, `|ζ| = 1`: for coherent `c` and
-`α = ⟪e, c⟫`, `r(c − 2αe) = (8/15)|α|²(1 − |α|²)`; the largest value over coherent states is
+/-- `thm:reflection` at `e = ζ g e₀`, `g` in compact `E₆`, `|ζ| = 1`: for a unit zero `c` and
+`α = ⟪e, c⟫`, `r(c − 2αe) = (8/15)|α|²(1 − |α|²)`; the largest value over unit zeros is
 `16/135`, attained exactly when `|α|² = 1/3`. -/
 theorem reflection {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) {ζ : ℂ}
     (hζ : ‖ζ‖ = 1) (e : Space 3 3) (he : e = ζ • g e0) :

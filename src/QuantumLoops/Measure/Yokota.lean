@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Measure.AlbertStabilizer
 
 /-!
-# The complex extension of the Albert coordinates (the real Albert coordinate map)
+# The complex extension of the Albert coordinates
 
 The complex linear extension of the isometry
 `J ≅ H₃(𝕆)` carries `τ` to complex conjugation, the Hermitian product of `ℂ²⁷` to that of the
@@ -134,7 +134,7 @@ theorem albertCoordC_bijective : Function.Bijective albertCoordC := by
     obtain ⟨b, hb⟩ := hb
     exact ⟨(a, b), by rw [albertCoordC, ha, hb, jRe_add_I_jIm]⟩
 
-/-- **the real Albert coordinate map**: the complex linear extension carries complex conjugation to `τ`. -/
+/-- The complex linear extension carries complex conjugation to `τ`. -/
 theorem tauMap_albertCoordC (z : AlbertC) : tauMap (albertCoordC z) = albertCoordC (complexAlbertConj z) := by
   rw [albertCoordC, tauMap_re_im (albertCoord_mem_Jset _) (albertCoord_mem_Jset _), albertCoordC,
     complexAlbertConj, map_neg, smul_neg, sub_eq_add_neg]
@@ -150,7 +150,7 @@ theorem inner_one_albertCoordC (z : AlbertC) : ⟪one, albertCoordC z⟫_ℂ = c
   rw [albertCoordC, inner_add_right, inner_smul_right, inner_one_albertCoord, inner_one_albertCoord,
     complexAlbertTrace]
 
-/-- **the real Albert coordinate map**: the complex linear extension carries the Hermitian product of the
+/-- The complex linear extension carries the Hermitian product of the
 complexified Albert algebra to that of `ℂ²⁷`. -/
 theorem inner_albertCoordC (z w : AlbertC) :
     ⟪albertCoordC z, albertCoordC w⟫_ℂ = complexAlbertInner z w := by
@@ -199,7 +199,7 @@ theorem albertCoordCEquiv_symm_smul (c : ℂ) (x : Space 3 3) :
     congr 1
     exact (Complex.re_add_im c).symm.trans (by ring))
 
-/-- **the real Albert coordinate map**, compact `E₆` clause, first half: an isometry `g` of `ℂ²⁷` lies in
+/-- **Compact `E₆` and Yokota's condition**, first half: an isometry `g` of `ℂ²⁷` lies in
 compact `E₆` exactly when it is conjugate through `albertCoordC` to a map satisfying Yokota's
 condition. -/
 theorem compactE6_iff_yokotaE6 (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) :
@@ -221,7 +221,7 @@ theorem compactE6_iff_yokotaE6 (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) :
     obtain ⟨z, rfl⟩ := albertCoordC_bijective.2 x
     rw [hcomm, Ncubic_albertCoordC, Ncubic_albertCoordC, hG.2.2.2.2.2]
 
-/-- **the real Albert coordinate map**, compact `E₆` clause, second half: every map satisfying Yokota's condition
+/-- **Compact `E₆` and Yokota's condition**, second half: every map satisfying Yokota's condition
 is conjugate through `albertCoordC` to a unique element of compact `E₆`. -/
 theorem yokotaE6_extends (G : AlbertC → AlbertC) (hG : IsYokotaE6 G) :
     ∃! g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, g ∈ compactE6 ∧ ∀ z, g (albertCoordC z) = albertCoordC (G z) := by

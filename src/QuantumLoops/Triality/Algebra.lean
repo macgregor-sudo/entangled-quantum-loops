@@ -50,7 +50,7 @@ theorem mul_conj (x : Octonion) : octMul x (octConj x) = octScalar (octNormSq x)
 theorem conj_eq_neg_of_pure {x : Octonion} (hx : x.1.re = 0) : octConj x = -x := by
   apply Prod.ext <;> ext <;> simp [octConj, hx]
 
-/-- Left octonion multiplication as a real-linear map. -/
+/-- Left octonion multiplication as a real linear map. -/
 def mulLeft (a : Octonion) : Octonion →ₗ[ℝ] Octonion where
   toFun := octMul a
   map_add' x y := by
@@ -58,7 +58,7 @@ def mulLeft (a : Octonion) : Octonion →ₗ[ℝ] Octonion where
   map_smul' c x := by
     apply Prod.ext <;> ext <;> simp [octMul] <;> ring
 
-/-- Right octonion multiplication as a real-linear map. -/
+/-- Right octonion multiplication as a real linear map. -/
 def mulRight (a : Octonion) : Octonion →ₗ[ℝ] Octonion where
   toFun x := octMul x a
   map_add' x y := by

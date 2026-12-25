@@ -9,26 +9,28 @@ public import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 # Central character counts and the one-copy obstruction
 
 A homogeneous polynomial `f` of degree `k` on `H` is written `f(x) = ⟪v, x^{⊗k}⟫` with
-`v ∈ Symᵏ H`; its monomials with link-count vector `n` are the coordinates `ι` with
-`linkCount ι = n` and `v ι ≠ 0`. The polynomial vanishes on the reference states iff `v` is
-orthogonal to every `ψ₀(g)^{⊗k}`, and then `v ∈ W⁽ᵏ⁾`.
+`v ∈ Symᵏ H`; its monomials with link-count vector `n` (the multidegree of the paper) are the
+coordinates `ι` with `linkCount ι = n` and `v ι ≠ 0`. The polynomial vanishes on the reference
+states iff `v` is orthogonal to every `ψ₀(g)^{⊗k}`, and then `v ∈ W⁽ᵏ⁾`.
 
-The character of the centre attached to a link-count vector `n` is
-`χ_n(ζ) = ∏_ℓ (ζ_ℓ/ζ_{ℓ+1})^{n_ℓ}`, with `ζ_ℓ = e(a_ℓ)` (`centralChar`).
+The character of the center attached to a link-count vector `n` is
+`χ_n(ζ) = ∏_ℓ (ζ_ℓ/ζ_{ℓ+1})^{n_ℓ}`, with `ζ_ℓ = e(a_ℓ)` (`centralChar`). Two link-count
+vectors have the same central character, that is, lie in one phase class, when their keys agree.
 
 ## Main results
 
 * `QuantumLoops.Count.centre_split`: if `v` is orthogonal to the reference states and pairs
-  nontrivially with a reversed loop `ψᵢ(g)^{⊗k}`, two coordinates in the support of `v` have the
-  same key and link counts at `i` of different parity.
+  nontrivially with a reversed state `(revState i g)^{⊗k}`, two coordinates in the support of `v`
+  have the same key and link counts at `i` of different parity.
 * `QuantumLoops.Count.inner_revState_eq_zero_of_parity` (and `..._of_mem` for `v ∈ W⁽ᵏ⁾`): the
   same statement in contrapositive form, as consumed by the exclusion arguments.
 * `QuantumLoops.Count.char_eq_iff`: `χ_n = χ_{n'}` iff all entries of `n - n'` are congruent
   modulo `d`.
-* `QuantumLoops.Count.count_centre`: The central character degree count for forms in `note:threshold`.
+* `QuantumLoops.Count.count_centre`: counting links for a form of degree `k`, as in the
+  necessity part of `note:threshold`.
 * `QuantumLoops.Count.eq_zero_of_sum_mul_specialUnitary`: a linear form vanishing on `SU(d)` is
   zero.
-* `QuantumLoops.Count.unambSpace_one_eq_bot`: `thm:two`, `W⁽¹⁾ = 0` for `m ≥ 3`,
+* `QuantumLoops.Count.unambSpace_one_eq_bot`: `thm:forms` (a), `W⁽¹⁾ = 0` for `m ≥ 3`,
   `d ≥ 2`.
 
 ## References
@@ -49,7 +51,7 @@ open Challenge.EntangledLoops QuantumLoops.Tools
 
 variable {m d k : ℕ}
 
-/-- The character `χ_n(ζ) = ∏_ℓ (ζ_ℓ/ζ_{ℓ+1})^{n_ℓ}` of the centre `μ_d^m`, at
+/-- The character `χ_n(ζ) = ∏_ℓ (ζ_ℓ/ζ_{ℓ+1})^{n_ℓ}` of the center `μ_d^m`, at
 `ζ_ℓ = e(a_ℓ)`. -/
 def centralChar (d : ℕ) [NeZero d] (n : Fin m → ℕ) (a : Fin m → ZMod d) : ℂ :=
   ∏ l, (ZMod.stdAddChar (a l) / ZMod.stdAddChar (a (finRotate m l))) ^ n l
@@ -62,7 +64,7 @@ theorem centralChar_eq [NeZero d] (n : Fin m → ℕ) (a : Fin m → ZMod d) :
   rw [← stdAddChar_sum, ← sum_mul_linkPhase]
   rfl
 
-/-- The central character degree count, second claim: `χ_n = χ_{n'}` iff all entries of `w = n - n'` are
+/-- `χ_n = χ_{n'}` iff all entries of `w = n - n'` are
 congruent modulo `d`. -/
 theorem char_eq_iff [NeZero d] (n n' : Fin m → ℕ) :
     centralChar d n = centralChar d n' ↔
@@ -80,9 +82,9 @@ theorem char_eq_iff [NeZero d] (n n' : Fin m → ℕ) :
     simp [centralChar_eq, h]
 
 /-- The splitting by central characters, contrapositive form. Let `v` be orthogonal to every
-reference state `ψ₀(g)^{⊗k}`. If, among the coordinates in the support of `v`, the link count at
-`i` has one parity within each key class, then `v` is orthogonal to every reversed loop
-`ψᵢ(g)^{⊗k}`. -/
+reference state `ψ₀(g)^{⊗k}`. If coordinates in the support of `v` with the same central character
+have link counts at `i` of the same parity, then `v` is orthogonal to every reversed state
+`(revState i g)^{⊗k}`. -/
 theorem inner_revState_eq_zero_of_parity [NeZero d] {v : Copies m d k}
     (hv : ∀ g : Frames m d, ⟪v, tpow k (refState g)⟫_ℂ = 0) (i : Fin m)
     (hpar : ∀ ι ι' : Fin k → Idx m d, v ι ≠ 0 → v ι' ≠ 0 →
@@ -128,7 +130,7 @@ theorem inner_revState_eq_zero_of_parity [NeZero d] {v : Copies m d k}
       rw [Nat.not_odd_iff_even] at ho
       simp only [σ, hnex, ↓reduceIte, ho.neg_one_pow]
       ring
-  -- group the pairing by key class
+  -- group the pairing by central character
   calc ⟪v, tpow k (revState i g)⟫_ℂ
       = ∑ ι, σ (linkKey d (linkCount ι)) *
           ((starRingEnd ℂ) (v ι) * tpow k (refState g) ι) := by
@@ -154,8 +156,9 @@ theorem inner_tpow_refState_of_mem_unambSpace {v : Copies m d k} (hv : v ∈ una
   inner_eq_zero_symm.mp ((Submodule.mem_orthogonal _ _).mp (Submodule.mem_inf.mp hv).2 _
     (Submodule.subset_span ⟨g, rfl⟩))
 
-/-- The contrapositive form for `v ∈ W⁽ᵏ⁾`: if within each key class of its support the link
-count at `i` has one parity, then `v` is orthogonal to every reversed loop `ψᵢ(g)^{⊗k}`. -/
+/-- The contrapositive form for `v ∈ W⁽ᵏ⁾`: if coordinates in its support with the same central
+character have link counts at `i` of the same parity, then `v` is orthogonal to every reversed state
+`(revState i g)^{⊗k}`. -/
 theorem inner_revState_eq_zero_of_parity_of_mem [NeZero d] {v : Copies m d k}
     (hv : v ∈ unambSpace m d k) (i : Fin m)
     (hpar : ∀ ι ι' : Fin k → Idx m d, v ι ≠ 0 → v ι' ≠ 0 →
@@ -164,9 +167,9 @@ theorem inner_revState_eq_zero_of_parity_of_mem [NeZero d] {v : Copies m d k}
     (g : Frames m d) : ⟪v, tpow k (revState i g)⟫_ℂ = 0 :=
   inner_revState_eq_zero_of_parity (inner_tpow_refState_of_mem_unambSpace hv) i hpar g
 
-/-- The splitting by central characters (first claim of the central character degree count, in vector
-language): if `v` is orthogonal to every `ψ₀(g)^{⊗k}` and `⟪v, ψᵢ(g)^{⊗k}⟫ ≠ 0`, then two
-coordinates `ι, ι'` in the support of `v` have the same key and `n_i - n'_i` odd. -/
+/-- The splitting by central characters, in vector language: if `v` is orthogonal to every
+`ψ₀(g)^{⊗k}` and `⟪v, (revState i g)^{⊗k}⟫ ≠ 0`, then two coordinates `ι, ι'` in the support of `v`
+have the same key and `n_i - n'_i` odd. -/
 theorem centre_split [NeZero d] {v : Copies m d k}
     (hv : ∀ g : Frames m d, ⟪v, tpow k (refState g)⟫_ℂ = 0) {i : Fin m} {g : Frames m d}
     (h : ⟪v, tpow k (revState i g)⟫_ℂ ≠ 0) :
@@ -181,9 +184,9 @@ theorem centre_split [NeZero d] {v : Copies m d k}
   rw [Nat.even_add]
   exact_mod_cast he
 
-/-- The central character degree count (Counting links), in vector language. Let `v ∈ W⁽ᵏ⁾`, so that
+/-- Counting links, in vector language. Let `v ∈ W⁽ᵏ⁾`, so that
 `f(x) = ⟪v, x^{⊗k}⟫` is a form of degree `k` vanishing on every reference state, and suppose
-`f(ψᵢ(g)) ≠ 0`. Then there are monomials `ι, ι'` of `f` whose link-count vectors `n, n'` have
+`f(revState i g) ≠ 0`. Then there are monomials `ι, ι'` of `f` whose link-count vectors `n, n'` have
 entries summing to `k`, satisfy `χ_n = χ_{n'}`, have all entries of `w = n - n'` congruent modulo
 `d`, and have `w_i` odd. -/
 theorem count_centre [NeZero d] {v : Copies m d k} (hv : v ∈ unambSpace m d k)
@@ -292,7 +295,7 @@ theorem block_eq_of_linkKey_eq_one (hm : 3 ≤ m) (hd : 2 ≤ d) {ι ι' : Fin 1
   have := Int.le_of_dvd one_pos hdv
   omega
 
-/-- `thm:two` (One copy): for `m ≥ 3` and `d ≥ 2` the space `W⁽¹⁾` is zero, so the
+/-- `thm:forms` (a), for one copy: for `m ≥ 3` and `d ≥ 2` the space `W⁽¹⁾` is zero, so the
 only unambiguous one-copy test is `0`. -/
 theorem unambSpace_one_eq_bot (hm : 3 ≤ m) (hd : 2 ≤ d) : unambSpace m d 1 = ⊥ := by
   have : NeZero d := ⟨by omega⟩

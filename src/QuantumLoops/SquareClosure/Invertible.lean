@@ -6,7 +6,7 @@ public import QuantumLoops.Square.Spinors
 public import QuantumLoops.Square.SpaceSL2
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-/-! The special-linear normalization of the square with invertible links. -/
+/-! The normalization of a zero of the ten forms with invertible links to a special linear loop. -/
 
 @[expose] public section
 noncomputable section

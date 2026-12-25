@@ -38,7 +38,7 @@ theorem oct_equiv_unit (f : Octonion ≃ₗ[ℝ] Octonion)
     _ = f (octMul (octScalar 1) y) := by rw [hm, hy]
     _ = octScalar 1 := by rw [unit_mul, hy]
 
-/-- A real algebra isomorphism of the octonions preserves the norm. -/
+/-- A real algebra isomorphism of the octonions preserves the octonion norm. -/
 theorem octNormSq_equiv (f : Octonion ≃ₗ[ℝ] Octonion)
     (hm : ∀ x y, f (octMul x y) = octMul (f x) (f y)) (x : Octonion) :
     octNormSq (f x) = octNormSq x := by

@@ -12,19 +12,20 @@ link admits a different unambiguous test with the same detection probability.
 * Two links suffice (`eq_Pi27_of_two_links`, `two_links_iff_eq_Pi27`): `Π₂₇` is the only unambiguous
   two-copy test whose detection probability is at least `16/135` on every reversal of link 1 or
   link 2. The proof is that of `lem:tests` with `L` spanned by the projections of these
-  reversed loops: `D = Π₂₇ − E ≥ 0` vanishes on every such `ψᵢ(g) ⊗ ψᵢ(g)`, hence on the vectors
-  `Π₂₇ (ψᵢ(g) ⊗ ψᵢ(g)) = (2/5) Q† q(ψᵢ(g))`, which span the range `Q† ℂ²⁷` of `Π₂₇` because the
-  vectors `q(ψᵢ(g))`, `i = 1, 2`, span `ℂ²⁷` (`span_qMap_revState_two_links`).
+  reversed states: `D = Π₂₇ − E ≥ 0` vanishes on every such `(revState i g)^{⊗2}`, hence on the
+  vectors `Π₂₇ (revState i g)^{⊗2} = (2/5) Q† q(revState i g)`, which span the range `Q† ℂ²⁷` of
+  `Π₂₇` because the vectors `q(revState i g)`, `i = 0, 1`, span `ℂ²⁷`
+  (`span_qMap_revState_two_links`).
 * One link does not (`Pi18`): with `K` the orthogonal projector of `ℂ²⁷` onto
   `0 ⊕ M₃(ℂ) ⊕ M₃(ℂ)` (`linksTwoThree`), the test `(2/5) Q† K Q` is the projector onto
   `Q†(0 ⊕ M₃(ℂ) ⊕ M₃(ℂ))` (`Pi18_apply`), of rank `18` (`finrank_linksTwoThree_map`), lies below
   `Π₂₇` (`Pi18_le_Pi27`), is unambiguous (`isUnambiguous_Pi18`), differs from `Π₂₇`
-  (`Pi18_ne_Pi27`), and has detection probability `16/135` on every `ψ₁(g)`
+  (`Pi18_ne_Pi27`), and has detection probability `16/135` on every `revState 0 g`
   (`detectionProbability_Pi18_revState_zero`), by `thm:power`.
 
 ## Conventions
 
-Links are indexed by `Fin 3`. The first two indices are `0, 1` and `ψ₁` denotes `revState 0`.
+Links are indexed by `Fin 3`. Links 1 and 2 have the indices `0` and `1`.
 -/
 
 @[expose] public section
@@ -69,7 +70,7 @@ theorem eq_Pi27_of_two_links (E : Op 3 3 2) (hE : IsUnambiguous E)
       ((formSpan qEntries).starProjection_apply_mem v)
   have hDP : ∀ v, (Pi27 - E) (Pi27 v) = (Pi27 - E) v := fun v => by
     rw [sub_apply, sub_apply, hPP, hEP]
-  -- So `D Q†` vanishes on every `q(ψᵢ(g))`, `i = 1, 2`, hence on their span, which is `ℂ²⁷`.
+  -- So `D Q†` vanishes on every `q(revState i g)`, `i = 0, 1`, hence on their span, which is `ℂ²⁷`.
   set Lm : Space 3 3 →ₗ[ℂ] Copies 3 3 2 := ((Pi27 - E : Op 3 3 2) : Copies 3 3 2 →ₗ[ℂ] Copies 3 3 2) ∘ₗ Qadj
   have hgen : ∀ (g : Frames 3 3) (i : Fin 3), i ≠ 2 → Lm (qMap (revState i g)) = 0 := by
     intro g i hi
@@ -176,10 +177,12 @@ theorem Pi18_ne_Pi27 : Pi18 ≠ Pi27 := by
   rw [← hS, finrank_linksTwoThree_map] at this
   norm_num at this
 
-/-- The rank-18 test detects every reversal `ψ₁(g)` of the first link with probability `16/135`. -/
+/-- The rank-18 test detects every reversal `revState 0 g` of the first link with
+probability `16/135`. -/
 theorem detectionProbability_Pi18_revState_zero (g : Frames 3 3) :
     detectionProbability Pi18 (revState 0 g) = 16 / 135 := by
-  -- `q(ψ₁(g))` has first block zero, so `K` fixes it and `Π₁₈` agrees with `Π₂₇` on `ψ₁(g)^{⊗2}`.
+  -- `q(revState 0 g)` has first block zero, so `K` fixes it and `Π₁₈` agrees with `Π₂₇` on
+  -- `(revState 0 g)^{⊗2}`.
   have hq : qMap (revState 0 g) ∈ linksTwoThree := by
     change block (qMap (revState 0 g)) 0 = 0
     rw [block_qMap_revState]

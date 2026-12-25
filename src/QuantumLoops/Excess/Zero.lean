@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Excess.Readings
 public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 
-/-! The excess at the closed triangle. -/
+/-! The excess at the reference state `p`. -/
 
 @[expose] public section
 noncomputable section
@@ -183,7 +183,8 @@ private def tangentCoordinates : Tp ≃ₗ[ℂ] traceless × traceless where
 theorem finrank_Tp : Module.finrank ℂ Tp = 16 := by
   rw [tangentCoordinates.finrank_eq, Module.finrank_prod, finrank_traceless]
 
-/-- The distance formula, equal readings and complex dimension at the zero (thm:excess-zero). -/
+/-- The distance formula, equal probabilities `R₊ = R₋` and complex dimension at the zero
+(thm:excess-zero). -/
 theorem excess_zero :
     (∀ v : Space 3 3, ⟪p, v⟫_ℂ = 0 →
       excess p v = 4 / 45 * Metric.infDist v (Tp : Set (Space 3 3)) ^ 2) ∧

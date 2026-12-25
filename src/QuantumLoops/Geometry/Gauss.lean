@@ -12,7 +12,7 @@ open Challenge.EntangledLoops QuantumLoops.Waves QuantumLoops.Cubic
 
 namespace QuantumLoops.Geometry
 
-/-- Tangent vectors in the compact real form have Hermitian wave modes. -/
+/-- Tangent vectors in the compact real form: `U₁` and `U₂` are Hermitian. -/
 def RealTangent (w : Space 3 3) : Prop :=
   Tangent w ∧ (U w 1).IsHermitian ∧ (U w 2).IsHermitian
 
@@ -64,7 +64,7 @@ private theorem tangent_norm_sq (w : Space 3 3) (hw : RealTangent w) :
   rw [inner_eq_modes, Fin.sum_univ_three] at hn
   simpa [ha, hu, frob_zero_left, frob_self _ hA, frob_self _ hB] using hn
 
-/-- On the real tangent space the normalized chart has Albert trace one. -/
+/-- On the real tangent space the trace-one chart has Albert trace one. -/
 theorem sum_alpha_traceOneChart (w : Space 3 3) (hw : RealTangent w) :
     ∑ s, alpha (traceOneChart w) s = 1 := by
   rcases (tangent_iff w).1 hw.1 with ⟨ha, _⟩
@@ -78,7 +78,7 @@ theorem sum_alpha_traceOneChart (w : Space 3 3) (hw : RealTangent w) :
   simp only [← hsm, alpha_smul, ← Finset.mul_sum, hs, Complex.ofReal_inv]
   rw [inv_mul_cancel₀ (by exact_mod_cast hd)]
 
-/-- The normalized real chart lies in the real form fixed by the triangle involution. -/
+/-- On the real tangent space the trace-one chart takes values in the real form fixed by `τ`. -/
 theorem tauMap_traceOneChart (w : Space 3 3) (hw : RealTangent w) :
     tauMap (traceOneChart w) = traceOneChart w := by
   rcases hw with ⟨ht, hA, hB⟩
@@ -98,7 +98,8 @@ theorem tauMap_traceOneChart (w : Space 3 3) (hw : RealTangent w) :
     simp [Matrix.conjTranspose_smul, Matrix.conjTranspose_add, hstar, (hherm s).eq]
   exact (ofModes_mode _).symm.trans ((congrArg ofModes hmode).trans (ofModes_mode _))
 
-/-- The trace-one real graph is made of trace-one Jordan idempotents. -/
+/-- On the real tangent space the trace-one chart takes values in the Jordan idempotents of trace
+one. -/
 theorem traceOneChart_idempotent (w : Space 3 3) (hw : RealTangent w) :
     traceOneChart w ∈ Jset ∧ jmul (traceOneChart w) (traceOneChart w) = traceOneChart w ∧
       ⟪one, traceOneChart w⟫_ℂ = 1 := by
@@ -192,7 +193,7 @@ theorem secondFundamental_diag (w : Space 3 3) :
   exact (chart_line_derivatives w).2
 
 /-- The mixed normal derivative is the polarization of the actual second derivatives
-of the chart along three lines through the base point. -/
+of the chart along three lines through the chart origin. -/
 theorem secondFundamental_polarized (x y : Space 3 3) :
     (2 : ℂ) • secondFundamental x y =
       deriv (deriv (fun t : ℝ => traceOneChart (t • (x + y)))) 0 -
@@ -224,8 +225,8 @@ def gaussCurvatureHalfTrace (x y : Space 3 3) : ℝ :=
 def complexPlaneInput (x y : Space 3 3) : Space 3 3 :=
   ((Real.sqrt 2 : ℂ)⁻¹) • (x + Complex.I • y)
 
-/-- `rem:curvature`: the triangle detection polynomial recovers the Gauss curvature
-of the trace-one chart in the metric equal to half the trace form. -/
+/-- `rem:curvature`: the triangle's detection probability `r` gives the Gauss expression
+`gaussCurvatureHalfTrace` of the trace-one chart in the metric equal to half the trace form. -/
 theorem gaussCurvatureHalfTrace_eqs (x y : Space 3 3) (hx : RealTangent x) (hy : RealTangent y)
     (hx1 : ‖x‖ = 1) (hy1 : ‖y‖ = 1) (hxy : (⟪x, y⟫_ℂ).re = 0) :
     gaussCurvatureHalfTrace x y = 1 + 12 * (⟪chartQuadratic x, chartQuadratic y⟫_ℂ).re ∧
@@ -309,13 +310,13 @@ theorem gaussCurvatureHalfTrace_eqs (x y : Space 3 3) (hx : RealTangent x) (hy :
   · rw [gaussCurvatureHalfTrace, hII, hIIxy, hC, rDet_eq_chartQuadratic_norm_sq _ htan, hcompNorm]
     ring
 
-/-- The triangle probability formula for the Gauss curvature. -/
+/-- The triangle probability formula for the Gauss expression `gaussCurvatureHalfTrace`. -/
 theorem gaussCurvatureHalfTrace_eq (x y : Space 3 3) (hx : RealTangent x) (hy : RealTangent y)
     (hx1 : ‖x‖ = 1) (hy1 : ‖y‖ = 1) (hxy : (⟪x, y⟫_ℂ).re = 0) :
     gaussCurvatureHalfTrace x y = 4 - 30 * rDet (complexPlaneInput x y) :=
   (gaussCurvatureHalfTrace_eqs x y hx hy hx1 hy1 hxy).2
 
-/-- The complex vector determined by the real tangent plane belongs to the Fourier tangent space. -/
+/-- The complex vector determined by the real tangent plane belongs to the tangent space `T_p`. -/
 theorem complexPlaneInput_tangent (x y : Space 3 3) (hx : Tangent x) (hy : Tangent y) :
     Tangent (complexPlaneInput x y) := tangent_smul (tangent_add_smul hx hy Complex.I) _
 

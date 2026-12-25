@@ -8,7 +8,7 @@ public import QuantumLoops.Square.Restriction
 
 Assembles the compared theorem `restriction` of the statement file (`cor:compression-everywhere`) from
 `QuantumLoops.Square.Restriction`, and records that its hypothesis can be met: `(E₁₁, 0, 0)` is a
-coherent state.
+unit zero of `r`, the detection probability of `Π₂₇` (`IsCoherent`).
 
 ## Main results
 
@@ -25,7 +25,7 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Main
 
-/-- The square inside the triangle (`cor:compression-everywhere`). At a coherent state `x₀` of `Π₂₇`, an
+/-- The square inside the triangle (`cor:compression-everywhere`). At a unit zero `x₀` of `r`, an
 isometry `ι : H₄,₂ → ℂ²⁷` maps onto `T_{x₀} = {y : dq(x₀) y = 0, ⟪x₀, y⟫ = 0}`, and
 `(ι ⊗ ι)† Π₂₇ (ι ⊗ ι) = (4/5) Π₁₀` on `Sym² H₄,₂`, stated on pure squares, which span `Sym²`. Here
 `dq(x₀) y = q(x₀ + y) − q(x₀) − q(y)`. -/

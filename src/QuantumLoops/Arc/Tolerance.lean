@@ -110,9 +110,10 @@ private theorem continuous_reversed_tpow {m d k : ℕ} (i : Fin m) :
   exact (PiLp.continuous_toLp 2 _).comp
     (continuous_pi fun j => continuous_finsetProd _ fun l _ => hc (j l))
 
-/-- For an open arc, a positive test vanishing on the enlarged reference family vanishes at its
-reversals, including limits of enlarged frames. A common scalar shift places all special unitary
-frames in the arc without changing their link matrices. -/
+/-- For an open arc, a positive test vanishing on the enlarged reference states (those with frames
+in `determinantFrames A`) vanishes on the reversed states, including limits of enlarged frames. A
+common scalar shift places all special unitary frames in the arc without changing their link
+matrices. -/
 theorem determinantArc_tolerance {n d k : ℕ} (hd : 0 < d) {A : Set ℂ} (hA : IsOpen A)
     (hPhase : ∃ u ∈ A, ‖u‖ = 1) (E : Op (n + 1) d k) (hpos : 0 ≤ E)
     (hE : ∀ g ∈ determinantFrames A, detectionProbability E (refStateU g) = 0) :

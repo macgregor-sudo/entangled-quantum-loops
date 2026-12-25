@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Variable.Norms
 public import QuantumLoops.Waves.Identification
 
-/-! The wave compression for each real isometric triple. -/
+/-! The compression to the traceless nonconstant modes for each real isometric triple. -/
 
 @[expose] public section
 noncomputable section
@@ -143,7 +143,7 @@ theorem rDet_tangentToSquare (T : IsometricTriple) (x : Excess.Tp) :
   change rDet x = 4 / 5 * detectionProbability Pi10 (spinorTransport T (Waves.tangentToSquare x))
   rw [detectionProbability_spinorTransport, Waves.rDet_tangentToSquare]
 
-/-- The inverse unitary followed by the inclusion into the triangle's ambient state space. -/
+/-- The inverse unitary followed by the inclusion into the triangle's Hilbert space. -/
 def squareToTangent (T : IsometricTriple) : Space 4 2 →ₗᵢ[ℂ] Space 3 3 :=
   Waves.squareToTangent.comp (spinorTransport T).symm.toLinearIsometry
 

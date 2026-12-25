@@ -5,7 +5,8 @@ public import QuantumLoops.Triality.Orbit
 public import QuantumLoops.Excess.WaveReadings
 public import QuantumLoops.Isotopy.Norm
 
-/-! Octonion coordinates for an arbitrary normalized Hermitian Okubo isotope. -/
+/-! Octonion coordinates for the isotope of Okubo's product, the product made unital by means of
+`h`, for any traceless Hermitian `h` with `ν(h) = 1`. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +17,7 @@ open QuantumLoops.Excess QuantumLoops.Variable
 
 namespace QuantumLoops.Triality
 
-/-- The Hermitian Okubo product on the real traceless modes. -/
+/-- Okubo's product on the traceless Hermitian matrices, the real traceless modes. -/
 def realOkubo (A B : realTraceZero) : realTraceZero :=
   ⟨okubo A.1 B.1, trace_okubo _ _, Isotopy.okubo_isHermitian A.2.2 B.2.2⟩
 
@@ -48,7 +49,7 @@ def leftLinear (h : realTraceZero) : realTraceZero →ₗ[ℝ] realTraceZero whe
     simp only [okubo, Matrix.smul_mul, Matrix.mul_smul, traceless_smul, smul_add]
     module
 
-/-- The quadratic norm of a real traceless Hermitian mode. -/
+/-- The quadratic form `ν` on the real traceless modes. -/
 def modeNormSq (x : realTraceZero) : ℝ := octNormSq (hermitianModeEquiv x)
 
 theorem modeNormSq_eq_nu (x : realTraceZero) : (modeNormSq x : ℂ) = nu x.1 :=
@@ -90,11 +91,11 @@ theorem left_isometric (h : realTraceZero) (hh : modeNormSq h = 1) (A : realTrac
     modeNormSq (realOkubo h A) = modeNormSq A := by
   rw [modeNormSq_okubo, hh, _root_.one_mul]
 
-/-- Right multiplication by a normalized Hermitian mode. -/
+/-- Right multiplication by a traceless Hermitian `h` with `ν(h) = 1`. -/
 def rightH (h : realTraceZero) (hh : modeNormSq h = 1) : realTraceZero ≃ₗ[ℝ] realTraceZero :=
   modeNormEquiv (rightLinear h) (right_isometric h hh)
 
-/-- Left multiplication by a normalized Hermitian mode. -/
+/-- Left multiplication by a traceless Hermitian `h` with `ν(h) = 1`. -/
 def leftH (h : realTraceZero) (hh : modeNormSq h = 1) : realTraceZero ≃ₗ[ℝ] realTraceZero :=
   modeNormEquiv (leftLinear h) (left_isometric h hh)
 
@@ -104,7 +105,7 @@ theorem rightH_apply (h : realTraceZero) (hh : modeNormSq h = 1) (A : realTraceZ
 theorem leftH_apply (h : realTraceZero) (hh : modeNormSq h = 1) (A : realTraceZero) :
     leftH h hh A = realOkubo h A := rfl
 
-/-- The unital isotope of the real Okubo product determined by h. -/
+/-- The isotope of Okubo's product: the product made unital by means of `h`. -/
 def hProduct (h : realTraceZero) (hh : modeNormSq h = 1)
     (X Y : realTraceZero) : realTraceZero :=
   realOkubo ((rightH h hh).symm X) ((leftH h hh).symm Y)
@@ -158,7 +159,7 @@ theorem baseFactors_product (A B : realTraceZero) :
     octMul (baseRight A) (baseLeft B) = hermitianModeEquiv (realOkubo A B) :=
   (Isotopy.output_okubo A.1 B.1 A.2.1 B.2.1 A.2.2 B.2.2).symm
 
-/-- Every Hermitian Okubo isotope determined by a normalized mode is isomorphic to the real
+/-- For every traceless Hermitian `h` with `ν(h) = 1` the isotope is isomorphic to the real
 octonions by an isometric map. -/
 theorem exists_isometric_isotope_equiv (h : realTraceZero) (hh : modeNormSq h = 1) :
     ∃ ψ : realTraceZero ≃ₗ[ℝ] Octonion,
@@ -200,7 +201,7 @@ theorem isotope_equiv_norm (h : realTraceZero) (hh : modeNormSq h = 1)
   rw [show f (ψ₀ A) = ψ A by simp [f], hN A] at hn
   exact hn
 
-/-- The three factor maps for any normalized h and any multiplicative choice of ψ. -/
+/-- The three factor maps for any `h` with `ν(h) = 1` and any multiplicative choice of ψ. -/
 theorem exists_triality_of_isotope_equiv (h : realTraceZero) (hh : modeNormSq h = 1)
     (ψ : realTraceZero ≃ₗ[ℝ] Octonion)
     (hψ : ∀ A B, ψ (hProduct h hh A B) = octMul (ψ A) (ψ B)) :

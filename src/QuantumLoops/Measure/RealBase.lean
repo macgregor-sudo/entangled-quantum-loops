@@ -7,7 +7,7 @@ public import QuantumLoops.Measure.NormalForm
 /-!
 # The real form at the base point `e₀`
 
-The real-algebra comparison at the base point
+The clauses of `theorem_B_real` at the base point
 `e₀ = 𝟏/√3`, where the objects attached to a unit maximizer are those of the base structure
 (`QuantumLoops.Measure.Transport`). The file `QuantumLoops.Measure.Real` carries each statement to
 an arbitrary unit maximizer `e = ζ g e₀`.
@@ -15,27 +15,27 @@ an arbitrary unit maximizer `e = ζ g e₀`.
 ## Main results
 
 * `exists_phase_of_rDet_max`: a unit vector with `r(e) = 2/15` is `ζ g e₀` with `|ζ| = 1` and `g` in
-  compact `E₆` (the reduction step of the zero and maximum classification), from the normal form the Albert normal forms
+  compact `E₆` (used for `thm:plane` (c)), from the normal form `thm:diagonal`
   and `eq:triangle:rdiag`.
 * `rDet_tauMap`: `τ` preserves `r`.
 * `idempotent_iff_coherent_e0`, `coherent_overlap_iff_e0`, `coherent_overlap_transitive_e0`: the
-  primitive idempotents of `(J, ∘)` are the coherent states `c` with `⟪e₀, c⟫ = 1/√3`, equivalently
-  the coherent `c ∈ J` with `⟪e₀, c⟫ > 0`; compact `F₄` is transitive on the coherent rays with
-  `|⟪e₀, c⟫|² = 1/3` (the real-algebra comparison).
+  idempotents of trace one of `(J, ∘)` are the unit zeros `c` of `r` with `⟪e₀, c⟫ = 1/√3`,
+  equivalently the unit zeros `c ∈ J` with `⟪e₀, c⟫ > 0`; compact `F₄` is transitive on the rays of
+  the unit zeros with `|⟪e₀, c⟫|² = 1/3` (`theorem_B_real`).
 * `FE_e0_eq`: `F_{e₀} = 3√6 N`.
-* `FE_angular_e0`, `FE_e0_mem_Icc`, `exists_FE_e0_eq`: the angular formula of the real-algebra comparison and
+* `FE_angular_e0`, `FE_e0_mem_Icc`, `exists_FE_e0_eq`: the formula for `r(cos θ e₀ + sin θ y)` and
   the range `[−1, 1]` of `F_{e₀}`.
 * `albertCartanForm_e0`: `F_{e₀}` on `J ∩ e₀⊥` is Cartan's isoparametric cubic with scale `√6`,
   through the Albert coordinates of `QuantumLoops.Measure.AlbertCoordinates`.
 
 ## Proof
 
-The angular formula and the range of `F_{e₀}` reduce, through the Albert normal forms, to a diagonal
-element `(diag ξ, 0, 0)` with `Σ ξ = 0` and `Σ ξ² = 1`, where both become polynomial identities in
-`ξ`; the bound `|3√6 ξ₁ξ₂ξ₃| ≤ 1` is the nonnegativity of the discriminant
+The formula for `r(cos θ e₀ + sin θ y)` and the range of `F_{e₀}` reduce, through `quoted_b`, to a
+diagonal element `(diag ξ, 0, 0)` with `Σ ξ = 0` and `Σ ξ² = 1`, where both become polynomial
+identities in `ξ`; the bound `|3√6 ξ₁ξ₂ξ₃| ≤ 1` is the nonnegativity of the discriminant
 `∏ (ξᵢ − ξⱼ)² = (Σ ξ²)³/2 − 27 (ξ₁ξ₂ξ₃)²`. The Cartan cubic is `√6 Tr((a ∘ a) ∘ a)`; the identity
-`Tr((x ∘ x) ∘ x) = ⟪τ x^#, x⟫` for traceless `x ∈ J` needs only the Jordan square formula and
-the sharp map formulas, no Newton identity.
+`Tr((x ∘ x) ∘ x) = ⟪τ x^#, x⟫` for traceless `x ∈ J` needs only the formula `jsq` for the
+square and the sharp map formulas, no Newton identity.
 
 ## References
 
@@ -104,8 +104,8 @@ theorem diagState_const_eq_e0 : diagState (fun _ => (Real.sqrt 3)⁻¹) = e0 := 
 
 /-! ## Unit maximizers are in the orbit of `e₀` -/
 
-/-- The reduction step of the zero and maximum classification: a unit vector `e` with `r(e) = 2/15` is `ζ g e₀` with
-`|ζ| = 1` and `g` in compact `E₆`. By the Albert normal forms, `e = ζ g (diag l, 0, 0)` with `l ≥ 0`;
+/-- The step used for `thm:plane` (c): a unit vector `e` with `r(e) = 2/15` is `ζ g e₀` with
+`|ζ| = 1` and `g` in compact `E₆`. By `thm:diagonal`, `e = ζ g (diag l, 0, 0)` with `l ≥ 0`;
 by `eq:triangle:rdiag`, `r(e) = (1/5)(1 − Σ lᵢ⁴)` with `Σ lᵢ² = 1`, so `Σ lᵢ⁴ = 1/3`, which forces
 `lᵢ² = 1/3` for every `i`, and `(diag l, 0, 0) = e₀`. -/
 theorem exists_phase_of_rDet_max {e : Space 3 3} (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
@@ -139,14 +139,14 @@ theorem exists_phase_of_rDet_max {e : Space 3 3} (he : ‖e‖ = 1) (hr : rDet e
   rw [hx, ← diagState_const_eq_e0, ← funext hli]
   rfl
 
-/-! ## The conjugation preserves `r` -/
+/-! ## The antiunitary map `τ` preserves `r` -/
 
-/-- The real-algebra comparison at `e₀`: `r(τ x) = r(x)`, since `(τ x)^# = τ(x^#)` and `r = (2/5)‖x^#‖²`. -/
+/-- `theorem_B_real` at `e₀`: `r(τ x) = r(x)`, since `(τ x)^# = τ(x^#)` and `r = (2/5)‖x^#‖²`. -/
 theorem rDet_tauMap (x : Space 3 3) : rDet (tauMap x) = rDet x := by
   rw [Triangle.rDet_eq, Triangle.rDet_eq, ← norm_sharpMap, ← norm_sharpMap, (sharp_b 0 x).2.2,
     norm_tauMap]
 
-/-! ## Primitive idempotents and coherent states at `e₀` -/
+/-! ## Idempotents of trace one and unit zeros at `e₀` -/
 
 /-- `⟪e₀, (E₁₁, 0, 0)⟫ = 1/√3`. -/
 theorem inner_e0_E11 : ⟪e0, E11⟫_ℂ = (Real.sqrt 3 : ℂ)⁻¹ := by
@@ -161,7 +161,7 @@ theorem inner_one_eq_mul_inner_e0 (z : Space 3 3) :
   rw [e0, inner_smul_left]
   simp [h3]
 
-/-- A phase multiple of a coherent state is coherent. -/
+/-- A phase multiple of a unit zero of `r` is a unit zero. -/
 theorem isCoherent_smul {η : ℂ} (hη : ‖η‖ = 1) {c : Space 3 3} (hc : IsCoherent c) :
     IsCoherent (η • c) :=
   (isCoherent_phase_iff compactE6_refl hη c).2 hc
@@ -182,8 +182,8 @@ theorem FE_e0_map {h : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hh : h ∈ compactE6
     (z : Space 3 3) : FE e0 (h z) = FE e0 z := by
   simpa [h0] using FE_phase hh (ζ := 1) (by simp) z
 
-/-- The real-algebra comparison at `e₀`: the idempotents of trace one of `(J, ∘)` are exactly the coherent
-states `c` with `⟪e₀, c⟫ = 1/√3`. -/
+/-- `theorem_B_real` at `e₀`: the idempotents of trace one of `(J, ∘)` are exactly the unit
+zeros `c` of `r` with `⟪e₀, c⟫ = 1/√3`. -/
 theorem idempotent_iff_coherent_e0 (c : Space 3 3) :
     (tauMap c = c ∧ jmul c c = c ∧ ⟪one, c⟫_ℂ = 1) ↔
       (IsCoherent c ∧ ⟪e0, c⟫_ℂ = (Real.sqrt 3 : ℂ)⁻¹) := by
@@ -206,8 +206,8 @@ theorem idempotent_iff_coherent_e0 (c : Space 3 3) :
     rw [jmul_self, jsq, (sharpMap_eq_zero_iff c).2 hq, htr, inner_zero_right]
     simp
 
-/-- The real-algebra comparison at `e₀`: a coherent state has `⟪e₀, c⟫ = 1/√3` if and only if it lies in `J`
-and `⟪e₀, c⟫` is real and positive. -/
+/-- `theorem_B_real` at `e₀`: a unit zero `c` of `r` has `⟪e₀, c⟫ = 1/√3` if and only if it lies in
+`J` and `⟪e₀, c⟫` is real and positive. -/
 theorem coherent_overlap_iff_e0 (c : Space 3 3) :
     (IsCoherent c ∧ ⟪e0, c⟫_ℂ = (Real.sqrt 3 : ℂ)⁻¹) ↔
       (IsCoherent c ∧ tauMap c = c ∧ 0 < (⟪e0, c⟫_ℂ).re ∧ (⟪e0, c⟫_ℂ).im = 0) := by
@@ -238,8 +238,8 @@ theorem coherent_overlap_iff_e0 (c : Space 3 3) :
     push_cast
     rfl
 
-/-- The real-algebra comparison at `e₀`: compact `F₄` (the elements of compact `E₆` fixing `e₀`) is
-transitive on the rays of the coherent states with `|⟪e₀, c⟫|² = 1/3`. -/
+/-- `theorem_B_real` at `e₀`: compact `F₄` (the elements of compact `E₆` fixing `e₀`) is
+transitive on the rays of the unit zeros of `r` with `|⟪e₀, c⟫|² = 1/3`. -/
 theorem coherent_overlap_transitive_e0 {c c' : Space 3 3} (hc : IsCoherent c) (hc' : IsCoherent c')
     (h : ‖⟪e0, c⟫_ℂ‖ ^ 2 = 1 / 3) (h' : ‖⟪e0, c'⟫_ℂ‖ ^ 2 = 1 / 3) :
     ∃ k ∈ compactE6, k e0 = e0 ∧ ∃ η : ℂ, ‖η‖ = 1 ∧ k c = η • c' := by
@@ -280,13 +280,14 @@ theorem coherent_overlap_transitive_e0 {c c' : Space 3 3} (hc : IsCoherent c) (h
 
 /-! ## The cubic `F_{e₀}` -/
 
-/-- The real-algebra comparison: `F_{e₀} = 3√6 N`, on all of `ℂ²⁷` (Euler: `3 N(y) = ⟪τ y^#, y⟫`). -/
+/-- `F_{e₀} = 3√6 N` on all of `ℂ²⁷`; `theorem_B_real` states it on `J0`
+(Euler: `3 N(y) = ⟪τ y^#, y⟫`). -/
 theorem FE_e0_eq (y : Space 3 3) : FE e0 y = 3 * Real.sqrt 6 * Ncubic y := by
   rw [FE_e0, ← (sharp_a y y).2]
   ring
 
 /-- A unit `y ∈ J ∩ e₀⊥` is `h (diag ξ, 0, 0)` with `h` in compact `F₄`, `Σ ξ = 0` and `Σ ξ² = 1`
-(the Albert normal forms). -/
+(`quoted_b`). -/
 theorem exists_diagState_of_unit {y : Space 3 3} (hy : tauMap y = y) (h0 : ⟪e0, y⟫_ℂ = 0)
     (h1 : ‖y‖ = 1) :
     ∃ h : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, h ∈ compactE6 ∧ h e0 = e0 ∧ ∃ ξ : Fin 3 → ℝ,
@@ -310,7 +311,7 @@ theorem sqrt_two_mul_sqrt_six : Real.sqrt 2 * Real.sqrt 6 = 2 * Real.sqrt 3 := b
   rw [← Real.sqrt_mul (by norm_num), show (2 : ℝ) * 6 = 2 ^ 2 * 3 by norm_num,
     Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
-/-- The real-algebra comparison at `e₀`: for a unit `y ∈ J ∩ e₀⊥`, `F_{e₀}(y)` is real and
+/-- `theorem_B_real` at `e₀`: for a unit `y ∈ J ∩ e₀⊥`, `F_{e₀}(y)` is real and
 `r(cos θ e₀ + sin θ y) = (2/5)(cos⁴θ/3 + sin⁴θ/4 − (√2/3) cos θ sin³θ F_{e₀}(y))`. -/
 theorem FE_angular_e0 {y : Space 3 3} (hy : tauMap y = y) (h0 : ⟪e0, y⟫_ℂ = 0) (h1 : ‖y‖ = 1) :
     (FE e0 y).im = 0 ∧ ∀ θ : ℝ,
@@ -348,7 +349,7 @@ theorem FE_angular_e0 {y : Space 3 3} (hy : tauMap y = y) (h0 : ⟪e0, y⟫_ℂ 
       2 * b * c * (Real.sqrt 2 * Real.sqrt 6) + s) / 10) * hsq' +
     (b * c * s ^ 3 * (2 * b ^ 2 - 1) / 5) * sqrt_two_mul_sqrt_six
 
-/-- The real-algebra comparison at `e₀`: on unit `y ∈ J ∩ e₀⊥`, `F_{e₀}(y) ∈ [−1, 1]`. -/
+/-- `theorem_B_real` at `e₀`: on unit `y ∈ J ∩ e₀⊥`, `F_{e₀}(y) ∈ [−1, 1]`. -/
 theorem FE_e0_mem_Icc {y : Space 3 3} (hy : tauMap y = y) (h0 : ⟪e0, y⟫_ℂ = 0) (h1 : ‖y‖ = 1) :
     (FE e0 y).re ∈ Set.Icc (-1 : ℝ) 1 := by
   obtain ⟨h, hh, he0, ξ, rfl, hsum, hsq⟩ := exists_diagState_of_unit hy h0 h1
@@ -372,7 +373,7 @@ theorem FE_e0_mem_Icc {y : Space 3 3} (hy : tauMap y = y) (h0 : ⟪e0, y⟫_ℂ 
   constructor <;> nlinarith [sq_nonneg (3 * Real.sqrt 6 * (ξ 0 * ξ 1 * ξ 2) - 1),
     sq_nonneg (3 * Real.sqrt 6 * (ξ 0 * ξ 1 * ξ 2) + 1)]
 
-/-- The real-algebra comparison at `e₀`: every value in `[−1, 1]` is `F_{e₀}(y)` for a unit diagonal
+/-- `theorem_B_real` at `e₀`: every value in `[−1, 1]` is `F_{e₀}(y)` for a unit diagonal
 `y ∈ J ∩ e₀⊥`. -/
 theorem exists_FE_e0_eq {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 1) :
     ∃ y : Space 3 3, (tauMap y = y ∧ ⟪e0, y⟫_ℂ = 0 ∧ ‖y‖ = 1) ∧ (FE e0 y).re = t := by
@@ -418,8 +419,8 @@ theorem exists_FE_e0_eq {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 1) :
     change 4 * c ^ 3 - 3 * c = -t at h3θ
     linear_combination 6 * c * s ^ 2 * hu + 18 * c * hcs - 6 * h3θ - t * hv
 
-/-- The real-algebra comparison at `e₀`: on `J ∩ e₀⊥` (`J0`), `Re F_{e₀}` is Cartan's isoparametric cubic with
-scale `√6`: there is a real linear isometry of `J0` onto the traceless octonionic Hermitian matrices
+/-- `theorem_B_real` at `e₀`: on `J ∩ e₀⊥` (`J0`), `Re F_{e₀}` is Cartan's isoparametric cubic with
+scale `√6`: there is a real linear isometry of `J0` onto the traceless Hermitian octonionic matrices
 (trace form `Tr(a ∘ b)`) carrying `Re F_{e₀}(y)` to `√6 Tr((a ∘ a) ∘ a)`. -/
 theorem albertCartanForm_e0 :
     AlbertCartanForm (fun y : J0 => (FE e0 (y : Space 3 3)).re) (Real.sqrt 6) := by

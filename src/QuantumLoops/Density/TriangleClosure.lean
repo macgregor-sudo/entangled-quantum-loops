@@ -5,7 +5,7 @@ public import QuantumLoops.Density.TriangleInvertible
 public import QuantumLoops.Density.ChartSpan
 public import Mathlib.Topology.Algebra.Polynomial
 
-/-! The triangle zero set is the closure of the rescaled special-linear triangles. -/
+/-! The triangle zero set is the closure of the rescaled special linear loops on the triangle. -/
 
 @[expose] public section
 noncomputable section
@@ -226,8 +226,8 @@ private theorem isClosed_qMap_zero : IsClosed {x : Space 3 3 | qMap x = 0} := by
   simp only [Triangle.qMap_apply_eq_sum]
   exact continuous_finsetSum _ fun t _ => ((continuous_const.mul (hc _)).mul (hc _))
 
-/-- The zero set of the triangle test is the ordinary closure of the scalar multiples of closed
-    special-linear triangles (prop:A3:closure, triangle). -/
+/-- The zero set of the triangle's test is the ordinary closure of the scalar multiples of special
+    linear loops (prop:A3:closure, triangle). -/
 theorem triangle_zero_set_eq_closure :
     {x : Space 3 3 | rDet x = 0} = closure scaledTriangleLoops := by
   have hzero : {x : Space 3 3 | rDet x = 0} = {x : Space 3 3 | qMap x = 0} := by

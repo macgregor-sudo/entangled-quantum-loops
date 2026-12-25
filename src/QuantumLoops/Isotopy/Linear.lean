@@ -15,7 +15,7 @@ open scoped Matrix
 
 namespace QuantumLoops.Isotopy
 
-/-- A complex trace-zero mode. -/
+/-- A complex traceless mode. -/
 def traceZero : Submodule ℂ Mat3 where
   carrier := {A | A.trace = 0}
   zero_mem' := Matrix.trace_zero _ _
@@ -73,14 +73,14 @@ def twistEquiv (s : ℂ) (hs : s ^ 2 = 3) : Coords ≃ₗ[ℂ] Coords :=
       change twist s (twist (-s) a) = a
       simpa only [neg_neg] using twist_inv (-s) (by rw [neg_sq, hs]) a⟩
 
-/-- Output factor of the complex-linear identification. -/
+/-- Output factor of the complex linear identification. -/
 def outputEquivC : traceZero ≃ₗ[ℂ] OctC := LinearEquiv.trans coordsEquiv octOfEquiv
 
-/-- First input factor of the complex-linear identification. -/
+/-- First input factor of the complex linear identification. -/
 def rightInputEquivC : traceZero ≃ₗ[ℂ] OctC :=
   LinearEquiv.trans coordsEquiv (LinearEquiv.trans (twistEquiv sqrt3 Waves.sqrt3_sq) octOfEquiv)
 
-/-- Second input factor of the complex-linear identification. -/
+/-- Second input factor of the complex linear identification. -/
 def leftInputEquivC : traceZero ≃ₗ[ℂ] OctC :=
   LinearEquiv.trans coordsEquiv
     (LinearEquiv.trans (twistEquiv (-sqrt3) (by rw [neg_sq, Waves.sqrt3_sq])) octOfEquiv)

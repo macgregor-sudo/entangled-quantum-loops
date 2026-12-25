@@ -9,7 +9,7 @@ public import QuantumLoops.Geometry.Transport
 # Transport for every choice of octonion coordinates
 
 The same inverse map from the square works in the operator identity and in
-the curvature calculation. Changing the base point changes only the last
+the curvature calculation. Changing the unit zero changes only the last
 unitary in that map.
 -/
 
@@ -28,7 +28,7 @@ variable (h : Excess.realTraceZero) (hh : Triality.modeNormSq h = 1)
 
 /-- The inverse of the transported square coordinates has range exactly the
 directions of zero excess. In this chart the two eigenspaces have dimensions
-ten and 126, independently of the unit and the octonion isomorphism. -/
+ten and 126, independently of the choice of `h` and `ψ`. -/
 theorem isotope_transport {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) :
     let T := Variable.isotopeTriple h hh ψ hψ
@@ -41,7 +41,7 @@ theorem isotope_transport {ζ : ℂ} (hζ : ‖ζ‖ = 1)
   exact transport (Variable.squareToTangent T) (Variable.range_squareToTangent T)
     (Variable.rDet_squareToTangent T) (g.trans (phaseIso ζ hζ)) (rDet_phase hg hζ)
 
-/-- At the transported base point the inverse transport in the square map
+/-- At the image `g p` of the reference state `p` the inverse transport in the square map
 cancels the transport of the two tangent vectors. -/
 theorem isotope_curvature_transport (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hg : g ∈ compactE6)
     (x y : Space 3 3) (hx : RealTangent x) (hy : RealTangent y)

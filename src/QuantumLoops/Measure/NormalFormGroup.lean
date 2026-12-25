@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 /-!
 # The group of compact `E₆` and the phases, and compactness of its orbits
 
-Tools for the Albert normal forms (`QuantumLoops.Measure.NormalForm`).
+Tools for the diagonal normal forms (`QuantumLoops.Measure.NormalForm`).
 
 ## Main results
 
@@ -223,7 +223,7 @@ theorem exists_reach_max (x : Space 3 3) :
 
 /-! ## Real diagonalization on `J` -/
 
-/-- A compact automorphism of the native Albert algebra, read on `Hermitian3`. -/
+/-- A compact automorphism of the Albert algebra `Glennie.Albert`, read on `Hermitian3`. -/
 def hermitianAut (G : Glennie.CompactAutomorphism) : Hermitian3 ≃ₗ[ℝ] Hermitian3 :=
   (toGlennieEquiv.trans G.equiv).trans toGlennieEquiv.symm
 
@@ -240,7 +240,7 @@ lemma hermitianAut_jordanMul (G : Glennie.CompactAutomorphism) (a b : Hermitian3
   simp only [hermitianAut, LinearEquiv.trans_apply, toGlennieEquiv_apply, toGlennie_jordanMul,
     G.map_jordan, toGlennieEquiv_symm_jordan]
 
-/-- A real diagonal octonionic Hermitian matrix has coordinates `(diag ξ, 0, 0)`. -/
+/-- A real diagonal Hermitian octonionic matrix has coordinates `(diag ξ, 0, 0)`. -/
 lemma albertCoord_diagonal (ξ : Fin 3 → ℝ) :
     albertCoord (ξ, fun _ => 0) = ofBlocks ![Matrix.diagonal (fun i => (ξ i : ℂ)), 0, 0] := by
   ext ⟨l, i, j⟩

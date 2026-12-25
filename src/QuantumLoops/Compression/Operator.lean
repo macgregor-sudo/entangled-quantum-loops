@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 # Compression to the symmetric square
 
 In the coordinates given by a tangent isometry the compressed test acts on
-the symmetric square of the square's state space. Working on this subspace
+the symmetric square of the square's Hilbert space. Working on this subspace
 keeps the alternating tensors out of the zero eigenspace.
 -/
 
@@ -68,7 +68,7 @@ theorem compressed_eq (ι : Space 4 2 →ₗᵢ[ℂ] Space 3 3)
   rw [he, ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul,
     IsTest.comp_symProj hp, IsTest.symProj_comp hp]
 
-/-- The symmetric square of the sixteen-dimensional state space. -/
+/-- The symmetric square of the sixteen-dimensional Hilbert space. -/
 abbrev S := ↥(symSub 4 2 2)
 
 /-- The endomorphism on the symmetric square represented by an ambient operator. -/
@@ -76,7 +76,7 @@ def onSym (A : Op 4 2 2) : Module.End ℂ S :=
   ((symSub 4 2 2).orthogonalProjectionOnto ∘L A ∘L
     (symSub 4 2 2).subtypeL).toLinearMap
 
-/-- On a symmetric input the square's ten-dimensional projection already has symmetric output. -/
+/-- On a symmetric input the square test `Π₁₀` already has symmetric output. -/
 theorem onSym_scaled_apply (x : S) :
     (onSym ((4 / 5 : ℂ) • Pi10) x : Copies 4 2 2) = (4 / 5 : ℂ) • Pi10 x := by
   change symProj 4 2 2 ((4 / 5 : ℂ) • Pi10 x) = _

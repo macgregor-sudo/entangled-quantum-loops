@@ -10,18 +10,19 @@ public import QuantumLoops.Triangle.Space
 
 `thm:power` and `thm:optimal` (a), including a spanning result using only two reversed links.
 
-* (a) `Π₂₇` is unambiguous (`isUnambiguous_Pi27`) and detects every reversed loop `ψᵢ(g)` with
-  probability `16/135` (`detectionProbability_Pi27_revState`); hence `power Π₂₇ = 16/135`
+* (a) `Π₂₇` is unambiguous (`isUnambiguous_Pi27`) and detects every reversed state `revState i g`
+  with probability `16/135` (`detectionProbability_Pi27_revState`); hence `power Π₂₇ = 16/135`
   (`power_Pi27`) and `16/135 ≤ p*(3,3)` (`le_pStar_triangle`). The test `Π₂₇` annihilates `ψ₀(g) ⊗ ψ₀(g)` because `q(ψ₀(g)) = 0`.
-* The vectors `q(ψᵢ(g))` span `ℂ²⁷`; the reversals of the first two links already do
+* The vectors `q(revState i g)` span `ℂ²⁷`; the reversals of the first two links already do
   (`span_qMap_revState`, `span_qMap_revState_two_links`). The key input is that a linear form on
   `M_d(ℂ)` that is constant on `SU(d)` vanishes (`eq_zero_of_forall_su_eq_const`), proved from the
-  polynomial statement of extension to complex determinant-one frames and the scalar matrices `ω·1`, `ω` a primitive `d`-th
-  root of unity.
+  polynomial statement `homogeneous_eq_zero_of_su` and the scalar matrices `ω·1`, `ω` a primitive
+  `d`-th root of unity.
 * (b), (c) `p*(3,3) = 16/135` (`pStar_triangle`), and an unambiguous test of power `16/135` equals
   `Π₂₇` (`eq_Pi27_of_power`). These use `thm:forms`, `W = span of the vectors of the entries of q`
-  (`unambSpace 3 3 2 = formSpan qEntries`, `space_eq`). With it `Π_W = Π₂₇`, and `Π₂₇ (ψᵢ(g) ⊗ ψᵢ(g)) = (2/5) Q† q(ψᵢ(g))`
-  spans the range `Q† ℂ²⁷` of `Π₂₇`, so the reversal span `L` of `lem:tests` is all of `W`.
+  (`unambSpace 3 3 2 = formSpan qEntries`, `space_eq`). With it `Π_W = Π₂₇`, and for
+  `y = revState i g` the vectors `Π₂₇ (y ⊗ y) = (2/5) Q† q(y)` span the range `Q† ℂ²⁷` of `Π₂₇`, so
+  the reversal span `L` of `lem:tests` is all of `W`.
 
 ## Conventions
 
@@ -38,14 +39,14 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Triangle
 
-/-! ## Part (a). Detection on a reversed loop -/
+/-! ## Part (a). Detection on a reversed state -/
 
 /-- `thm:power`: `Π₂₇` is unambiguous. It is a test, and it annihilates
 `ψ₀(g) ⊗ ψ₀(g)` because `q(ψ₀(g)) = 0`. -/
 theorem isUnambiguous_Pi27 : IsUnambiguous Pi27 :=
   ⟨isTest_Pi27, fun g => (Pi27_tpow_eq_zero_iff _).2 (qMap_refState g)⟩
 
-/-- `thm:power`: `Π₂₇` detects every reversed loop `ψᵢ(g)` with probability `16/135`. -/
+/-- `thm:power`: `Π₂₇` detects every reversed state `revState i g` with probability `16/135`. -/
 theorem detectionProbability_Pi27_revState (g : Frames 3 3) (i : Fin 3) :
     detectionProbability Pi27 (revState i g) = 16 / 135 :=
   rDet_revState i g
@@ -58,11 +59,11 @@ theorem power_Pi27 : power Pi27 = 16 / 135 :=
 theorem le_pStar_triangle : (16 / 135 : ℝ) ≤ pStar 3 3 2 :=
   power_Pi27 ▸ Core.le_pStar isUnambiguous_Pi27
 
-/-! ## The vectors `q(ψᵢ(g))` span `ℂ²⁷` -/
+/-! ## The vectors `q(revState i g)` span `ℂ²⁷` -/
 
 /-- A linear form `U ↦ ∑ᵢⱼ conj(Yᵢⱼ) Uᵢⱼ` on `M_d(ℂ)`, `d ≥ 2`, that is constant on `SU(d)` is zero:
 `Y = 0`. The constant vanishes because `SU(d)` is stable under the scalar `ω`, a primitive `d`-th
-root of unity; a linear form vanishing on `SU(d)` is zero by extension to complex determinant-one frames. -/
+root of unity; a linear form vanishing on `SU(d)` is zero by `homogeneous_eq_zero_of_su`. -/
 theorem eq_zero_of_forall_su_eq_const {d : ℕ} (hd : 1 < d) (Y : Matrix (Fin d) (Fin d) ℂ) (c : ℂ)
     (h : ∀ U ∈ Matrix.specialUnitaryGroup (Fin d) ℂ, ∑ i, ∑ j, conj (Y i j) * U i j = c) :
     Y = 0 := by
@@ -94,7 +95,7 @@ theorem eq_zero_of_forall_su_eq_const {d : ℕ} (hd : 1 < d) (Y : Matrix (Fin d)
     have h4 : (ω - 1) * c = 0 := by rw [sub_mul, h2]; ring
     exact (mul_eq_zero.1 h4).resolve_left (sub_ne_zero.2 (hω.ne_one hd))
   subst hc
-  -- The linear polynomial `∑ conj(Yᵢⱼ) Xᵢⱼ` vanishes on `SU(d)`, hence is zero (extension to complex determinant-one frames).
+  -- The linear polynomial `∑ conj(Yᵢⱼ) Xᵢⱼ` vanishes on `SU(d)`, hence is zero (`homogeneous_eq_zero_of_su`).
   let f : MvPolynomial (Fin d × Fin d) ℂ :=
     ∑ p : Fin d × Fin d, MvPolynomial.C (conj (Y p.1 p.2)) * MvPolynomial.X p
   have hf : f.IsHomogeneous 1 := by
@@ -120,7 +121,7 @@ theorem inner_eq_sum_blocks (y x : Space 3 3) :
     Finset.sum_congr rfl fun j _ => ?_
   ring
 
-/-- `thm:power` paired with `y`: `⟪y, q(ψᵢ(g))⟫ = (2/9) ∑_{l ≠ i} ⟪yₗ, Uₗ₊₁Uₗ†⟫`. -/
+/-- `thm:power` paired with `y`: `⟪y, q(revState i g)⟫ = (2/9) ∑_{l ≠ i} ⟪yₗ, Uₗ₊₁Uₗ†⟫`. -/
 theorem inner_qMap_revState (y : Space 3 3) (i : Fin 3) (g : Frames 3 3) :
     ⟪y, qMap (revState i g)⟫_ℂ = ∑ l, if l = i then 0 else (2 / 9 : ℂ) *
       ∑ a, ∑ b, conj (block y l a b) *
@@ -198,7 +199,7 @@ theorem span_qMap_revState_two_links :
   · exact congrFun (congrFun hy1 a) b
   · exact congrFun (congrFun hy2 a) b
 
-/-- Proof of `thm:optimal`: the vectors `q(ψᵢ(g))`, over all frames and links, span `ℂ²⁷`. -/
+/-- Proof of `thm:optimal`: the vectors `q(revState i g)`, over all frames and links, span `ℂ²⁷`. -/
 theorem span_qMap_revState :
     Submodule.span ℂ (Set.range fun p : Frames 3 3 × Fin 3 => qMap (revState p.2 p.1)) = ⊤ := by
   rw [eq_top_iff, ← span_qMap_revState_two_links]
@@ -213,7 +214,7 @@ theorem unambProj_eq_Pi27 :
     (unambSpace 3 3 2).starProjection = Pi27 := by
   rw [space_eq]; rfl
 
-/-- The span `L` of the projections `Π_W (ψᵢ(g) ⊗ ψᵢ(g))` of
+/-- The span `L` of the projections `Π_W (y ⊗ y)`, `y = revState i g`, of
 `lem:tests` is all of `W` (by `thm:forms`). -/
 theorem reversalSpan_eq_unambSpace :
     Loops.reversalSpan 3 3 2 = unambSpace 3 3 2 := by
@@ -223,7 +224,7 @@ theorem reversalSpan_eq_unambSpace :
   have hy : y ∈ Submodule.span ℂ
       (Set.range fun p : Frames 3 3 × Fin 3 => qMap (revState p.2 p.1)) := by
     rw [span_qMap_revState]; exact Submodule.mem_top
-  -- `Q† q(ψᵢ(g)) = (5/2) Π₂₇ (ψᵢ(g) ⊗ ψᵢ(g))` lies in `L`; `Q†` is linear.
+  -- `Q† q(y) = (5/2) Π₂₇ (y ⊗ y)`, `y = revState i g`, lies in `L`; `Q†` is linear.
   refine Submodule.span_induction (p := fun y _ => Qadj y ∈ Loops.reversalSpan 3 3 2)
     ?_ ?_ ?_ ?_ hy
   · rintro _ ⟨p, rfl⟩

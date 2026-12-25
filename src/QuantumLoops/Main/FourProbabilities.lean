@@ -28,8 +28,8 @@ namespace QuantumLoops.Main
 /-- Four probabilities per direction at equal weights. With `r± = r((a ± v)/√2)`,
 `D = 2r₊ + 2r₋ − r(a) − r(v)` and `B(a, v) = q(a + v) − q(a) − q(v)`: the identities
 `D = (2/5)(2 Re⟪q a, q v⟫ + ‖B‖²)` and `r₋ − r₊ = −(2/5) Re⟪q a + q v, B⟫` for all `a`, `v`.
-(a) At a coherent state `a`, `D = (2/5)‖B‖²`, and an isometry `ι` from `ℂ¹⁶ = H₄,₂` maps onto the
-vectors `v ⊥ a` with `D = 0`; on them `r₊ = r₋ = r(v)/4`, and `r₁₀(u) = 5 r±(a, ι u)`.
+(a) At a unit zero `a` of `r` (`IsCoherent`), `D = (2/5)‖B‖²`, and an isometry `ι` from `ℂ¹⁶ = H₄,₂`
+maps onto the vectors `v ⊥ a` with `D = 0`; on them `r₊ = r₋ = r(v)/4`, and `r₁₀(u) = 5 r±(a, ι u)`.
 (b) At a unit maximizer `e`, `D = (1/15)‖v − τ_e v‖²` for `v ⊥ e`; the vectors `v ⊥ e` with `D = 0`
 form a real subspace of dimension `26`, those with `τ_e v = v`; on it `F_e = (15/√2)(r₋ − r₊)`;
 at `e₀`, `r₋ − r₊ = (2√3/5) N` on `J ∩ e₀⊥`. -/
@@ -57,7 +57,7 @@ theorem four_probabilities :
   intro rp rm D B
   refine ⟨fun a v => ⟨Measure.fourPoint_eq a v, Measure.rMinus_sub_rPlus a v⟩, ?_, ?_,
     fun v hv h0 => Measure.rMinus_sub_rPlus_e0_eq_Ncubic hv h0⟩
-  · -- at a coherent state `a = ζ g E₁₁`, take `ι = g ∘ ι₀` of `Measure.restriction_fourPoint`
+  · -- at a unit zero `a = ζ g E₁₁`, take `ι = g ∘ ι₀` of `Measure.restriction_fourPoint`
     intro a ha
     have hq : qMap a = 0 := ((Triangle.isCoherent_iff a).1 ha).2
     obtain ⟨ζ, hζ, g, hg, rfl⟩ := (Measure.Null.isCoherent_iff_orbit_E11 a).1 ha

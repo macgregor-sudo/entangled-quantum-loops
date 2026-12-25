@@ -77,7 +77,7 @@ private theorem jmul_sub_right (x y z : Space 3 3) :
   rw [sub_eq_add_neg, Measure.Albert.jmul_add_right, ← neg_one_smul ℂ z,
     Measure.Albert.jmul_smul_right, neg_one_smul, ← sub_eq_add_neg]
 
-/-- The product with the adjoint is the cubic norm times the unit. -/
+/-- The product of `x` with `x^#`, the sharp map, is `N(x)` times the identity element. -/
 theorem triangle_mul_sharp (x : Space 3 3) : jmul x (sharpMap x) = Ncubic x • one := by
   have hunit : jmul x one = x := by
     apply splitCoord_injective
@@ -86,7 +86,8 @@ theorem triangle_mul_sharp (x : Space 3 3) : jmul x (sharpMap x) = Ncubic x • 
     Measure.Albert.jmul_smul_right, Measure.Albert.jmul_smul_right, triangle_cubic_identity, hunit]
   abel
 
-/-- The Fourier Albert matrix times its adjoint equals its determinant times the identity. -/
+/-- The Fourier Albert matrix times its Jordan adjugate equals its determinant times the
+identity. -/
 theorem albert_mul_adjoint (z : Measure.AlbertC) :
     Measure.complexAlbertMul z (albertAdjoint z) =
       albertComplexSmul (Measure.complexAlbertDet z) (hermitianOne, 0) := by

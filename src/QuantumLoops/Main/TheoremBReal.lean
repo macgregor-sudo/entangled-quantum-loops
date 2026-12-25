@@ -7,7 +7,7 @@ public import QuantumLoops.Measure.Real
 # The compared theorem on the real form at a unit maximizer
 
 Assembles the clauses of the compared theorem `theorem_B_real` of the statement file
-(the real-algebra comparison and `thm:reflection`) from the library: the pairing laws and the base-point
+(the real form at `e` and `thm:reflection`) from the library: the pairing laws and the base-point
 identities (`QuantumLoops.Measure.Transport`), the clauses at a unit maximizer
 (`QuantumLoops.Measure.Real`) and `F_{e₀} = 3√6 N` (`QuantumLoops.Measure.RealBase`).
 
@@ -25,14 +25,15 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Main
 
-/-- The real-algebra comparison and `thm:reflection`, at a unit vector `e` with `r(e) = 2/15`. (b) The
+/-- The real form and `thm:reflection`, at a unit vector `e` with `r(e) = 2/15`. (a) The
 pairing law of `τ_e`; `τ_e` is additive, conjugate linear, isometric, an involution, fixes `e`,
 preserves `r`, and its fixed space is invariant under the vector stabilizer of `e`; `τ_{e₀} = τ`.
-(c) The pairing law of `x^{#_e}`; `x^{#_{e₀}} = x^#` and `∘_{e₀} = ∘`; the fixed space of `τ_e`
-with `∘_e` is the Albert algebra (unit, trace, product); its primitive idempotents are the coherent
-`c` with `⟪e, c⟫ = 1/√3`, equivalently the coherent `c` fixed by `τ_e` with `⟪e, c⟫ > 0`.
-(a) The coherent rays with `|⟪e, c⟫|² = 1/3` are nonempty and form one orbit of the vector
-stabilizer of `e`. (d) The angular formula for `r(cos θ e + sin θ y)`, the range `[−1, 1]` of `F_e`,
+(b) The pairing law of `x^{#_e}`; `x^{#_{e₀}} = x^#` and `∘_{e₀} = ∘`; the fixed space of `τ_e`
+with `∘_e` is the Albert algebra (identity element, trace, product); its idempotents of trace one
+are the unit zeros `c` of `r` with `⟪e, c⟫ = 1/√3`, equivalently the unit zeros `c` fixed by `τ_e`
+with `⟪e, c⟫ > 0`.
+(c) The unit zeros `c` with `|⟪e, c⟫|² = 1/3` exist, and their rays form one orbit of the vector
+stabilizer of `e`. (d) The formula for `r(cos θ e + sin θ y)`, the range `[−1, 1]` of `F_e`,
 `F_{e₀} = 3√6 N` on `J ∩ e₀⊥`, and `F_e` on `J_e ∩ e⊥` is Cartan's cubic with scale `√6`.
 (e) The reflection `r(c − 2αe) = (8/15)|α|²(1 − |α|²)`, largest value `16/135` exactly at
 `|α|² = 1/3`. -/

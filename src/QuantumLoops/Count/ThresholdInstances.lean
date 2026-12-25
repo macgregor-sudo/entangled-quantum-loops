@@ -6,15 +6,16 @@ public import QuantumLoops.Count.Threshold
 /-!
 # Qubits and qutrits: instances of the copy threshold
 
-The qubit and qutrit consequences of `note:threshold`, and the parity criterion for zero power at all copy counts.
+The qubit and qutrit consequences of `note:threshold`, and the condition for zero power on any
+number of copies.
 
 * `d = 2`: with `γ = gcd(m, 2)`, `j = 2/γ`. For `m` even `γ = 2`, `j = 1` and the least number of
   copies is `(m − m/2)·1 = m/2`; for `m` odd `γ = 1`, `j = 2` is even and no number of copies works.
 * `d = 3`: for `m = 3` the least number is `min(3, 2) = 2`; for `m ≥ 4` it is `3`, since either
   `3 ∤ m` and only the value `d = 3` is available, or `3 ∣ m`, `m ≥ 6` and
   `min(3, m − m/3) = 3`.
-* the all-copy parity criterion: for `m, d ≥ 1`, `j = d/gcd(m, d)` is even exactly when the exponent of `2`
-  in `m` is smaller than in `d`. The exponent of `2` in `n` is `n.factorization 2`.
+* zero power on any number of copies: for `m, d ≥ 1`, `j = d/gcd(m, d)` is even exactly when the
+  exponent of `2` in `m` is smaller than in `d`. The exponent of `2` in `n` is `n.factorization 2`.
 
 ## Main results
 
@@ -122,8 +123,8 @@ theorem even_div_gcd_iff_factorization_lt {m d : ℕ} (hm : m ≠ 0) (hd : d ≠
   · intro hlt
     exact (Nat.prime_two.dvd_iff_one_le_factorization hj0).mpr (by omega)
 
-/-- The all-copy parity criterion with `note:threshold`: for `m ≥ 2` and `d ≥ 1`, `p*⁽ᵏ⁾(m,d) = 0` for
-every `k` exactly when `v₂(m) < v₂(d)`. -/
+/-- Zero power on any number of copies, from `note:threshold`: for `m ≥ 2` and `d ≥ 1`,
+`p*⁽ᵏ⁾(m,d) = 0` for every `k` exactly when `v₂(m) < v₂(d)`. -/
 theorem pStar_eq_zero_iff_factorization_lt {m d : ℕ} (hm : 2 ≤ m) (hd : 0 < d) :
     (∀ k, pStar m d k = 0) ↔ m.factorization 2 < d.factorization 2 := by
   rw [pStar_eq_zero_iff_even hm hd, even_div_gcd_iff_factorization_lt (by omega) hd.ne']

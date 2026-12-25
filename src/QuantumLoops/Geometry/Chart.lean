@@ -11,14 +11,15 @@ open Challenge.EntangledLoops QuantumLoops.Waves QuantumLoops.Cubic
 
 namespace QuantumLoops.Geometry
 
-/-- The quadratic part of the affine Cayley-plane chart. -/
+/-- The quadratic part of the affine chart `α₀ = 1` of the complex Cayley plane. -/
 def chartQuadratic (w : Space 3 3) : Space 3 3 :=
   ofCoordinates ![0, nu (U w 2), nu (U w 1)] ![okubo (U w 1) (U w 2), 0, 0]
 
-/-- The affine Cayley-plane chart with first scalar coordinate one. -/
+/-- The affine chart `α₀ = 1` of the complex Cayley plane, with origin the reference state `p`. -/
 def affineChart (w : Space 3 3) : Space 3 3 := pPhase 0 + w + chartQuadratic w
 
-/-- The chart normalized to Albert trace one on Hermitian tangent modes. -/
+/-- The trace-one chart: `affineChart` rescaled to Albert trace one when `U₁` and `U₂` are
+Hermitian. -/
 def traceOneChart (w : Space 3 3) : Space 3 3 :=
   (1 + ‖w‖ ^ 2 / 2 : ℝ)⁻¹ • affineChart w
 
@@ -104,7 +105,7 @@ private theorem chartLine (w : Space 3 3) (t : ℝ) :
   rw [hh, ← chartWeight]
   simp only [smul_add, smul_smul]
 
-/-- Every real line through the chart base has a differentiable parametrization. -/
+/-- Every real line through the chart origin has a differentiable parametrization. -/
 theorem differentiable_chart_line (w : Space 3 3) :
     Differentiable ℝ (fun t : ℝ => traceOneChart (t • w)) := by
   intro t
@@ -238,7 +239,7 @@ theorem affineChart_qMap_eq_zero (w : Space 3 3) (hw : Tangent w) : qMap (affine
   rw [qMap_eq_zero_iff_fourier _ h0]
   simp [affineChart, alpha_add, U_add, hwα, hwU]
 
-/-- Every normalized zero in the chart comes from its two free tangent modes. -/
+/-- Every zero with `α₀ = 1` comes from the traceless parts `U₁`, `U₂` of its nonconstant modes. -/
 theorem exists_affineChart_of_qMap_eq_zero (x : Space 3 3) (h0 : alpha x 0 = 1)
     (hx : qMap x = 0) : ∃ w, Tangent w ∧ affineChart w = x := by
   let V : Fin 3 → Mat3 := ![0, U x 1, U x 2]
@@ -254,7 +255,7 @@ theorem exists_affineChart_of_qMap_eq_zero (x : Space 3 3) (h0 : alpha x 0 = 1)
   · funext s
     fin_cases s <;> simp [affineChart, U_add, hU, V, hxU]
 
-/-- The normalized chart remains in the zero set. -/
+/-- The trace-one chart takes values in the zero set. -/
 theorem traceOneChart_zero (w : Space 3 3) (hw : Tangent w) : rDet (traceOneChart w) = 0 := by
   rw [traceOneChart, ← real_smul_eq, Measure.rDet_eq_zero_iff, Triangle.qMap_smul,
     affineChart_qMap_eq_zero w hw, smul_zero]

@@ -10,11 +10,11 @@ public import QuantumLoops.Core.Tests
 onto `W⁽ᵏ⁾ = unambSpace m d k` (the vectors of `Symᵏ H` orthogonal to every `ψ₀(g)^{⊗k}`):
 
 (a) a test is unambiguous iff `E ≤ Π_W⁽ᵏ⁾`;
-(b) `Π_W⁽ᵏ⁾` is unambiguous and its detection probability on `ψᵢ(g)` depends neither on `g` nor on
-    `i`. Its value is `p*⁽ᵏ⁾(m,d) = ‖Π_W⁽ᵏ⁾ ψ₁(1)^{⊗k}‖²`.
-(c) With `L` the span of the projected reversed loops `Π_W ψᵢ(g)^{⊗k}`
+(b) `Π_W⁽ᵏ⁾` is unambiguous and its detection probability on `revState i g` depends neither
+    on `g` nor on `i`. Its value is `p*⁽ᵏ⁾(m,d) = ‖Π_W⁽ᵏ⁾ ψ₁(1)^{⊗k}‖²`.
+(c) With `L` the span of the projected reversed states `Π_W (revState i g)^{⊗k}`
 (`reversalSpan`), an unambiguous test has the largest power iff `Π_L ≤ E ≤ Π_W`, and then its
-detection probability is `p*` on every reversed loop. The paper states the optimum lemma for two
+detection probability is `p*` on every reversed state. The paper states (c) for two
 copies; it is stated here for every `k`, which contains that case.
 
 Consequently `p*⁽ᵏ⁾ > 0` iff some degree-`k` form vanishes on every reference state and
@@ -165,12 +165,12 @@ theorem isUnambiguous_unambProj : IsUnambiguous (unambSpace m d k).starProjectio
   exact (isUnambiguous_iff _).mpr ⟨ContinuousLinearMap.nonneg_iff_isPositive.mpr
     (ContinuousLinearMap.IsPositive.of_isStarProjection isStarProjection_starProjection), le_rfl⟩
 
-/-- `lem:tests` (b), the detection probability of `Π_W⁽ᵏ⁾` on `ψᵢ(g)` equals
+/-- `lem:tests` (b), the detection probability of `Π_W⁽ᵏ⁾` on `revState i g` equals
 its value on `ψ₁(1)`, for every frame `g` and every link `i`. -/
 theorem detectionProbability_unambProj_revState (hm : 0 < m) (g : Frames m d) (i : Fin m) :
     detectionProbability (unambSpace m d k).starProjection (revState i g) =
       detectionProbability (unambSpace m d k).starProjection (revState ⟨0, hm⟩ 1) := by
-  -- Independence of the frame: `ψᵢ(g)^{⊗k} = g^{⊗k} ψᵢ(1)^{⊗k}` and `g^{⊗k}` commutes with `P`.
+  -- Frames: `(revState i g)^{⊗k} = g^{⊗k} (revState i 1)^{⊗k}` and `g^{⊗k}` commutes with `P`.
   have hframe : ∀ (g : Frames m d) (i : Fin m),
       detectionProbability (unambSpace m d k).starProjection (revState i g) =
         detectionProbability (unambSpace m d k).starProjection (revState i 1) := by
@@ -179,7 +179,7 @@ theorem detectionProbability_unambProj_revState (hm : 0 < m) (g : Frames m d) (i
       revState_eq_frameAction i g, ← copiesAction_tpow, ← ContinuousLinearMap.comp_apply,
       ← commute_copiesAction_unambProj, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.norm_map_of_mem_unitary (copiesAction_mem_unitary k g)]
-  -- Independence of the link: the shift sends `ψ_{rot j}(1)` to `ψ_j(1)` and commutes with `P`.
+  -- Links: the shift sends `revState (rot j) 1` to `revState j 1` and commutes with `P`.
   have hshift : ∀ j : Fin m,
       detectionProbability (unambSpace m d k).starProjection (revState (finRotate m j) 1) =
         detectionProbability (unambSpace m d k).starProjection (revState j 1) := by
@@ -266,7 +266,8 @@ theorem pStar_pos_iff (hm : 0 < m) :
     0 < pStar m d k ↔ ∃ v ∈ unambSpace m d k, ⟪v, tpow k (revState ⟨0, hm⟩ 1)⟫_ℂ ≠ 0 := by
   rw [pStar_eq hm, detectionProbability_unambProj_pos_iff]
 
-/-- `p*⁽ᵏ⁾ > 0` iff some vector of `W⁽ᵏ⁾` pairs nontrivially with some `ψᵢ(g)^{⊗k}`. -/
+/-- `p*⁽ᵏ⁾ > 0` iff some vector of `W⁽ᵏ⁾` pairs nontrivially with some
+`(revState i g)^{⊗k}`. -/
 theorem pStar_pos_iff_exists :
     0 < pStar m d k ↔
       ∃ v ∈ unambSpace m d k, ∃ (g : Frames m d) (i : Fin m), ⟪v, tpow k (revState i g)⟫_ℂ ≠ 0 := by
@@ -300,8 +301,8 @@ theorem pStar_pos_iff_form (hm : 0 < m) :
 
 /-! ## Optimal tests (`lem:tests`) -/
 
-/-- The space `L ⊆ W⁽ᵏ⁾` of `lem:tests`: the span of the projected reversed loops
-`Π_W⁽ᵏ⁾ ψᵢ(g)^{⊗k}` over all frames `g` and links `i`. -/
+/-- The space `L ⊆ W⁽ᵏ⁾` of `lem:tests`: the span of the projected reversed states
+`Π_W⁽ᵏ⁾ (revState i g)^{⊗k}` over all frames `g` and links `i`. -/
 def reversalSpan (m d k : ℕ) : Submodule ℂ (Copies m d k) :=
   Submodule.span ℂ
     (Set.range fun p : Frames m d × Fin m =>
@@ -313,7 +314,7 @@ theorem reversalSpan_le_unambSpace : reversalSpan m d k ≤ unambSpace m d k := 
   rintro _ ⟨p, rfl⟩
   exact (unambSpace m d k).starProjection_apply_mem _
 
-/-- `Π_L ψᵢ(g)^{⊗k} = Π_W ψᵢ(g)^{⊗k}`. -/
+/-- `Π_L (revState i g)^{⊗k} = Π_W (revState i g)^{⊗k}`. -/
 theorem reversalProj_revState (g : Frames m d) (i : Fin m) :
     (reversalSpan m d k).starProjection (tpow k (revState i g)) =
       (unambSpace m d k).starProjection (tpow k (revState i g)) := by
@@ -330,7 +331,7 @@ theorem isUnambiguous_of_le_of_le {E : Op m d k} (h1 : (reversalSpan m d k).star
     (ContinuousLinearMap.IsPositive.of_isStarProjection isStarProjection_starProjection)
 
 /-- `lem:tests` (c), for any copy count: every test with `Π_L ≤ E ≤ Π_W` has detection probability
-exactly `p*⁽ᵏ⁾` on every reversed loop `ψᵢ(g)`. -/
+exactly `p*⁽ᵏ⁾` on every reversed state `revState i g`. -/
 theorem optimum_detection (hm : 0 < m) {E : Op m d k} (h1 : (reversalSpan m d k).starProjection ≤ E)
     (h2 : E ≤ (unambSpace m d k).starProjection) (g : Frames m d) (i : Fin m) :
     detectionProbability E (revState i g) = pStar m d k := by
@@ -357,7 +358,7 @@ theorem optimum_iff (hm : 0 < m) (E : Op m d k) (hE : IsUnambiguous E) :
     refine ⟨?_, h2⟩
     have h0 := hE.1.1
     have hD0 : 0 ≤ P - E := sub_nonneg.mpr h2
-    -- `D = Π_W − E` has zero expectation, hence vanishes, on every `ψᵢ(g)^{⊗k}`.
+    -- `D = Π_W − E` has zero expectation, hence vanishes, on every `(revState i g)^{⊗k}`.
     have hDt : ∀ (g : Frames m d) (i : Fin m), (P - E) (tpow k (revState i g)) = 0 := by
       intro g i
       apply QuantumLoops.Tools.apply_eq_zero_of_re_inner_eq_zero hD0
@@ -374,7 +375,7 @@ theorem optimum_iff (hm : 0 < m) (E : Op m d k) (hE : IsUnambiguous E) :
     have hPP : ∀ v, P (P v) = P v := fun v =>
       (unambSpace m d k).starProjection_eq_self_iff.mpr
         ((unambSpace m d k).starProjection_apply_mem v)
-    -- So `D` vanishes on the generators `Π_W ψᵢ(g)^{⊗k}` of `L`, hence on `L`.
+    -- So `D` vanishes on the generators `Π_W (revState i g)^{⊗k}` of `L`, hence on `L`.
     have hDL : ∀ w ∈ reversalSpan m d k, (P - E) w = 0 := by
       intro w hw
       induction hw using Submodule.span_induction with

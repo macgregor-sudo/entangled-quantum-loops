@@ -4,11 +4,12 @@ module
 public import EntangledLoops.Definitions
 
 /-!
-# Forms on `M₂(ℂ)` that vanish on loops of `SL₂(ℂ)`
+# Forms on `M₂(ℂ)` that vanish on special linear loops
 
-This file holds the matrix algebra behind `thm:forms`. Write `Σ` for the set of quadruples
+This file holds the matrix algebra behind `thm:forms`. Write `Σ` for the set of special linear
+loops on the square, the quadruples
 `(A, B, C, D)` of `2 × 2` complex matrices of determinant one with `ABCD = 1` (`InLoop`). The
-proposition splits a quadratic form vanishing on `Σ` by the centre into a part quadratic in single
+proposition splits a quadratic form vanishing on `Σ` by the center into a part quadratic in single
 blocks, two parts bilinear in adjacent blocks and one part bilinear in opposite blocks. Each part is
 settled here by substitutions of points of `Σ`:
 

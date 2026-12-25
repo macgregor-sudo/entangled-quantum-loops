@@ -7,18 +7,22 @@ public import QuantumLoops.Count.TriangleKForms
 /-!
 # The two-path diamond
 
+This is the example with a changed orientation after `note:tolerance` in the paper, where the four
+blocks have the ordered frame pairs `(1,2)`, `(2,3)`, `(1,4)`, `(4,3)`.
+
 * The two-path diamond. Sites `u, a, b, v` (`0, 1, 2, 3`) and the four directed links
   `u → a`, `a → v`, `u → b`, `b → v` (indices `0, 1, 2, 3`, blocks `x₁, x₂, x₃, x₄`); a link from `s` to `t`
-  carries the block `U_s U_t†`, normalized by `1/√(4d)` (`diamondRef`), and the reversal of link
-  `i` changes the sign of block `i` (`diamondRev`). On every reference state, even with frames in
-  `U(d)`, `x₁x₂ = x₃x₄` (`diamond_form_refState`). Reversing one link gives the value `∓(2/(4d)) I` at
-  the identity frames (`diamond_form_revState_one`). So the diamond has an unambiguous two-copy test
-  of positive power in every dimension `d ≥ 1` (`exists_diamond_unambiguous_power_pos`).
+  carries the block `U_s U_t†`, normalized by `1/√(4d)` (the reference state `diamondRef`), and the
+  reversal of link `i` changes the sign of block `i` (`diamondRev`). On every reference state, even
+  with frames in `U(d)`, `x₁x₂ = x₃x₄` (`diamond_form_refState`). Reversing one link gives the value
+  `∓(2/(4d)) I` at the identity frames (`diamond_form_revState_one`). So the diamond has an
+  unambiguous two-copy test of positive power in every dimension `d ≥ 1`
+  (`exists_diamond_unambiguous_power_pos`).
 
 The test used for the diamond is the Gram test of a family of vectors `wᵢ` of `Sym² H`
 (`gramTest`): `E v = C⁻¹ ∑ᵢ ⟪wᵢ, v⟫ wᵢ` with `C = ∑ᵢ ‖wᵢ‖²`. It is a test (`isTest_gramTest`)
 by Cauchy–Schwarz, and its detection probability is `C⁻¹ ∑ᵢ |⟪wᵢ, x ⊗ x⟫|²`. With `wᵢ` the vectors
-representing the entries of `x₁x₂ − x₃x₄`, this is a positive constant on every reversed link.
+representing the entries of `x₁x₂ − x₃x₄`, this is a positive constant on every reversed state.
 
 `QuantumLoops.Count.Network` extends the test criterion to networks.
 `QuantumLoops.Count.NetworkCentre` shows that a link detectable with two copies in dimension
@@ -173,7 +177,7 @@ theorem diamondLink_mul (U : Fin 4 → Matrix (Fin d) (Fin d) ℂ)
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc (star (U 2)), Matrix.mem_unitaryGroup_iff'.mp (hU 2),
       Matrix.one_mul]
 
-/-- `x₁x₂ − x₃x₄` on a reversed link: `±2 c² U_u U_v†`, with `c = 1/√(4d)`, sign `−` for the
+/-- `x₁x₂ − x₃x₄` on a reversed state: `±2 c² U_u U_v†`, with `c = 1/√(4d)`, sign `−` for the
 links of the first path and `+` for those of the second. -/
 theorem diamondForm_diamondRev (U : Fin 4 → Matrix (Fin d) (Fin d) ℂ)
     (hU : ∀ s, U s ∈ Matrix.unitaryGroup (Fin d) ℂ) (i : Fin 4) :
@@ -245,7 +249,7 @@ theorem exists_diamond_unambiguous_power_pos (hd : 1 ≤ d) :
   set C : ℝ := ∑ p, ‖w p‖ ^ 2 with hC
   have hunit : ∀ g : Frames 4 d, ∀ s, frameMats g s ∈ Matrix.unitaryGroup (Fin d) ℂ :=
     fun g s => (Matrix.mem_specialUnitaryGroup_iff.mp (g s).2).1
-  -- On every reversed link the entries of the form have squared norms summing to `1/(4d)`.
+  -- On every reversed state the entries of the form have squared norms summing to `1/(4d)`.
   have hval : ∀ (g : Frames 4 d) (i : Fin 4),
       ∑ p, ‖F p (diamondRev i (frameMats g))‖ ^ 2 = 1 / (4 * d) := by
     intro g i
@@ -271,7 +275,7 @@ theorem exists_diamond_unambiguous_power_pos (hd : 1 ≤ d) :
       rw [hwF p, hF]
       simp only [diamond_form_refState _ (hunit g), Matrix.zero_apply]
     simp [h0]
-  · -- The detection probability is `C⁻¹/(4d)` on every reversed link.
+  · -- The detection probability is `C⁻¹/(4d)` on every reversed state.
     have hdet : ∀ (g : Frames 4 d) (i : Fin 4),
         detectionProbability (gramTest w) (diamondRev i (frameMats g)) = C⁻¹ * (1 / (4 * d)) := by
       intro g i

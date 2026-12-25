@@ -5,7 +5,7 @@ public import QuantumLoops.Waves.Operations
 public import QuantumLoops.Core.Copies
 public import QuantumLoops.Triangle.QRev
 
-/-! Fourier modes, the closed triangle frame, and the real and tangent coordinates. -/
+/-! Fourier modes, the reference state `pPhase 0`, and the real and tangent coordinates. -/
 
 @[expose] public section
 noncomputable section

@@ -27,7 +27,7 @@ open Challenge.EntangledLoops
 namespace QuantumLoops.Main
 
 /-- The triangle (`thm:forms` (b), `thm:power` and `thm:optimal` (a)).
-`Π₂₇` is unambiguous and detects every reversed loop with probability `16/135`; this is the optimal
+`Π₂₇` is unambiguous and detects every reversed state with probability `16/135`; this is the optimal
 power, and `Π₂₇` is the only unambiguous test attaining it. The unambiguous space `W` is the span of
 the vectors of the 27 entries of `q`, of dimension 27 inside `Sym² H` of dimension
 378, and the detection probability of `Π₂₇` is `r(x) = (2/5)‖q(x)‖²`. -/

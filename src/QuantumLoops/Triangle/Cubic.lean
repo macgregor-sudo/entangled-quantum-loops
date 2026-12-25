@@ -19,7 +19,7 @@ span and `Sym²`, hence the range of `Π₂₇` and its orthogonal complement.
 ## Main results
 
 * `image_zeroSet_of_commute`: commuting with `Π₂₇` implies preserving the zero set.
-* `commute_of_image_zeroSet` and `commute_iff_preserves_zeroSet` (the cubic and its symmetries).
+* `commute_of_image_zeroSet` and `commute_iff_preserves_zeroSet`: the converse and the equivalence.
 * `commute_of_mem_compactE6`: every unitary preserving `N` commutes with `Π₂₇` on two copies. See `commute_of_smul` for phases.
 * `mem_formSpan_qEntries_iff_vanish_zeroSet` : a quadratic form
   vanishes on the zero set of `q` iff it vanishes on the reference states iff it is a combination of
@@ -70,7 +70,7 @@ theorem pairMap_pairMap_symm (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (u : Copie
 def CommutesPi27 (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) : Prop :=
   pairMap V ∘L Pi27 = Pi27 ∘L pairMap V
 
-/-! ## (b) -/
+/-! ## Commuting with `Π₂₇` and preserving the zero set -/
 
 /-- The vectors of `range Π₂₇` pair to zero with `x ⊗ x` for every `x` in the zero set. -/
 theorem inner_formSpan_tpow_eq_zero {w : Copies 3 3 2} (hw : w ∈ formSpan qEntries) {x : Space 3 3}
@@ -113,8 +113,8 @@ theorem commutesPi27_symm {V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (h : Commutes
   simp only [ContinuousLinearMap.comp_apply]
   rw [← this, pairMap_symm_pairMap]
 
-/-- The cubic and its symmetries, first direction: if `V ⊗ V` commutes with `Π₂₇`, then `V` maps the zero
-set of `q` onto itself. -/
+/-- First direction of `commute_iff_preserves_zeroSet`: if `V ⊗ V` commutes with `Π₂₇`, then `V`
+maps the zero set of `q` onto itself. -/
 theorem image_zeroSet_of_commute (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (h : CommutesPi27 V) :
     V '' zeroSet = zeroSet := by
   ext y
@@ -182,7 +182,7 @@ theorem pairMap_mem_formSpan (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hV : V ''
   rw [← pairMap_pairMap_symm V u, inner_pairMap_pairMap]
   exact (Submodule.mem_orthogonal _ _).1 hv.2 _ (pairMap_mem_zeroSquares V.symm hVs hu)
 
-/-- The cubic and its symmetries, second direction: if `V` maps the zero set of `q`
+/-- Second direction of `commute_iff_preserves_zeroSet`: if `V` maps the zero set of `q`
 onto itself, then `V ⊗ V` commutes with `Π₂₇`. -/
 theorem commute_of_image_zeroSet (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hV : V '' zeroSet = zeroSet) : CommutesPi27 V := by
   have hVs : V.symm '' zeroSet = zeroSet := by
@@ -199,20 +199,20 @@ theorem commute_of_image_zeroSet (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hV : 
   rw [← map_sub, ← pairMap_pairMap_symm V w, inner_pairMap_pairMap]
   exact Submodule.starProjection_inner_eq_zero _ _ (pairMap_mem_formSpan V.symm hVs hw)
 
-/-- The cubic and its symmetries: a unitary `V` of `ℂ²⁷` satisfies
+/-- A unitary `V` of `ℂ²⁷` satisfies
 `(V ⊗ V) Π₂₇ = Π₂₇ (V ⊗ V)` if and only if `V` maps the zero set `{x : q(x) = 0}` onto itself. -/
 theorem commute_iff_preserves_zeroSet (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) : CommutesPi27 V ↔ V '' zeroSet = zeroSet :=
   ⟨image_zeroSet_of_commute V, commute_of_image_zeroSet V⟩
 
-/-! ## (c) -/
+/-! ## Unitaries preserving `N`, and phases -/
 
 /-- Every unitary preserving `N` (an
-element of compact `E₆`) commutes with `Π₂₇` in the sense of (b). -/
+element of compact `E₆`) commutes with `Π₂₇` in the sense of `CommutesPi27`. -/
 theorem commute_of_mem_compactE6 {V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hV : V ∈ compactE6) : CommutesPi27 V :=
   commute_of_image_zeroSet V (image_zeroSet_of_N V.toLinearEquiv hV)
 
 /-- A phase `x ↦ c x` commutes with
-`Π₂₇` in the sense of (b). -/
+`Π₂₇` in the sense of `CommutesPi27`. -/
 theorem commute_of_smul (V : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) {c : ℂ} (hc : c ≠ 0) (hV : ∀ x, V x = c • x) :
     CommutesPi27 V := by
   refine commute_of_image_zeroSet V ?_

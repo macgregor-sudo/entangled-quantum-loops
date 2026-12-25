@@ -8,7 +8,7 @@ public import QuantumLoops.Square.Optimal
 
 Assembles the clauses of the compared theorem `square` of the statement file from the library:
 the projectors (`QuantumLoops.Square.Forms`: dimensions, `eq:square:r10`, the value `1/8`
-of every `Π₈ ≤ E ≤ Π₁₁` on reversed loops), the relation (`QuantumLoops.Square.Relation`:
+of every `Π₈ ≤ E ≤ Π₁₁` on reversed states), the relation (`QuantumLoops.Square.Relation`:
 `thm:relation`) and the optimal tests (`QuantumLoops.Square.Optimal`:
 `thm:power` and `thm:optimal`) and the space (`QuantumLoops.Square.Space`: `thm:forms`).
 
@@ -29,8 +29,8 @@ namespace QuantumLoops.Main
 /-- The square (`thm:forms`, `thm:optimal`, `thm:relation`,
 `eq:square:r10`). The unambiguous space is the 11-dimensional span of the
 eleven forms; the optimal power is `1/8`, attained by `Π₁₀`; an unambiguous test
-is optimal exactly when `Π₈ ≤ E ≤ Π₁₁`, and each such test detects every reversed loop with
-probability `1/8`; `Π₁₁ − Π₈` detects nothing on reversed loops; `det P − det R = ρ₁ρ₂`, and every
+is optimal exactly when `Π₈ ≤ E ≤ Π₁₁`, and each such test detects every reversed state with
+probability `1/8`; `Π₁₁ − Π₈` detects nothing on reversed states; `det P − det R = ρ₁ρ₂`, and every
 relation of degree at most two among the eleven forms is a multiple of `Γ₀`; the detection
 probability of `Π₁₀` is `(‖P‖² + ‖R‖² + |ρ₁|² + |ρ₂|²)/2`. -/
 theorem square :

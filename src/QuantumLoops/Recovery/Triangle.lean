@@ -7,7 +7,7 @@ public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.Matrix.PosDef
 
-/-! # Recovery of closed triangles by a whole-link reversal -/
+/-! # Recovery of the reference states of the triangle by the reversal of a link -/
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,7 @@ abbrev SpecialUnitary := Matrix.specialUnitaryGroup (Fin 3) ℂ
 def reverseFirst (x : Space 3 3) : Space 3 3 :=
   ofBlocks ![-block x 0, block x 1, block x 2]
 
-/-- The normalized closed triangle with first two links `U` and `V`. -/
+/-- The reference state `(U, V, (UV)†)/3` of the triangle, with first two links `U` and `V`. -/
 def closedTriangle (U V : SpecialUnitary) : Space 3 3 :=
   (1 / 3 : ℂ) • ofBlocks ![(U : Link), (V : Link), ((U : Link) * (V : Link))ᴴ]
 
@@ -270,7 +270,7 @@ private theorem qMap_zero_of_rDet_zero {x : Space 3 3} (hzero : rDet x = 0) : qM
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm)
 
 /-- `thm:recovery`. Among unit zeros, the maximum after a first-link reversal is
-`16/135`. Equality characterizes the closed triangles up to phase. -/
+`16/135`. Equality characterizes the reference states up to phase. -/
 theorem triangle_recovery {x : Space 3 3} (hx : ‖x‖ = 1) (hzero : rDet x = 0) :
     rDet (reverseFirst x) ≤ 16 / 135 ∧
       (rDet (reverseFirst x) = 16 / 135 ↔
@@ -359,7 +359,8 @@ private theorem trace_sat_scalar (U : SpecialUnitary) (ht : ‖(U : Link).trace�
   rw [hU, Matrix.det_smul, Fintype.card_fin, Matrix.det_one, mul_one] at hu
   exact ⟨z, hz, hu, hU⟩
 
-/-- The component reflection along `e0` reads the trace of the first link. -/
+/-- The inner product with `e₀`, which determines the reflection along `e₀`, reads the trace of the
+first link. -/
 theorem inner_e0_closedTriangle (ζ : ℂ) (U V : SpecialUnitary) :
     ⟪e0, ζ • closedTriangle U V⟫_ℂ =
       ζ * ((Real.sqrt 3 : ℂ)⁻¹ * ((1 / 3 : ℂ) * (U : Link).trace)) := by
@@ -417,7 +418,7 @@ private theorem rephase_closedTriangle {U V : SpecialUnitary} {z : ℂ} (hz : �
     congr 1
     ring
 
-/-- `rem:two-operations`. The two equality sets meet in the rays of closed triangles
+/-- `rem:two-operations`. The two equality sets meet in the rays of reference states
 whose first link is the identity. -/
 theorem triangle_two_operations {x : Space 3 3} (hx : ‖x‖ = 1) (hzero : rDet x = 0) :
     (rDet (x - (2 * ⟪e0, x⟫_ℂ) • e0) = 16 / 135 ∧ rDet (reverseFirst x) = 16 / 135) ↔

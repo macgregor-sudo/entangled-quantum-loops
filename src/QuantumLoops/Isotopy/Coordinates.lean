@@ -4,11 +4,12 @@ module
 public import QuantumLoops.Waves.Operations
 public import QuantumLoops.Square.Composition
 
-/-! Coordinates for the trace-zero real form and its complexification.
+/-! Coordinates for the traceless real form and its complexification.
 
 The first basis vector is the Okubo idempotent `diag(-1,-1,2)/√3`. The next three
 form the imaginary quaternion basis. The last four are obtained by multiplying the
-first four on the right by the second Cayley–Dickson generator in the unital isotope.
+first four on the right by the second Cayley–Dickson generator in the unital
+isotope, the product made unital by means of that idempotent.
 -/
 
 @[expose] public section
@@ -23,7 +24,7 @@ namespace QuantumLoops.Isotopy
 
 abbrev Coords := Fin 8 → ℂ
 
-/-- Coordinates of the trace-zero part of a matrix in the Hermitian basis. -/
+/-- Coordinates of the traceless part of a matrix in the Hermitian basis. -/
 def coords (A : Mat3) : Coords :=
   ![sqrt3 * A 2 2 / 2, (A 0 0 - A 1 1) / 2,
     (A 0 1 + A 1 0) / 2, -Complex.I * (A 0 1 - A 1 0) / 2,
@@ -41,7 +42,7 @@ def quatMatrix (a b c d : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![a + Complex.I * b, c + Complex.I * d;
     -c + Complex.I * d, a - Complex.I * b]
 
-/-- The same coefficients written in the square's complex octonion basis. -/
+/-- The same coefficients written in the square's basis of the complexified octonions. -/
 def octOf (a : Coords) : OctC :=
   (quatMatrix (a 0) (a 1) (a 2) (a 3), quatMatrix (a 4) (a 5) (a 6) (a 7))
 
@@ -95,7 +96,7 @@ theorem outputC_onto : ∀ u, ∃ A : Mat3, A.trace = 0 ∧ outputC A = u := by
   obtain ⟨a, rfl⟩ := octOf_surjective u
   exact ⟨matrixOf a, matrixOf_trace a, by simp [outputC, coords_matrixOf]⟩
 
-/-- The normalized null directions use squared Frobenius length, twice the octonion norm
+/-- The squared Frobenius length is twice the octonion norm
 on the compact real form. This equality also holds for all complex coefficients. -/
 theorem frob_octOf (a : Coords) :
     frob (octOf a).1 + frob (octOf a).2 = 2 * ∑ k, ‖a k‖ ^ 2 := by

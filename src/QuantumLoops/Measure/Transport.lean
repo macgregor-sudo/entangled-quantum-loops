@@ -8,10 +8,10 @@ public import QuantumLoops.Triangle.QCubic
 /-!
 # The objects attached to a unit maximizer, at `e₀` and transported
 
-The pairing formulas for the real-algebra comparison. The statement file defines,
-for a unit vector `e`, the unit `𝟏_e = √3 e`, the trace `Tr_e z = ⟪𝟏_e, z⟫`, the conjugation `τ_e`,
-the sharp map `x^{#_e}`, the Jordan square and product `∘_e` and the cubic `F_e` by explicit
-coordinate formulas in the test `Π₂₇`. This file proves:
+The pairing formulas for `theorem_B_real`. The statement file defines,
+for a unit vector `e`, the identity element `𝟏_e = √3 e`, the trace `Tr_e z = ⟪𝟏_e, z⟫`, the
+conjugate linear map `τ_e`, the sharp map `x^{#_e}`, the Jordan square and product `∘_e` and the
+cubic `F_e` by explicit coordinate formulas in the test `Π₂₇`. This file proves:
 
 * the pairing laws of `τ_e` and `x^{#_e}`, for every `e` (`inner_tauE`, `inner_sharpE`);
 * at the base point `e₀ = 𝟏/√3` every object is the one of the base structure:
@@ -23,13 +23,13 @@ coordinate formulas in the test `Π₂₇`. This file proves:
   `V x ∘_e V y = V (x ∘ y)`, `F_e (V y) = F_{e₀} y` (`oneE_phase`, `trE_phase`, `tauE_phase`,
   `sharpE_phase`, `jsqE_phase`, `jmulE_phase`, `FE_phase`). Written with `g` alone, the phase
   weights are `τ_e (g x) = ζ² g (τ x)` and `(g x)^{#_e} = ζ̄ g x^#` (`tauE_phase_apply`,
-  `sharpE_phase_apply`); `V` also preserves `r`, the coherent states and the inner product
+  `sharpE_phase_apply`); `V` also preserves `r`, the unit zeros of `r` and the inner product
   (`rDet_phase`, `isCoherent_phase_iff`, `inner_phase`).
 
 The proofs never use that compact `E₆` commutes with `Π₂₇` on all of `Sym² ℂ²⁷`. They use only the
 pairings `⟪a ⊗ a, Π₂₇ T⟫ = (2/5)⟪q a, Q T⟫` with `Q (w ⊙ z)` the polarization of `q`
 (`QuantumLoops.Triangle.inner_Pi27`), and `q(g x) = S τ g τ S q(x)` for `g` in compact `E₆`, which is
-the sharp map formulas(e) (`sharp_e_sharp`); the map `S τ g τ S` (`sharpTwist`) is additive and unitary.
+`sharp_e_sharp`; the map `S τ g τ S` (`sharpTwist`) is additive and unitary.
 -/
 
 @[expose] public section
@@ -43,7 +43,7 @@ open Challenge.EntangledLoops
 
 /-! ## Pairing laws, for every `e` -/
 
-/-- The real-algebra comparison, the pairing law of `τ_e` for every vector `e`:
+/-- The pairing law of `τ_e` for every vector `e`:
 `⟪τ_e w, z⟫ = Tr_e(w) Tr_e(z) − 5 ⟪𝟏_e ⊗ 𝟏_e, Π₂₇(w ⊙ z)⟫`. -/
 theorem inner_tauE (e w z : Space 3 3) :
     ⟪tauE e w, z⟫_ℂ = trE e w * trE e z - 5 * ⟪tpow 2 (oneE e), Pi27 (symTensor w z)⟫_ℂ := by
@@ -63,7 +63,7 @@ theorem inner_tauE (e w z : Space 3 3) :
   rw [key, show (starRingEnd ℂ) (star (trE e w)) = trE e w by simp, map_ofNat]
   rfl
 
-/-- The real-algebra comparison, the pairing law of `x^{#_e}` for every vector `e`:
+/-- The pairing law of `x^{#_e}` for every vector `e`:
 `⟪z, x^{#_e}⟫ = (5/2)⟪z, 𝟏_e⟫⟪𝟏_e ⊗ 𝟏_e, Π₂₇(x ⊗ x)⟫ − 5⟪𝟏_e ⊙ z, Π₂₇(x ⊗ x)⟫`. -/
 theorem inner_sharpE (e x z : Space 3 3) :
     ⟪z, sharpE e x⟫_ℂ = (5 / 2 : ℂ) * ⟪z, oneE e⟫_ℂ * ⟪tpow 2 (oneE e), Pi27 (tpow 2 x)⟫_ℂ
@@ -92,14 +92,14 @@ theorem oneE_e0 : oneE e0 = one := by
 theorem trE_e0 (z : Space 3 3) : trE e0 z = ⟪one, z⟫_ℂ := by
   rw [trE, oneE_e0]
 
-/-- The real-algebra comparison: `τ_{e₀} = τ`. -/
+/-- `τ_{e₀} = τ`. -/
 theorem tauE_e0 (w : Space 3 3) : tauE e0 w = tauMap w := by
   apply ext_inner_right ℂ
   intro z
   rw [inner_tauE, trE_e0, trE_e0, oneE_e0, (sharp_c w z).2]
   rfl
 
-/-- The real-algebra comparison: `x^{#_{e₀}} = x^#`. -/
+/-- `x^{#_{e₀}} = x^#`. -/
 theorem sharpE_e0 (x : Space 3 3) : sharpE e0 x = sharpMap x := by
   apply ext_inner_left ℂ
   intro z
@@ -117,11 +117,11 @@ theorem sharpE_e0 (x : Space 3 3) : sharpE e0 x = sharpMap x := by
   simp only [trUnit, map_div₀, map_one, map_ofNat]
   ring
 
-/-- The real-algebra comparison: `x ∘_{e₀} x = x ∘ x`. -/
+/-- `x ∘_{e₀} x = x ∘ x`. -/
 theorem jsqE_e0 (x : Space 3 3) : jsqE e0 x = jsq x := by
   rw [jsqE, jsq, sharpE_e0, trE_e0, trE_e0, oneE_e0]
 
-/-- The real-algebra comparison: `∘_{e₀} = ∘`. -/
+/-- `∘_{e₀} = ∘`. -/
 theorem jmulE_e0 (x y : Space 3 3) : jmulE e0 x y = jmul x y := by
   simp only [jmulE, jmul, jsqE_e0]
 
@@ -156,7 +156,7 @@ theorem inner_sharpTwist (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (a b : Space 3
   rw [sharpTwist, sharpTwist, Measure.inner_swapBlocks, inner_tauMap_tauMap,
     LinearIsometryEquiv.inner_map_map, inner_tauMap_tauMap, Measure.inner_swapBlocks]
 
-/-- The sharp map formulas(e) for `q`: `q(g x) = S τ g τ S q(x)` for `g` in compact `E₆`. -/
+/-- `sharp_e_sharp` for `q`: `q(g x) = S τ g τ S q(x)` for `g` in compact `E₆`. -/
 theorem qMap_compactE6 {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6) (x : Space 3 3) :
     qMap (g x) = sharpTwist g (qMap x) := by
   have h : ∀ y, qMap y = swapBlocks (sharpMap y) := fun y => by
@@ -215,7 +215,7 @@ theorem rDet_phase (hg : g ∈ compactE6) (hζ : ‖ζ‖ = 1) (x : Space 3 3) :
     rDet (ζ • g x) = rDet x := by
   rw [Triangle.rDet_eq, Triangle.rDet_eq, qMap_phase hg, norm_smul_sharpTwist hζ]
 
-/-- `V` preserves the coherent states. -/
+/-- `V` preserves the unit zeros of `r`. -/
 theorem isCoherent_phase_iff (hg : g ∈ compactE6) (hζ : ‖ζ‖ = 1) (x : Space 3 3) :
     IsCoherent (ζ • g x) ↔ IsCoherent x := by
   rw [Triangle.isCoherent_iff, Triangle.isCoherent_iff, norm_phase hζ, qMap_phase hg]
@@ -263,7 +263,7 @@ theorem oneE_phase : oneE (ζ • g e0) = ζ • g one := by
 theorem trE_phase (hζ : ‖ζ‖ = 1) (x : Space 3 3) : trE (ζ • g e0) (ζ • g x) = ⟪one, x⟫_ℂ := by
   rw [trE, oneE_phase, inner_phase hζ]
 
-/-- `τ_{V e₀}(V w) = V(τ w)`: the conjugation at `V e₀` is `V τ V⁻¹`. -/
+/-- `τ_{V e₀}(V w) = V(τ w)`: the antiunitary map at `V e₀` is `V τ V⁻¹`. -/
 theorem tauE_phase (hg : g ∈ compactE6) (hζ : ‖ζ‖ = 1) (w : Space 3 3) :
     tauE (ζ • g e0) (ζ • g w) = ζ • g (tauMap w) := by
   apply ext_inner_right ℂ

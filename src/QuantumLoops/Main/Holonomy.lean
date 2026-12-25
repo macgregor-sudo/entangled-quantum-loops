@@ -27,11 +27,11 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Main
 
-/-- Detecting holonomy (`prop:wilson`). For a loop state with arbitrary special unitary
+/-- Detecting holonomy (`prop:wilson`). For the state with arbitrary special unitary
 links `V` and Wilson value `𝒲 = Re tr(V₁ ⋯ V_m)/d`: on the triangle `Π₂₇` detects with
 probability `(4/45)(1 − 𝒲)`; on the square every `E` with `Π₈ ≤ E ≤ Π₁₁` detects with
 probability `(1/16)(1 − 𝒲)`; on every other loop with `m ≥ 3`, every unambiguous two-copy test
-annihilates the loop state. -/
+annihilates the state. -/
 theorem holonomy :
     (∀ V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ,
       detectionProbability Pi27 (loopState V) = 4 / 45 * (1 - wilson V)) ∧

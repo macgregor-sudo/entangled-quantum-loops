@@ -8,9 +8,10 @@ public import Glennie.Diagonalization
 /-!
 # The stabilizer of `𝟏` in compact `E₆` is the automorphism group of `(J, ∘)`
 
-Restriction to the real form and complex-linear extension give inverse descriptions of this stabilizer.
+Restriction to the real form and complex linear extension give inverse descriptions of this
+stabilizer.
 
-* `exists_jordanAut_of_commute`: a complex-linear isometry `g` of `ℂ²⁷` commuting with `τ` and
+* `exists_jordanAut_of_commute`: a complex linear isometry `g` of `ℂ²⁷` commuting with `τ` and
   preserving the Jordan product `jmul` restricts, through `albertCoord`, to a Jordan automorphism
   `f` of the Albert algebra `Hermitian3`. That every `g ∈ compactE6` with `g e₀ = e₀` commutes
   with `τ` and preserves `jmul` follows from the sharp map at the unit maximizer (`Null.stab_e0_commute`); the two directions
@@ -26,7 +27,7 @@ Restriction to the real form and complex-linear extension give inverse descripti
   of the three diagonal idempotents are nonzero idempotents, each of trace at least one, with
   total trace three, so each has trace one.
 * `Ncubic_eq`: `6 N(x) = Tr(x)³ − 3 Tr(x) Tr(x ∘ x) + 2 Tr(x ∘ (x ∘ x))` on all of `ℂ²⁷`, the
-  Newton identity of the generic norm; so a complex-linear map preserving `Tr` and `∘` preserves
+  Newton identity of the generic norm; so a complex linear map preserving `Tr` and `∘` preserves
   `N`.
 * The extension `x = a + i b ↦ f̃ a + i f̃ b` is unitary because the trace form on `J` is real.
 -/
@@ -42,7 +43,7 @@ open Challenge.EntangledLoops AlbertLean.Generic.C1Coordinates
 
 /-! ## Jordan automorphisms preserve the trace -/
 
-/-- A Jordan automorphism of the native Albert algebra fixes the unit. -/
+/-- A Jordan automorphism of the Albert algebra `Glennie.Albert` fixes the identity element. -/
 lemma glennie_aut_one {φ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert}
     (hφ : ∀ x y, φ (Glennie.jordan x y) = Glennie.jordan (φ x) (φ y)) : φ 1 = 1 := by
   have h := hφ 1 (φ.symm 1)
@@ -84,7 +85,7 @@ lemma glennie_one_le_trace {q : Glennie.Albert} (hq : Glennie.jordan q q = q) (h
     rcases mul_eq_zero.mp k2 with c | c <;> try linarith
   exact absurd (Glennie.Albert.ext a b c h01 h02 h12) hdne
 
-/-- A Jordan automorphism of the native Albert algebra preserves the trace. -/
+/-- A Jordan automorphism of the Albert algebra `Glennie.Albert` preserves the trace. -/
 theorem glennie_trace_aut {φ : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert}
     (hφ : ∀ x y, φ (Glennie.jordan x y) = Glennie.jordan (φ x) (φ y)) (x : Glennie.Albert) :
     Glennie.trace (φ x) = Glennie.trace x := by
@@ -148,7 +149,7 @@ separate from `toGlennieEquiv`, and the comparison lemmas use local names.
 Thanks to the contributors to cartan-cubic-planes.
 "If I have seen further it is by standing on the sholders of Giants." — Isaac Newton, letter to Robert Hooke, 1676. -/
 
-/-- `toGlennie` as a real-linear equivalence. -/
+/-- `toGlennie` as a real linear equivalence. -/
 def toGlennieEquiv : Hermitian3 ≃ₗ[ℝ] Glennie.Albert where
   toFun := toGlennie
   invFun x := (![x.d0, x.d1, x.d2], ![x.o01, x.o02, x.o12])
@@ -163,7 +164,7 @@ lemma toGlennieEquiv_apply (y : Hermitian3) : toGlennieEquiv y = toGlennie y := 
 lemma trace_toGlennie (y : Hermitian3) : Glennie.trace (toGlennie y) = jordanTrace y := by
   simp [Glennie.trace, toGlennie, jordanTrace, Fin.sum_univ_three]
 
-/-- A real-linear automorphism of `Hermitian3`, read in the native carrier. -/
+/-- A real linear automorphism of `Hermitian3`, read in `Glennie.Albert`. -/
 def glennieConj (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) : Glennie.Albert ≃ₗ[ℝ] Glennie.Albert :=
   (toGlennieEquiv.symm.trans f).trans toGlennieEquiv
 
@@ -182,7 +183,7 @@ lemma glennieConj_jordan (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
   rw [← toGlennie_jordanMul, glennieConj_toGlennie, glennieConj_toGlennie, glennieConj_toGlennie,
     hf, toGlennie_jordanMul]
 
-/-- A Jordan automorphism `f` of the Albert algebra `Hermitian3` (a real-linear bijection
+/-- A Jordan automorphism `f` of the Albert algebra `Hermitian3` (a real linear bijection
 preserving `jordanMul`) preserves the trace. -/
 theorem jordanTrace_jordanAut (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     (hf : ∀ a b, f (jordanMul a b) = jordanMul (f a) (f b)) (y : Hermitian3) :
@@ -249,7 +250,7 @@ theorem Ncubic_eq (x : Space 3 3) :
     Fintype.sum_prod_type, Fin.sum_univ_three, Matrix.conjTranspose_apply]
   ring
 
-/-- A complex-linear map preserving `Tr` and the Jordan product preserves the cubic `N`. -/
+/-- A complex linear map preserving `Tr` and the Jordan product preserves the cubic `N`. -/
 theorem Ncubic_map (g : Space 3 3 →ₗ[ℂ] Space 3 3) (hT : ∀ x, ⟪one, g x⟫_ℂ = ⟪one, x⟫_ℂ)
     (hm : ∀ x y, g (jmul x y) = jmul (g x) (g y)) (x : Space 3 3) :
     Ncubic (g x) = Ncubic x := by
@@ -302,7 +303,7 @@ lemma norm_sq_re_im {a b : Space 3 3} (ha : a ∈ Jset) (hb : b ∈ Jset) :
 
 /-! ## Extending a Jordan automorphism to `ℂ²⁷` -/
 
-/-- The real-linear map `albertCoord ∘ f ∘ albertCoordInv` induced on `J` by `f`. -/
+/-- The real linear map `albertCoord ∘ f ∘ albertCoordInv` induced on `J` by `f`. -/
 def realExt (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) : Space 3 3 →ₗ[ℝ] Space 3 3 :=
   albertCoord ∘ₗ f.toLinearMap ∘ₗ albertCoordInv
 
@@ -321,7 +322,7 @@ lemma realExt_symm_realExt (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) {a : Space 3 
     realExt f.symm (realExt f a) = a := by
   simp [realExt, albertCoordInv_albertCoord, albertCoord_albertCoordInv ha]
 
-/-- The complex-linear extension `a + i b ↦ f̃ a + i f̃ b` of `f̃ = realExt f`. -/
+/-- The complex linear extension `a + i b ↦ f̃ a + i f̃ b` of `f̃ = realExt f`. -/
 def complexExtFun (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) (x : Space 3 3) : Space 3 3 :=
   realExt f (jRe x) + Complex.I • realExt f (jIm x)
 
@@ -358,7 +359,7 @@ lemma complexExtFun_smul (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) (c : ℂ) (x : 
   rw [map_sub, map_add, realExt_ofReal_smul, realExt_ofReal_smul, realExt_ofReal_smul,
     realExt_ofReal_smul, complexExtFun, smul_re_im]
 
-/-- The complex-linear extension of `realExt f`. -/
+/-- The complex linear extension of `realExt f`. -/
 def complexExt (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) : Space 3 3 →ₗ[ℂ] Space 3 3 where
   toFun := complexExtFun f
   map_add' := complexExtFun_add f
@@ -463,14 +464,14 @@ lemma complexExtIso_apply (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     (hf : ∀ a b, f (jordanMul a b) = jordanMul (f a) (f b)) (x : Space 3 3) :
     complexExtIso f hf x = complexExt f x := rfl
 
-/-- Two complex-linear maps that agree on `J` agree everywhere. -/
+/-- Two complex linear maps that agree on `J` agree everywhere. -/
 lemma eq_of_eq_on_Jset {g g' : Space 3 3 →ₗ[ℂ] Space 3 3}
     (h : ∀ a, a ∈ Jset → g a = g' a) (x : Space 3 3) : g x = g' x := by
   rw [← jRe_add_I_jIm x, map_add, map_add, map_smul, map_smul, h _ (jRe_mem x),
     h _ (jIm_mem x)]
 
-/-- **the real Albert coordinate map**, stabilizer clause, extension direction. Every Jordan automorphism `f`
-of the Albert algebra `Hermitian3` extends, through `albertCoord`, to a unique complex-linear
+/-- **Stabilizer of `e₀`** (`theorem_B_null`), extension direction. Every Jordan automorphism `f`
+of the Albert algebra `Hermitian3` extends, through `albertCoord`, to a unique complex linear
 isometry `g` of `ℂ²⁷`; this `g` lies in `compactE6` and fixes `e₀`. -/
 theorem jordanAut_extends (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     (hf : ∀ a b, f (jordanMul a b) = jordanMul (f a) (f b)) :
@@ -494,7 +495,7 @@ theorem jordanAut_extends (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
 
 /-! ## Restriction to `J` -/
 
-/-- A complex-linear isometry commuting with `τ` maps `J` into `J`. -/
+/-- A complex linear isometry commuting with `τ` maps `J` into `J`. -/
 lemma map_mem_Jset_of_commute (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
     (hτ : ∀ x, g (tauMap x) = tauMap (g x)) {a : Space 3 3} (ha : a ∈ Jset) : g a ∈ Jset := by
   change tauMap (g a) = g a
@@ -506,7 +507,7 @@ lemma symm_commute (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
   apply g.injective
   rw [LinearIsometryEquiv.apply_symm_apply, hτ, LinearIsometryEquiv.apply_symm_apply]
 
-/-- The real-linear map `albertCoordInv ∘ g ∘ albertCoord` of `Hermitian3`. -/
+/-- The real linear map `albertCoordInv ∘ g ∘ albertCoord` of `Hermitian3`. -/
 def restrictMap (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) : Hermitian3 →ₗ[ℝ] Hermitian3 :=
   albertCoordInv ∘ₗ (g.toLinearEquiv.toLinearMap.restrictScalars ℝ) ∘ₗ albertCoord
 
@@ -516,7 +517,7 @@ lemma albertCoord_restrictMap (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
   simp only [restrictMap, LinearMap.comp_apply, LinearMap.restrictScalars_apply]
   exact albertCoord_albertCoordInv (map_mem_Jset_of_commute g hτ (albertCoord_mem_Jset y))
 
-/-- The restriction of `g` to `J` as a real-linear automorphism of `Hermitian3`. -/
+/-- The restriction of `g` to `J` as a real linear automorphism of `Hermitian3`. -/
 def restrictEquiv (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
     (hτ : ∀ x, g (tauMap x) = tauMap (g x)) : Hermitian3 ≃ₗ[ℝ] Hermitian3 where
   toLinearMap := restrictMap g
@@ -536,7 +537,7 @@ lemma restrictEquiv_apply (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)
     (hτ : ∀ x, g (tauMap x) = tauMap (g x)) (y : Hermitian3) :
     restrictEquiv g hτ y = restrictMap g y := rfl
 
-/-- **the real Albert coordinate map**, stabilizer clause, restriction direction. A complex-linear isometry `g`
+/-- **Stabilizer of `e₀`** (`theorem_B_null`), restriction direction. A complex linear isometry `g`
 of `ℂ²⁷` that commutes with `τ` and preserves the Jordan product restricts, through
 `albertCoord`, to a Jordan automorphism `f` of `Hermitian3`. -/
 theorem exists_jordanAut_of_commute (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3)

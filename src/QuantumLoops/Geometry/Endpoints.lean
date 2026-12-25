@@ -67,8 +67,8 @@ private theorem norm_of_inner_self_one {x : Space 3 3} (h : ⟪x, x⟫_ℂ = 1) 
   rw [inner_self_eq_norm_sq] at he
   exact (sq_eq_sq₀ (norm_nonneg _) (by positivity : (0 : ℝ) ≤ 1)).1 (by simpa using he)
 
-/-- At the real closed reference triangle there are real orthonormal tangent planes
-of both extremal curvatures. -/
+/-- At the reference state `p` there are real orthonormal tangent pairs
+at which the Gauss expression takes its extreme values `4` and `1`. -/
 theorem gaussCurvatureHalfTrace_attains_endpoints :
     ∃ x y z : Space 3 3, RealTangent x ∧ RealTangent y ∧ RealTangent z ∧
       ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ ‖z‖ = 1 ∧ (⟪x, y⟫_ℂ).re = 0 ∧ (⟪x, z⟫_ℂ).re = 0 ∧

@@ -92,7 +92,7 @@ private theorem tmap_proj_comm {U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2}
   | add u v _ _ hu hv => simp [map_add, hu, hv]
   | smul c u _ hu => simp [map_smul, hu]
 
-/-- Preserving the detection probability of the square test induces an invertible linear
+/-- Preserving the detection probability of the square test `Π₁₀` induces an invertible linear
 substitution on its ten forms. -/
 theorem mem_tenFormSymmetries_of_detection_invariant {U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2}
     (hU : ∀ x, detectionProbability Pi10 (U x) = detectionProbability Pi10 x) :
@@ -121,7 +121,7 @@ theorem mem_tenFormSymmetries_of_detection_invariant {U : Space 4 2 ≃ₗᵢ[�
     rowEval_proj, tmap_tpow, rowEval_tpow]
   rfl
 
-/-- The orbit proposition for the original ten-form symmetry group. -/
+/-- The unit maximizers of `r₁₀` form one orbit of `tenFormSymmetries`. -/
 theorem square_maximum_single_orbit : Quoted_rem_sq_sphere_orbit := by
   intro a ha
   refine ⟨square_detectionProbability_le a ha, ?_, ?_⟩

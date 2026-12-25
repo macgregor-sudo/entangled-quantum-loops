@@ -8,8 +8,8 @@ public import QuantumLoops.Count.ThresholdForms
 # Copies needed on an oriented loop
 
 On the loop with `m` links and `d`-level systems, with the same `SU(d)` frames on all copies, put
-`g = gcd(m, d)` and `j = d/g`. An unambiguous test of `k` copies has positive worst-case power
-`p*⁽ᵏ⁾(m,d) > 0` exactly when `k` is at least one of the available values
+`g = gcd(m, d)` and `j = d/g`. The optimal power of unambiguous tests of `k` copies is positive,
+`p*⁽ᵏ⁾(m,d) > 0`, exactly when `k` is at least one of the available values
 
 * `d`, available when `d` is odd;
 * `(m − m/g) j`, available when `g > 1` and `j` is odd.
@@ -18,7 +18,7 @@ So the least number of copies with positive power is the smaller available value
 of copies works when neither is available, which happens exactly when `j` is even. The triangle case and
 the two-copy theorem `thm:two` are recovered below as corollaries.
 
-The lower bound follows from the central character degree count and integer arithmetic
+The lower bound follows from counting links (`count_centre`) and integer arithmetic
 (`QuantumLoops.Count.threshold_of_pStar_pos`). Positive power at or above the thresholds follows from `QuantumLoops.Count.pStar_pos_of_odd`, `QuantumLoops.Count.pStar_pos_of_gcd` and
 `QuantumLoops.Count.pStar_pos_of_le` (the form criterion following from `lem:tests` (b) with explicit
 determinant forms).

@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-/-! Fourier coefficients and the Okubo product on the three-link matrix space. -/
+/-! Fourier coefficients and Okubo's product on the three-link matrix space. -/
 
 @[expose] public section
 noncomputable section
@@ -113,19 +113,19 @@ def ofModes (M : Fin 3 → Mat3) : Space 3 3 :=
 @[simp] theorem block_ofModes (M : Fin 3 → Mat3) (j : Fin 3) :
     block (ofModes M) j = sqrt3⁻¹ • ∑ s, phase j s • M s := rfl
 
-/-- Orthogonal projection onto the trace-zero matrices in the Frobenius form. -/
+/-- Orthogonal projection onto the traceless matrices in the Frobenius form. -/
 def traceless (A : Mat3) : Mat3 := A - (A.trace / 3) • 1
 
 /-- Coefficient of the unit Frobenius vector `I/√3` in Fourier mode `s`. -/
 def alpha (x : Space 3 3) (s : Fin 3) : ℂ := (mode x s).trace / sqrt3
 
-/-- The trace-zero part of Fourier mode `s`. -/
+/-- The traceless part of Fourier mode `s`. -/
 def U (x : Space 3 3) (s : Fin 3) : Mat3 := traceless (mode x s)
 
-/-- The complex quadratic form on a trace-zero mode. -/
+/-- The complex quadratic form `ν` on a traceless mode. -/
 def nu (A : Mat3) : ℂ := (A * A).trace / 2
 
-/-- Okubo multiplication in the Hermitian matrix convention of the Fourier coordinates. -/
+/-- Okubo's product in the Hermitian matrix convention of the mode coordinates. -/
 def okubo (A B : Mat3) : Mat3 :=
   ((1 - omega ^ 2) / sqrt3) • traceless (A * B) +
   ((1 - omega) / sqrt3) • traceless (B * A)

@@ -7,9 +7,9 @@ public import QuantumLoops.Triangle.Q
 # Detecting holonomy on the triangle
 
 `prop:wilson` of the paper. Let `V₀, V₁, V₂ ∈ SU(3)` be arbitrary links, whose
-product (the holonomy) need not be `1`, and let `x = (V₀, V₁, V₂)/3` be the loop state. On `SU(3)`
-the adjugate is the inverse, so block `l` of `q(x)` is `(1/9)(Vₗ† − Vₗ₊₁Vₗ₊₂)`, of squared norm
-`(1/81)(6 − 2 Re tr(VₗVₗ₊₁Vₗ₊₂))`. The three traces agree by cyclicity, so
+product (the holonomy) need not be `1`, and let `x = (V₀, V₁, V₂)/3` be the state with these links.
+On `SU(3)` the adjugate is the inverse, so block `l` of `q(x)` is `(1/9)(Vₗ† − Vₗ₊₁Vₗ₊₂)`, of
+squared norm `(1/81)(6 − 2 Re tr(VₗVₗ₊₁Vₗ₊₂))`. The three traces agree by cyclicity, so
 `‖q(x)‖² = (2/9)(1 − 𝒲)` with `𝒲 = Re tr(V₀V₁V₂)/3` the Wilson value, and the detection
 probability `(2/5)‖q(x)‖²` of `Π₂₇` is `(4/45)(1 − 𝒲)`.
 
@@ -52,9 +52,9 @@ theorem sum_norm_sq_star_sub (U P : Matrix (Fin 3) (Fin 3) ℂ) (hU : U * star U
   simp [Matrix.trace_add, Matrix.trace_one]
   ring
 
-/-! ## The loop state -/
+/-! ## The state with special unitary links -/
 
-/-- The loop state of the triangle has blocks `Vₗ/3`. -/
+/-- The state of the triangle with special unitary links `V` has blocks `Vₗ/3`. -/
 theorem loopState_eq (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) :
     loopState V = ofBlocks fun l => (1 / 3 : ℂ) • (V l : Matrix (Fin 3) (Fin 3) ℂ) := by
   have h : ((Real.sqrt ((3 : ℕ) * (3 : ℕ)) : ℝ) : ℂ)⁻¹ = 1 / 3 := by
@@ -64,7 +64,7 @@ theorem loopState_eq (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) :
   ext ⟨l, i, j⟩
   rfl
 
-/-- Block `l` of `q(x)` for the loop state `x = (V₀, V₁, V₂)/3` is `(1/9)(Vₗ† − Vₗ₊₁Vₗ₊₂)`. -/
+/-- Block `l` of `q(x)` for the state `x = (V₀, V₁, V₂)/3` is `(1/9)(Vₗ† − Vₗ₊₁Vₗ₊₂)`. -/
 theorem block_qMap_loopState (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) (l : Fin 3) :
     block (qMap (loopState V)) l = (1 / 9 : ℂ) • (star (V l : Matrix (Fin 3) (Fin 3) ℂ) -
       (V (l + 1) : Matrix (Fin 3) (Fin 3) ℂ) * (V (l + 2) : Matrix (Fin 3) (Fin 3) ℂ)) := by
@@ -74,7 +74,7 @@ theorem block_qMap_loopState (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) �
     Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_sub]
   norm_num
 
-/-- `‖q(x)‖² = (2/9)(1 − 𝒲)` for the loop state `x = (V₀, V₁, V₂)/3` of the triangle, with
+/-- `‖q(x)‖² = (2/9)(1 − 𝒲)` for the state `x = (V₀, V₁, V₂)/3` of the triangle, with
 `𝒲 = Re tr(V₀V₁V₂)/3` the Wilson value. -/
 theorem norm_sq_qMap_loopState (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) :
     ‖qMap (loopState V)‖ ^ 2 = 2 / 9 * (1 - wilson V) := by
@@ -103,7 +103,7 @@ theorem norm_sq_qMap_loopState (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3)
   ring
 
 /-- `prop:wilson`: on the triangle, for special unitary links `V₀, V₁, V₂` with any
-holonomy, `Π₂₇` detects the loop state with probability `(4/45)(1 − 𝒲)`, where
+holonomy, `Π₂₇` detects the state with these links with probability `(4/45)(1 − 𝒲)`, where
 `𝒲 = Re tr(V₀V₁V₂)/3` is the Wilson value. -/
 theorem detectionProbability_Pi27_loopState (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) :
     detectionProbability Pi27 (loopState V) = 4 / 45 * (1 - wilson V) := by

@@ -52,7 +52,7 @@ theorem norm_complexExt (x : Space 3 3) :
   intro y hy
   rw [realExt_eq hy, thetaReal_norm hy]
 
-/-- The complex-linear Fourier identification in the coordinates of `Measure.albertCoordC`. -/
+/-- The complex linear Fourier identification in the coordinates of `Measure.albertCoordC`. -/
 def thetaIsometry : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3 where
   toLinearMap := Measure.complexExt realModelEquiv
   invFun := Measure.complexExt realModelEquiv.symm
@@ -99,7 +99,7 @@ private theorem thetaIsometry_Ncubic_real {x : Space 3 3} (hx : x ∈ Jset) :
     Ncubic (thetaIsometry x) = Ncubic x := by
   rw [thetaIsometry_of_real hx, Measure.Ncubic_albertCoord, thetaReal_det hx]
 
-/-- A complex-linear map preserving `Ncubic` on the real form preserves it everywhere.
+/-- A complex linear map preserving `Ncubic` on the real form preserves it everywhere.
 For a real pair, evaluating the mixed terms at coefficients `1` and `-1` determines
 the value at `I`. -/
 theorem Ncubic_map_of_real (T : Space 3 3 →ₗ[ℂ] Space 3 3)
@@ -120,7 +120,7 @@ theorem Ncubic_map_of_real (T : Space 3 3 →ₗ[ℂ] Space 3 3)
   linear_combination ((Complex.I + Complex.I ^ 2) / 2) * hp +
     ((-Complex.I + Complex.I ^ 2) / 2) * hm
 
-/-- The complex Fourier isometry preserves the triangle cubic. -/
+/-- The complex Fourier isometry preserves the cubic `N`. -/
 theorem thetaIsometry_Ncubic (x : Space 3 3) : Ncubic (thetaIsometry x) = Ncubic x :=
   Ncubic_map_of_real thetaIsometry.toLinearMap (fun _ => thetaIsometry_Ncubic_real) x
 

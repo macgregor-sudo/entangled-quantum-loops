@@ -6,7 +6,7 @@ public import QuantumLoops.Isotopy.Linear
 public import QuantumLoops.Excess.Weighted
 public import QuantumLoops.Compression.Operator
 
-/-! The Fourier identification of the square with the tangent space of the closed triangle. -/
+/-! The Fourier identification of the square with the tangent space at the reference state `p`. -/
 
 @[expose] public section
 noncomputable section

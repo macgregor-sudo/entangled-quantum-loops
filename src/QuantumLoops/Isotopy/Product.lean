@@ -278,7 +278,8 @@ theorem leftInput_onto (u : Octonion) :
   refine ⟨okubo A h, trace_okubo A h, okubo_isHermitian hAH h_isHermitian, ?_⟩
   rwa [leftInput, okubo_twist_right_left A hA]
 
-/-- The unital isotope on the Hermitian matrices with unit `h * h = h`. -/
+/-- The isotope: Okubo's product on the Hermitian matrices, made unital by means of `h`, with
+identity element `h * h = h`. -/
 def isotopeMul (X Y : Mat3) : Mat3 := okubo (okubo h X) (okubo Y h)
 
 theorem isotopeMul_unit (A : Mat3) (hA : A.trace = 0) :

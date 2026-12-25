@@ -16,7 +16,8 @@ open QuantumLoops.Waves (alpha)
 
 namespace QuantumLoops.Variable
 
-/-- Octonion conjugation on the Hermitian isotope, using its unit and the matrix trace. -/
+/-- Octonion conjugation on the Hermitian isotope, using its identity element and the matrix
+trace. -/
 def isotopeConj (h A : realTraceZero) : realTraceZero :=
   ((A.1 * (realOkubo h h).1).trace).re • realOkubo h h - A
 
@@ -64,7 +65,7 @@ theorem isotope_equiv_conj (A : realTraceZero) :
   rw [isotopeConj, map_sub, map_smul, show (realOkubo h h) = e from rfl, he, hc,
     octConj_eq_re_smul_sub]
 
-/-- The upper entries in the determinant theorem have the paper's literal conjugation before
+/-- The upper entries in `thm:determinant` have the paper's literal conjugation before
 applying the chosen isomorphism. -/
 theorem isotope_thetaReal_literal (x : Space 3 3) (hx : x ∈ Jset) :
     let U₀ := hermitianWave x 0 (hermitian_wave_of_mem_Jset hx 0)
@@ -79,8 +80,8 @@ theorem isotope_thetaReal_literal (x : Space 3 3) (hx : x ∈ Jset) :
 
 end Isotope
 
-/-- Transport the reconstructed algebra back to the standard maximum, then apply
-the particular Fourier coordinates selected by the triple. -/
+/-- Transport the reconstructed algebra back to the unit maximizer `e₀`, then apply
+the particular octonion coordinates of the modes selected by the triple. -/
 def toAlbert (T : IsometricTriple) (ζ : ℂ) (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) :
     Space 3 3 →ₗ[ℝ] Hermitian3 :=
   (rotateHermitian T).toLinearMap.comp (Maximum.toAlbert ζ g)
@@ -92,7 +93,8 @@ theorem toAlbert_phase (T : IsometricTriple) {ζ : ℂ} (hζ : ‖ζ‖ = 1)
   rw [Maximum.toAlbert_phase hζ]
   rfl
 
-/-- The product reconstructed at the maximum is identified using these exact Fourier coordinates. -/
+/-- The product reconstructed at the unit maximizer is identified using these exact octonion
+coordinates. -/
 theorem albert_isomorphism (T : IsometricTriple) {ζ : ℂ} {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3}
     (hζ : ‖ζ‖ = 1) (hg : g ∈ compactE6) :
     let a := ζ • g e0

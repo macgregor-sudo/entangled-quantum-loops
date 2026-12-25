@@ -5,28 +5,30 @@ public import QuantumLoops.Core.Copies
 public import QuantumLoops.Tools.PolarFamily
 
 /-!
-# Frames, their action, reference states and the adjugate rule
+# Frames, their action, reference states and the products of two runs
 
 The frame group `G = SU(d)^m` acts on `H = M_d(ℂ)^m` by `g · x = (U₁x₁U₂†, …, U_m x_m U₁†)`
 (`eq:routes:frames`), unitarily, and on `k` copies by the tensor power of this action. The
-reference state and the reversed loops are the images of those at the identity frame. This file
+reference state and the reversed states are the images of those at the identity frame. This file
 also states `lem:closed` (reference states are the normalized tuples of special unitary link
-blocks with product `I`, and the same with `U(d)`), the adjugate rule `lem:return`, the
-cyclic shift of the links, and the norms of the loop states.
+blocks with product `I`, and the same with `U(d)`), the equality in `lem:return` of the
+two terms of a product difference on a reference tuple, the cyclic shift of the links, and the norms
+of these states.
 
 ## Main definitions
 
 * `frameAction g : Space m d ≃ₗᵢ[ℂ] Space m d`, the frame action;
   `copiesAction k g = (g·)^{⊗k}` on `Copies m d k`.
 * `shiftMap : Space m d ≃ₗᵢ[ℂ] Space m d`, `(σx)_ℓ = x_{ℓ+1}`.
-* `UFrames`, `linkU`, `refStateU`: frames in `U(d)^m` (for the unrestricted-unitary case).
+* `UFrames`, `linkU`, `refStateU`: frames in `U(d)^m`.
 
 ## Main results
 
-* `frameAction_refState`, `frameAction_revState`, `revState_eq_frameAction`: `g·ψᵢ(h) = ψᵢ(gh)`.
+* `frameAction_refState`, `frameAction_revState`, `revState_eq_frameAction`:
+  `g·(revState i h) = revState i (gh)`.
 * `copiesAction_tpow`: `(g·)^{⊗k} x^{⊗k} = (g·x)^{⊗k}`.
 * `shiftMap_refState`, `shiftMap_revState`: the shift sends `ψ₀(g)` to `ψ₀(g ∘ rot)` and
-  `ψᵢ(g)` to `ψ_{i−1}(g ∘ rot)`.
+  `revState i g` to `revState (i−1) (g ∘ rot)`.
 * `refState_iff_links`, `refStateU_iff_links` (`lem:closed`).
 * `inner_tpow_refState_eq_zero_iff`: a form vanishes on all reference states iff it vanishes on
   every tuple of special unitary link blocks with product `I`.
@@ -206,7 +208,7 @@ theorem frameAction_refState (g h : Frames m d) : frameAction g (refState h) = r
   apply Core.ext_block; intro l
   simp [block_frameAction, link, Matrix.mul_assoc, star_mul]
 
-/-- `g·ψᵢ(h) = ψᵢ(gh)`. -/
+/-- `g·(revState i h) = revState i (gh)`. -/
 theorem frameAction_revState (g h : Frames m d) (i : Fin m) :
     frameAction g (revState i h) = revState i (g * h) := by
   unfold revState
@@ -220,7 +222,7 @@ theorem frameAction_revState (g h : Frames m d) (i : Fin m) :
 theorem refState_eq_frameAction (g : Frames m d) : refState g = frameAction g (refState 1) := by
   rw [frameAction_refState, mul_one]
 
-/-- `ψᵢ(g) = g·ψᵢ(1)`. -/
+/-- `revState i g = g·(revState i 1)`. -/
 theorem revState_eq_frameAction (i : Fin m) (g : Frames m d) :
     revState i g = frameAction g (revState i 1) := by
   rw [frameAction_revState, mul_one]
@@ -295,7 +297,7 @@ theorem shiftMap_refState (g : Frames m d) : shiftMap (refState g) = refState (g
   rw [LinearIsometryEquiv.map_smul]
   congr 1
 
-/-- The shift sends `ψᵢ(g)` to `ψ_{i−1}(g ∘ rot)` (cyclically). -/
+/-- The shift sends `revState i g` to `revState (i−1) (g ∘ rot)` (cyclically). -/
 theorem shiftMap_revState (i : Fin m) (g : Frames m d) :
     shiftMap (revState i g) = revState ((finRotate m).symm i) (g ∘ finRotate m) := by
   unfold revState
@@ -354,18 +356,18 @@ theorem refState_iff_links (x : Space m d) :
     simp only [Core.block_ofBlocks, link]
     exact (congrArg Subtype.val (link_of_prefix m V hV' l)).symm
 
-/-- Frames in `U(d)^m` (for the unrestricted-unitary case). -/
+/-- Frames in `U(d)^m`. -/
 abbrev UFrames (m d : ℕ) := Fin m → Matrix.unitaryGroup (Fin d) ℂ
 
 /-- Link block `U_ℓ U_{ℓ+1}†` of unitary frames. -/
 def linkU (g : UFrames m d) (l : Fin m) : Matrix (Fin d) (Fin d) ℂ :=
   (g l : Matrix (Fin d) (Fin d) ℂ) * star (g (finRotate m l) : Matrix (Fin d) (Fin d) ℂ)
 
-/-- The reference state in unitary frames, `(U₁U₂†, …, U_mU₁†)/√(md)`. -/
+/-- The state `(U₁U₂†, …, U_mU₁†)/√(md)` for frames in `U(d)^m`. -/
 def refStateU (g : UFrames m d) : Space m d :=
   ((Real.sqrt (m * d) : ℂ)⁻¹) • ofBlocks (linkU g)
 
-/-- `lem:closed`, unitary form: the reference states in unitary frames are exactly the vectors
+/-- `lem:closed`, unitary form: the states `refStateU g` are exactly the vectors
 `(V₁, …, V_m)/√(md)` with `V_ℓ ∈ U(d)` and `V₁V₂⋯V_m = I`. -/
 theorem refStateU_iff_links (x : Space m d) :
     (∃ g : UFrames m d, x = refStateU g) ↔
@@ -394,8 +396,8 @@ theorem refStateU_iff_links (x : Space m d) :
     exact (congrArg Subtype.val (link_of_prefix m V hV' l)).symm
 
 /-- A degree-`k` form `x ↦ ⟪v, x^{⊗k}⟫` vanishes on every reference state if and only if it vanishes
-at every tuple `(V₁, …, V_m)` of special unitary matrices with `V₁⋯V_m = I` (orbit lemma and
-homogeneity; no normalization). -/
+at every tuple `(V₁, …, V_m)` of special unitary matrices with `V₁⋯V_m = I` (`refState_iff_links`
+and homogeneity; no normalization). -/
 theorem inner_tpow_refState_eq_zero_iff (k : ℕ) (v : Copies m d k) :
     (∀ g : Frames m d, ⟪v, tpow k (refState g)⟫_ℂ = 0) ↔
       ∀ V : Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ,
@@ -430,11 +432,11 @@ theorem inner_tpow_refState_eq_zero_iff (k : ℕ) (v : Copies m d k) :
       h (fun l => ⟨link g l, link_mem_specialUnitaryGroup g l⟩) (prod_link g)
     rw [h0, mul_zero]
 
-/-! ## The adjugate rule (`lem:return`) -/
+/-! ## The two terms of a product difference on a reference tuple (`lem:return`) -/
 
-/-- `lem:return`, path form: for special unitary link blocks with product `I`, after any
-cyclic rotation of the loop, the product along the first `j` links is the adjugate of the product
-along the remaining links. -/
+/-- `lem:return`, for a split into two runs: for special unitary link blocks with product `I`, after
+any cyclic rotation of the loop, the product along the first `j` links is the adjugate of the
+product along the remaining links. -/
 theorem path_prod_eq_adjugate (V : Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ)
     (hV : (List.ofFn fun l => (V l : Matrix (Fin d) (Fin d) ℂ)).prod = 1) (s j : ℕ) :
     (((List.ofFn fun l => (V l : Matrix (Fin d) (Fin d) ℂ)).rotate s).take j).prod =
@@ -462,7 +464,7 @@ theorem prod_two_eq_adjugate (hm : 2 ≤ m) (V : Fin m → Matrix.specialUnitary
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 2 := ⟨m - 2, by omega⟩
   simp [List.ofFn_succ]
 
-/-! ## Norms of the loop states -/
+/-! ## Norms of the states -/
 
 /-- The reference state is a unit vector. -/
 theorem norm_refState (hm : 0 < m) (hd : 0 < d) (g : Frames m d) : ‖refState g‖ = 1 := by
@@ -470,7 +472,7 @@ theorem norm_refState (hm : 0 < m) (hd : 0 < d) (g : Frames m d) : ‖refState g
     (fun l => su_conjTranspose_mul_self (g l * star (g (finRotate m l)))),
     sqrt_inv_mul_self_eq_one hm hd]
 
-/-- The blocks `±U_ℓU_{ℓ+1}†` of a reversed loop are unitary. -/
+/-- The blocks `±U_ℓU_{ℓ+1}†` of a reversed state are unitary. -/
 private theorem revState_blocks_unitary (i : Fin m) (g : Frames m d) (l : Fin m) :
     (if l = i then -link g l else link g l)ᴴ * (if l = i then -link g l else link g l) = 1 := by
   have h : (link g l)ᴴ * link g l = 1 := su_conjTranspose_mul_self (g l * star (g (finRotate m l)))
@@ -478,19 +480,20 @@ private theorem revState_blocks_unitary (i : Fin m) (g : Frames m d) (l : Fin m)
   · rw [Matrix.conjTranspose_neg, Matrix.neg_mul, Matrix.mul_neg, neg_neg, h]
   · exact h
 
-/-- The reversed loops are unit vectors. -/
+/-- The reversed states are unit vectors. -/
 theorem norm_revState (hm : 0 < m) (hd : 0 < d) (i : Fin m) (g : Frames m d) :
     ‖revState i g‖ = 1 := by
   rw [revState, norm_smul_ofBlocks_of_unitary _ (revState_blocks_unitary i g),
     sqrt_inv_mul_self_eq_one hm hd]
 
-/-- A loop state with special unitary links is a unit vector. -/
+/-- A state with special unitary links is a unit vector. -/
 theorem norm_loopState (hm : 0 < m) (hd : 0 < d) (V : Fin m → Matrix.specialUnitaryGroup (Fin d) ℂ) :
     ‖loopState V‖ = 1 := by
   rw [loopState, norm_smul_ofBlocks_of_unitary _ (fun l => su_conjTranspose_mul_self (V l)),
     sqrt_inv_mul_self_eq_one hm hd]
 
-/-- Without hypotheses on `m, d`, loop states have norm at most one (they are `0` when `md = 0`). -/
+/-- Without hypotheses on `m, d`, reversed states have norm at most one (they are `0` when
+`md = 0`). -/
 theorem norm_revState_le_one (i : Fin m) (g : Frames m d) : ‖revState i g‖ ≤ 1 := by
   rw [revState, norm_smul_ofBlocks_of_unitary _ (revState_blocks_unitary i g)]
   exact sqrt_inv_mul_self_le_one

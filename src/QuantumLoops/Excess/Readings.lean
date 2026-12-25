@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Excess.Weighted
 public import QuantumLoops.Measure.Symmetry
 
-/-! The four triangle readings at the identity link states. -/
+/-! The triangle's detection probabilities at `p`, `e`, `y` and the reversal of `p`. -/
 
 @[expose] public section
 noncomputable section
@@ -81,7 +81,7 @@ private theorem weighted_sqrt_coefficients :
   · rw [h6, Complex.ofReal_mul, mul_inv_rev, ← mul_assoc, mul_comm (Real.sqrt 2 : ℂ),
       mul_assoc, mul_inv_cancel₀ h2, mul_one]
 
-/-- The stated four readings and superpositions (lem:readings). -/
+/-- The four detection probabilities and the two superpositions (lem:readings). -/
 theorem readings :
     rDet p = 0 ∧ rDet e = 2 / 15 ∧ rDet y = 1 / 10 ∧ rDet pReverse = 16 / 135 ∧
     p = (Real.sqrt 3 : ℂ)⁻¹ • (e + (Real.sqrt 2 : ℂ) • y) ∧

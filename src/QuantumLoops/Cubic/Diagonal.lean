@@ -14,7 +14,7 @@ open Challenge.EntangledLoops QuantumLoops.Waves QuantumLoops.Model QuantumLoops
 
 namespace QuantumLoops.Cubic
 
-/-- The diagonal vector in the orthonormal frame of closed Fourier triangles. -/
+/-- The diagonal vector in the orthonormal basis of the reference states `p₀, p₁, p₂` (`pPhase`). -/
 def fourierDiagonal (l : Fin 3 → ℝ) : Space 3 3 := ∑ s, (l s : ℂ) • pPhase s
 
 theorem thetaIsometry_pPhase (i : Fin 3) : thetaIsometry (pPhase i) = unitEl i := by
@@ -36,7 +36,8 @@ theorem thetaIsometry_fourierDiagonal (l : Fin 3 → ℝ) :
     simp [Fin.sum_univ_three, unitEl, diagState, PiLp.smul_apply, Core.ofBlocks_apply,
       Matrix.single]
 
-/-- The coherent orbit written through the closed reference triangle of the paper. -/
+/-- The unit zeros are the vectors `ζ g p` with `‖ζ‖ = 1`, `g ∈ compactE6` and `p` the reference
+state `pPhase 0`. -/
 theorem isCoherent_iff_orbit_pPhase (x : Space 3 3) :
     IsCoherent x ↔ ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, x = ζ • g (pPhase 0) := by
   rw [Measure.Null.isCoherent_iff_orbit_E11]
@@ -50,8 +51,8 @@ theorem isCoherent_iff_orbit_pPhase (x : Space 3 3) :
     refine ⟨ζ, hζ, thetaIsometry.symm.trans g, compactE6_trans (compactE6_symm hu) hg, ?_⟩
     simpa only [LinearIsometryEquiv.trans_apply, ← hb, LinearIsometryEquiv.symm_apply_apply] using hx
 
-/-- The real trace-one idempotents form a single orbit through the closed reference triangle,
-under the subgroup fixing the normalized Albert unit. -/
+/-- The real idempotents of trace one form a single orbit through the reference state `p`,
+under the subgroup fixing `e₀`. -/
 theorem trace_one_idempotent_iff_real_orbit_pPhase (x : Space 3 3) :
     (x ∈ Jset ∧ jmul x x = x ∧ ⟪one, x⟫_ℂ = 1) ↔
       ∃ g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, g ∈ compactE6 ∧ g e0 = e0 ∧ x = g (pPhase 0) := by
@@ -93,7 +94,7 @@ private theorem phasePower_pPhase (k s : Fin 3) : phasePower k (pPhase s) = pPha
     rw [kappa_pPhase, kappa_pPhase, add_assoc]
     rfl
 
-/-- The cube-root phase shift and transpose reversal realize every frame permutation. -/
+/-- The cube-root phase shift and `transposeReverse` realize every permutation of `p₀, p₁, p₂`. -/
 theorem exists_permute_fourier_frame (π : Equiv.Perm (Fin 3)) :
     ∃ g ∈ compactE6, ∀ s, g (pPhase s) = pPhase (π s) := by
   obtain ⟨k, hk | hk⟩ := perm_three_cases π
@@ -104,7 +105,8 @@ theorem exists_permute_fourier_frame (π : Equiv.Perm (Fin 3)) :
     change phasePower k (transposeReverse (pPhase s)) = pPhase (π s)
     rw [transposeReverse_pPhase, phasePower_pPhase, hk]
 
-/-- The compact E₆ and phase diagonal form with sorted coefficients, in the Fourier frame of Yokota's diagonal form. -/
+/-- Yokota's diagonal normal form (`thm:diagonal`) in the basis `p₀, p₁, p₂`, with sorted
+coefficients. -/
 theorem exists_ordered_fourier_diagonal (x : Space 3 3) :
     ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, ∃ l : Fin 3 → ℝ,
       (∀ s, 0 ≤ l s) ∧ Antitone l ∧ x = ζ • g (fourierDiagonal l) := by
@@ -119,14 +121,14 @@ theorem exists_ordered_fourier_diagonal (x : Space 3 3) :
     Tuple.antitone_sortDesc l, ?_⟩
   simpa only [LinearIsometryEquiv.trans_apply, hu', thetaIsometry_fourierDiagonal, diagState] using hx
 
-/-- The Fourier diagonal detection polynomial, including unnormalized diagonal vectors. -/
+/-- The detection probability on diagonal vectors in the basis `p₀, p₁, p₂`, normalized or not. -/
 theorem rDet_fourierDiagonal (l : Fin 3 → ℝ) :
     rDet (fourierDiagonal l) = (2 / 5) * ((l 0 * l 1) ^ 2 + (l 0 * l 2) ^ 2 + (l 1 * l 2) ^ 2) := by
   rw [← rDet_phase (g := thetaIsometry) thetaIsometry_Ncubic (ζ := 1) (by simp),
     one_smul, thetaIsometry_fourierDiagonal, rDet_diagState]
   ring
 
-/-- The detection polynomial on a unit diagonal orbit in its fourth-power form. -/
+/-- The detection probability of a unit diagonal vector in its fourth-power form. -/
 theorem rDet_unit_fourierDiagonal (l : Fin 3 → ℝ) (hl : ‖fourierDiagonal l‖ = 1) :
     rDet (fourierDiagonal l) = (1 / 5) * (1 - (l 0 ^ 4 + l 1 ^ 4 + l 2 ^ 4)) := by
   have hn := norm_sq_diagState l

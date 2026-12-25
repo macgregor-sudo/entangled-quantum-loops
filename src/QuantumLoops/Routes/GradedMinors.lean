@@ -53,14 +53,15 @@ theorem det_colSplit_right_principal {c b : ℕ} (B : RouteMatrix (c + b)) :
   rw [← Matrix.det_submatrix_equiv_self e, hmat, Matrix.det_fromBlocks_zero₂₁,
     Matrix.det_one, one_mul]
 
-/-- The graded comparison is the difference of the two complementary principal minors. -/
+/-- The complementary-minor comparison is the difference of the two complementary principal
+minors. -/
 theorem gradedComparison_eq_principal {c b : ℕ} (F B : RouteMatrix (c + b)) :
     gradedComparison c F B = (F.submatrix (Fin.castAdd b) (Fin.castAdd b)).det -
       (B.submatrix (Fin.natAdd c) (Fin.natAdd c)).det := by
   rw [gradedComparison, det_colSplit_left_principal, det_colSplit_right_principal]
 
 /-- Complementary principal minors of mutually inverse matrices, in the precise
-principal-index form used for the graded comparison. -/
+principal-index form used for the complementary-minor comparison. -/
 theorem complementaryPrincipalMinors {c b : ℕ} (F B : RouteMatrix (c + b))
     (hBF : B * F = 1) (hB : B.det ≠ 0) :
     (F.submatrix (Fin.castAdd b) (Fin.castAdd b)).det =
@@ -71,7 +72,8 @@ theorem complementaryPrincipalMinors {c b : ℕ} (F B : RouteMatrix (c + b))
   rw [Matrix.det_mul, det_colSplit_left_principal, det_colSplit_right_principal, mul_comm] at h
   exact (eq_div_iff hB).mpr h
 
-/-- The first graded comparison is the first diagonal entry of the ordinary route difference. -/
+/-- The first complementary-minor comparison is the first diagonal entry of the product difference.
+-/
 theorem gradedComparison_one {b : ℕ} (F B : RouteMatrix (1 + b)) :
     gradedComparison 1 F B = routeDifference F B 0 0 := by
   have hF : (colSplit 1 F 1).det = F 0 0 := by
@@ -97,7 +99,8 @@ theorem gradedComparison_one {b : ℕ} (F B : RouteMatrix (1 + b)) :
     rfl
   rw [gradedComparison, hF, hB, routeDifference, Matrix.sub_apply]
 
-/-- The unscaled witness for a graded forward-route sign. -/
+/-- The complementary-minor comparison, without scaling, for the products `−I` of the first run
+and `I` of the second. -/
 theorem gradedComparison_identity_sign {d c : ℕ} (hc : c ≤ d) :
     gradedComparison c (-(1 : RouteMatrix d)) 1 = (-1 : ℂ) ^ c - 1 := by
   rw [gradedComparison, ← neg_one_smul ℂ (1 : RouteMatrix d), det_colSplit_smul_left hc,

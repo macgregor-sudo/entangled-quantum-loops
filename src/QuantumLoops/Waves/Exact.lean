@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Waves.Modes
 public import QuantumLoops.Triangle.Q
 
-/-! The link comparisons and detection probability on the two nonconstant modes. -/
+/-! The product differences and detection probability on the two nonconstant modes. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Waves
 
-/-- The comparison at link `j`, with the sign convention of the waves formula. -/
+/-- The product difference at link `j`, with the sign convention of `thm:waves`. -/
 def Omega (x : Space 3 3) (j : Fin 3) : Mat3 := -block (qMap x) j
 
 private theorem adjugate_eq (A : Mat3) :

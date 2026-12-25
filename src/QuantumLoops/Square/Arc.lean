@@ -4,30 +4,32 @@ module
 public import QuantumLoops.Triangle.Remarks
 
 /-!
-# The arc argument on every loop, and on the square (the square arc calculation)
+# The arc argument on every loop, and on the square (`note:tolerance`)
 
-the triangle arc calculation (`QuantumLoops.Triangle.arc_annihilates`) on a loop of any length `m = n + 1` and
-any dimension `d`, and in particular on the square (`m = 4`, `d = 2`), which is the square arc calculation.
+This file carries the argument for the triangle (`QuantumLoops.Triangle.arc_annihilates`) over to a
+loop of any length `m = n + 1` and any dimension `d`, and in particular to the square (`m = 4`,
+`d = 2`).
 
-Fix a tolerance `φ > 0`. Frames in `U(d)^m` are admissible if their determinants lie within `φ` of
-a common phase (`QuantumLoops.Triangle.DetAdmissible`). Let `E` be a `k`-copy operator annihilating
-`ψ₀(g)^{⊗k}` for every admissible `g`. Then `E` annihilates `ψᵢ(g)^{⊗k}` for every special unitary
-`g` and every link `i`.
+Fix a tolerance `φ > 0`, the half-width of the arc of determinants. Frames in `U(d)^m` are within
+the tolerance `φ` if their determinants lie within `φ` of a common phase
+(`QuantumLoops.Triangle.DetAdmissible`). Let `E` be a `k`-copy operator annihilating `ψ₀(g)^{⊗k}`
+for every `g` within the tolerance. Then `E` annihilates `(revState i g)^{⊗k}` for every special
+unitary `g` and every link `i`.
 
 Proof (the steps of the triangle). Put `y(w) = a + w b`, where `a` carries the link blocks of
-`ψ₀(g)` except link `i` and `b` carries link `i` alone; `y(−1) = ψᵢ(g)`. For `z = e^{it/m}` the
-frames `z^{cₗ} Uₗ` with `cₗ ∈ {0, …, m − 1}` the residue of `ℓ − i − 1` modulo `m` have link blocks
-`z⁻¹ Vₗ` for `ℓ ≠ i` and `z^{m−1} Vᵢ`, so their reference state is `z⁻¹ y(z^m)`. Their
-determinants are `e^{i cₗ d t/m}`, admissible for small `t > 0`. So the polynomial `E y(w)^{⊗k}`
-vanishes on an arc of the unit circle, hence identically, and `w = −1` gives the claim. On the
-square this gives frames `(U₁, zU₂, z²U₃, z³U₄)` when reversing the fourth link. Rotating
-the exponents treats any other link.
+`ψ₀(g)` except link `i` and `b` carries link `i` alone; `y(−1) = revState i g`. For `z = e^{it/m}`
+the frames `z^{cₗ} Uₗ` with `cₗ ∈ {0, …, m − 1}` the residue of `ℓ − i − 1` modulo `m` have link
+blocks `z⁻¹ Vₗ` for `ℓ ≠ i` and `z^{m−1} Vᵢ`, so their state `ψ₀` is `z⁻¹ y(z^m)`. Their
+determinants are `e^{i cₗ d t/m}`, within the tolerance for small `t > 0`. So the polynomial
+`E y(w)^{⊗k}` vanishes on an arc of the unit circle, hence identically, and `w = −1` gives the
+claim. On the square this gives frames `(U₁, zU₂, z²U₃, z³U₄)` when reversing the fourth link.
+Rotating the exponents treats any other link.
 
 ## Main results
 
 * `QuantumLoops.Square.arc_annihilates_loop`: every loop, every `d`, every `k`.
-* `QuantumLoops.Square.arc_annihilates` (the square arc calculation), `QuantumLoops.Square.arc_power_zero`: the
-  square; such an operator has detection probability zero on every reversed loop, so power zero.
+* `QuantumLoops.Square.arc_annihilates`, `QuantumLoops.Square.arc_power_zero`: the
+  square; such an operator has detection probability zero on every reversed state, so power zero.
 -/
 
 @[expose] public section
@@ -86,7 +88,7 @@ theorem smul_mem_unitaryGroup_of_norm {d : ℕ} {z : ℂ} (hz : ‖z‖ = 1)
   rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]
   simp
 
-/-- The phase exponent of site `ℓ` in the admissible frames used for link `i`: the residue of
+/-- The phase exponent of site `ℓ` in the frames used for link `i`: the residue of
 `ℓ − i − 1` modulo `n + 1`, in `{0, …, n}`. -/
 def arcExponent {n : ℕ} (i l : Fin (n + 1)) : ℕ := ((l - i - 1 : Fin (n + 1)) : ℕ)
 
@@ -119,10 +121,10 @@ theorem arcExponent_scalar {n : ℕ} (i l : Fin (n + 1)) {z : ℂ} (hz : z ≠ 0
     rw [hs, Nat.add_sub_cancel, inv_pow, pow_succ]
     field_simp
 
-/-- The triangle arc calculation on every loop. Let `m = n + 1`, any `d` and `k`, and a tolerance `φ > 0`. A
-`k`-copy operator `E` that annihilates `ψ₀(g)^{⊗k}` for every admissible `g ∈ U(d)^m` annihilates
-the reversed loop `ψᵢ(g)^{⊗k}` for every `g ∈ SU(d)^m` and every link `i`. No positivity of `E` is
-needed. -/
+/-- `note:tolerance` on every loop. Let `m = n + 1`, any `d` and `k`, and a tolerance `φ > 0`. A
+`k`-copy operator `E` that annihilates `ψ₀(g)^{⊗k}` for every `g ∈ U(d)^m` within the tolerance
+annihilates `(revState i g)^{⊗k}` for every `g ∈ SU(d)^m` and every link `i`. No positivity of `E`
+is needed. -/
 theorem arc_annihilates_loop {n d k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op (n + 1) d k)
     (hE : ∀ g : UFrames (n + 1) d, DetAdmissible φ g → E (tpow k (refStateU g)) = 0)
     (i : Fin (n + 1)) (g : Frames (n + 1) d) : E (tpow k (revState i g)) = 0 := by
@@ -137,7 +139,8 @@ theorem arc_annihilates_loop {n d k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op (n 
   have hd1 : (0 : ℝ) < d + 1 := by positivity
   set ε : ℝ := φ / (d + 1) with hε
   have hε0 : 0 < ε := div_pos hφ hd1
-  -- on the arc `w = e^{it}`, `0 < t < min ε π`, `y(w)` is a phase times an admissible reference state
+  -- on the arc `w = e^{it}`, `0 < t < min ε π`, `y(w)` is a phase times a state `ψ₀(g)` with `g`
+  -- within the tolerance
   have key : ∀ w ∈ (fun t : ℝ => Complex.exp (t * Complex.I)) '' Set.Ioo 0 (min ε Real.pi),
       E (tpow k (a + w • b)) = 0 := by
     rintro _ ⟨t, ht, rfl⟩
@@ -154,7 +157,7 @@ theorem arc_annihilates_loop {n d k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op (n 
     have hstar : star z = z⁻¹ := by
       rw [Complex.inv_def, Complex.normSq_eq_norm_sq, hz1]; simp
     have hzc : ∀ e : ℕ, ‖z ^ e‖ = 1 := fun e => by rw [norm_pow, hz1, one_pow]
-    -- the admissible frames `(z^{cₗ} Uₗ)`
+    -- the frames `(z^{cₗ} Uₗ)`, within the tolerance
     let gz : UFrames (n + 1) d := fun l => ⟨z ^ arcExponent i l • (g l : Matrix (Fin d) (Fin d) ℂ),
       smul_mem_unitaryGroup_of_norm (hzc _) (Matrix.mem_specialUnitaryGroup_iff.mp (g l).2).1⟩
     have hadm : DetAdmissible φ gz := by
@@ -200,17 +203,17 @@ theorem arc_annihilates_loop {n d k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op (n 
   rw [hrev]
   exact apply_tpow_eq_zero_of_infinite E a b (infinite_arc hε0) key (-1)
 
-/-- The square arc calculation. Fix a tolerance `φ > 0` (no upper bound). On the square (`m = 4`, `d = 2`), a
-`k`-copy operator `E` that annihilates `ψ₀(g)^{⊗k}` for every admissible `g ∈ U(2)⁴` annihilates
-the reversed loop `ψᵢ(g)^{⊗k}` for every `g ∈ SU(2)⁴` and every link `i`. -/
+/-- `note:tolerance` on the square. Fix a tolerance `φ > 0` (no upper bound). On the square
+(`m = 4`, `d = 2`), a `k`-copy operator `E` that annihilates `ψ₀(g)^{⊗k}` for every `g ∈ U(2)⁴`
+within the tolerance annihilates `(revState i g)^{⊗k}` for every `g ∈ SU(2)⁴` and every link `i`. -/
 theorem arc_annihilates {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 4 2 k)
     (hE : ∀ g : UFrames 4 2, DetAdmissible φ g → E (tpow k (refStateU g)) = 0)
     (i : Fin 4) (g : Frames 4 2) : E (tpow k (revState i g)) = 0 :=
   arc_annihilates_loop (n := 3) hφ E hE i g
 
-/-- The square arc calculation, conclusion on power: such an operator has detection probability zero on every
-reversed loop of special unitary frames, which are admissible (`detAdmissible_toUFrames`), so its
-power is zero. -/
+/-- `note:tolerance` on the square, conclusion on power: such an operator has detection probability
+zero on every reversed state of special unitary frames, which are within the tolerance
+(`detAdmissible_toUFrames`), so its power is zero. -/
 theorem arc_power_zero {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 4 2 k)
     (hE : ∀ g : UFrames 4 2, DetAdmissible φ g → E (tpow k (refStateU g)) = 0) :
     (∀ (g : Frames 4 2) (i : Fin 4), detectionProbability E (revState i g) = 0) ∧

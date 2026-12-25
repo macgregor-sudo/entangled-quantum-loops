@@ -3,7 +3,8 @@ module
 
 public import QuantumLoops.Geometry.MetricJet
 
-/-! Intrinsic curvature in the chart with vanishing first metric derivatives. -/
+/-! The coordinate expression for sectional curvature in the chart with vanishing first metric
+derivatives. -/
 
 @[expose] public section
 noncomputable section
@@ -81,8 +82,9 @@ theorem intrinsicCurvatureHalfTrace_eq_gauss (x y : Space 3 3)
     ‖secondFundamental x y‖ ^ 2)
   ring
 
-/-- The triangle detection law recovers the intrinsic sectional curvature of the pullback of
-half the trace metric at the chart origin. -/
+/-- The triangle's detection probability gives the coordinate expression
+`intrinsicCurvatureHalfTrace`, formed from second derivatives at the chart origin of the pullback
+of half the trace form. Its interpretation as sectional curvature is not formalized. -/
 theorem intrinsicCurvatureHalfTrace_eq (x y : Space 3 3) (hx : RealTangent x) (hy : RealTangent y)
     (hx1 : ‖x‖ = 1) (hy1 : ‖y‖ = 1) (hxy : (⟪x, y⟫_ℂ).re = 0) :
     intrinsicCurvatureHalfTrace x y = 4 - 30 * rDet (complexPlaneInput x y) := by

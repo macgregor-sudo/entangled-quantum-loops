@@ -21,15 +21,15 @@ the square as its coordinates.
 
 * `jmul_E11_apply`: the Jordan product `p ∘ z` in coordinates.
 * `jmul_E11_eq_zero_iff`: `p ∘ z = 0` exactly when `z = S j w` for some `w ∈ ℂ¹⁰`, with `S` the
-  exchange of blocks 1 and 2 and `j` the placement of the tangent block coordinates; `S ∘ j` is an isometry
-  (`norm_swapBlocks_jPlace`), so this Peirce space is a copy of `ℂ¹⁰`.
+  exchange of blocks 1 and 2 and `j` the placement of the ten coordinates in `ℂ²⁷` (`jPlace`);
+  `S ∘ j` is an isometry (`norm_swapBlocks_jPlace`), so this Peirce space is a copy of `ℂ¹⁰`.
 * `sharpMap_iotaE11`: `(ι y)^# = S j (P, R, ρ₁, ρ₂)`.
 * `jmul_E11_sharpMap_iotaE11`: `p ∘ (ι y)^# = 0`.
 * `sharp_of_tangent_E11`: the same for every `h` with `p ♯ h = 0` and `⟪p, h⟫ = 0`, written with the
   polarized sharp map: such an `h` is `ι y`, and `h^# = S j (P, R, ρ₁, ρ₂)(y)` lies in the Peirce zero
   space.
 * `jmul_E11_one_sub_E11`: `𝟏 − p` lies in the Peirce zero space.
-* `rDet_cos_smul_E11_add_sin_smul_iotaE11_eq`: along a tangent direction `v = ι y` at the coherent state
+* `rDet_cos_smul_E11_add_sin_smul_iotaE11_eq`: along a tangent direction `v = ι y` at the unit zero
   `p`, `r(cos t · p + sin t · v) = (4/5) sin⁴ t · r₁₀(y)`; the steps are
   `qMap_smul_E11_add_smul_iotaE11` (`q(a p + b ι y) = b² q(ι y)`), the general great-circle formula
   `Measure.rDet_cos_smul_add_sin_smul` and `rDet_iotaE11`.
@@ -85,7 +85,7 @@ def peirceZeroCoords (z : Space 3 3) : EuclideanSpace ℂ Var10 :=
     | Sum.inr k => if k = 0 then z (2, 0, 0) else z (1, 0, 0)
 
 /-- The Peirce space of `p = (E₁₁, 0, 0)` for the eigenvalue `0` is the image of `ℂ¹⁰` under the
-placement `j` of the tangent block coordinates followed by the exchange `S` of blocks 1 and 2. -/
+placement `j` (`jPlace`) of the ten coordinates followed by the exchange `S` of blocks 1 and 2. -/
 theorem jmul_E11_eq_zero_iff (z : Space 3 3) :
     jmul E11 z = 0 ↔ ∃ w : EuclideanSpace ℂ Var10, z = swapBlocks (jPlace w) := by
   constructor
@@ -184,7 +184,7 @@ theorem rDet_iotaE11 (y : Space 4 2) : rDet (iotaE11 y) = 4 / 5 * detectionProba
   rw [Triangle.rDet_eq, norm_sq_qMap_iotaE11, detectionProbability_Pi10]
   ring
 
-/-- The formula along a tangent direction at the coherent state: with `p = (E₁₁, 0, 0)` and `v = ι y`,
+/-- The formula along a tangent direction at the unit zero: with `p = (E₁₁, 0, 0)` and `v = ι y`,
 `r(cos t · p + sin t · v) = (4/5) sin⁴ t · r₁₀(y)`. -/
 theorem rDet_cos_smul_E11_add_sin_smul_iotaE11_eq (y : Space 4 2) (t : ℝ) :
     rDet ((Real.cos t : ℂ) • E11 + (Real.sin t : ℂ) • iotaE11 y) =

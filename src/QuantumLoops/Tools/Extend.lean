@@ -10,7 +10,7 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 
 /-!
-# From `SU(d)` to `SL_d(ℂ)` (extension to complex determinant-one frames)
+# From `SU(d)` to `SL_d(ℂ)`
 
 A homogeneous polynomial on `M_d(ℂ)^m` that vanishes at every tuple of special unitary matrices
 with product `1` vanishes at every scalar multiple of a tuple of matrices of determinant one with
@@ -28,8 +28,8 @@ multiplies by the determinant polynomial, which is not a zero divisor.
 ## Main results
 
 * `QuantumLoops.Tools.Extend.eq_zero_of_imaginary_axis`: identity theorem on the imaginary axis.
-* `QuantumLoops.Tools.Extend.vanish_on_sl_loops` (extension to complex determinant-one frames, first claim).
-* `QuantumLoops.Tools.Extend.homogeneous_eq_zero_of_su` (extension to complex determinant-one frames, last claim).
+* `QuantumLoops.Tools.Extend.vanish_on_sl_loops`: the statement for tuples with product `1`.
+* `QuantumLoops.Tools.Extend.homogeneous_eq_zero_of_su`: the statement for a single matrix.
 * `QuantumLoops.Tools.Extend.inner_tpow_eq_zero_of_frames`,
   `QuantumLoops.Tools.Extend.inner_tpow_eq_zero_of_prod`: the same in the language of `k` copies:
   a vector orthogonal to every `ψ₀(g)^{⊗k}` is orthogonal to `x^{⊗k}` whenever the blocks of `x`
@@ -69,7 +69,7 @@ theorem eq_zero_of_imaginary_axis {g : ℂ → ℂ} (hg : Differentiable ℂ g)
   exact hU.eqOn_zero_of_preconnected_of_frequently_eq_zero isPreconnected_univ (Set.mem_univ 0)
     hfreq (Set.mem_univ z)
 
-/-- Engine of extension to complex determinant-one frames, frame form. Let `φ` be a function of `m`-tuples of `d × d`
+/-- The extension step for frames. Let `φ` be a function of `m`-tuples of `d × d`
 matrices that is entire along entire families (for instance a polynomial in the entries). If `φ`
 vanishes at the links `(U_ℓ U_{ℓ+1}†)_ℓ` of all special unitary frames, it vanishes at the links
 `(Y_ℓ Y_{ℓ+1}⁻¹)_ℓ` of all frames `Y_ℓ ∈ SL_d(ℂ)` (indices cyclic, as in `link`). -/
@@ -114,7 +114,7 @@ theorem differentiable_inner_tpow {m d k : ℕ} (v : Copies m d k)
   exact Differentiable.fun_sum fun ι _ => (differentiable_const _).mul
     (Differentiable.fun_finsetProd fun j _ => hB (ι j).1 (ι j).2.1 (ι j).2.2)
 
-/-- extension to complex determinant-one frames, first claim. A homogeneous polynomial `f` of degree `k` in the entries of
+/-- A homogeneous polynomial `f` of degree `k` in the entries of
 `(V₀, …, V_{m-1}) ∈ M_d(ℂ)^m` that vanishes whenever every `V_ℓ ∈ SU(d)` and `V₀ V₁ ⋯ V_{m-1} = 1`
 vanishes at `c (X₀, …, X_{m-1})` for every `c ∈ ℂ` and every `X_ℓ ∈ SL_d(ℂ)` with
 `X₀ X₁ ⋯ X_{m-1} = 1`. -/
@@ -127,7 +127,7 @@ theorem vanish_on_sl_loops {m d k : ℕ} (f : MvPolynomial (Idx m d) ℂ) (hf : 
   obtain ⟨Y, hY⟩ := exists_eq_mul_inv_finRotate X hX
   let φ : (Fin m → Matrix (Fin d) (Fin d) ℂ) → ℂ :=
     fun B => MvPolynomial.eval (fun p : Idx m d => B p.1 p.2.1 p.2.2) f
-  -- The links of special unitary frames form a special unitary loop with product `1`.
+  -- The links of special unitary frames are special unitary with product `1`.
   have h0' : ∀ g : Frames m d, φ (link g) = 0 := fun g =>
     h0 (fun l => g l * (g (finRotate m l))⁻¹) (prod_ofFn_mul_inv_finRotate g)
   have hφ : ∀ B : ℂ → Fin m → Matrix (Fin d) (Fin d) ℂ, (∀ l, IsEntire fun z => B z l) →
@@ -141,7 +141,7 @@ theorem vanish_on_sl_loops {m d k : ℕ} (f : MvPolynomial (Idx m d) ℂ) (hf : 
   rw [hXY, hf.eval_smul, show MvPolynomial.eval _ f = 0 from eq_zero_of_frames φ hφ h0' Y,
     mul_zero]
 
-/-- extension to complex determinant-one frames, last claim. A homogeneous polynomial in the entries of a `d × d` matrix
+/-- A homogeneous polynomial in the entries of a `d × d` matrix
 that vanishes on `SU(d)` is the zero polynomial. -/
 theorem homogeneous_eq_zero_of_su {d k : ℕ} (f : MvPolynomial (Fin d × Fin d) ℂ)
     (hf : f.IsHomogeneous k)
@@ -180,7 +180,7 @@ theorem homogeneous_eq_zero_of_su {d k : ℕ} (f : MvPolynomial (Fin d × Fin d)
     · rw [show x = fun p => (Matrix.of fun i j => x (i, j)) p.1 p.2 from rfl, hGL _ hx, mul_zero]
   exact (mul_eq_zero.mp hprod).resolve_left (Matrix.det_mvPolynomialX_ne_zero _ _)
 
-/-- extension to complex determinant-one frames for `k` copies, frame form. If `v` is orthogonal to `ψ₀(g)^{⊗k}` for all
+/-- For `k` copies and frames. If `v` is orthogonal to `ψ₀(g)^{⊗k}` for all
 special unitary frames `g`, then `v` is orthogonal to `x^{⊗k}` for `x = c (Y_ℓ Y_{ℓ+1}⁻¹)_ℓ`, any
 `c ∈ ℂ` and any frames `Y_ℓ ∈ SL_d(ℂ)` (indices cyclic, as in `link`). -/
 theorem inner_tpow_eq_zero_of_frames {m d k : ℕ} (v : Copies m d k)
@@ -203,7 +203,7 @@ theorem inner_tpow_eq_zero_of_frames {m d k : ℕ} (v : Copies m d k)
     rw [Core.tpow_smul, inner_smul_right, eq_zero_of_frames (fun B => ⟪v, tpow k (ofBlocks B)⟫_ℂ)
       (differentiable_inner_tpow v) h0 Y, mul_zero]
 
-/-- extension to complex determinant-one frames for `k` copies. If `v` is orthogonal to `ψ₀(g)^{⊗k}` for all special unitary
+/-- For `k` copies. If `v` is orthogonal to `ψ₀(g)^{⊗k}` for all special unitary
 frames `g`, then `v` is orthogonal to `x^{⊗k}` whenever the blocks of `x` are `c X₀, …, c X_{m-1}`
 with `c ∈ ℂ`, every `X_ℓ ∈ SL_d(ℂ)` and `X₀ X₁ ⋯ X_{m-1} = 1` (the order of the links, as for
 `link g`, whose product in this order is `1`). -/
@@ -218,7 +218,7 @@ theorem inner_tpow_eq_zero_of_prod {m d k : ℕ} (v : Copies m d k)
   rw [hXY]
   exact inner_tpow_eq_zero_of_frames v h c Y
 
-/-- extension to complex determinant-one frames, last claim, for `k` copies of `M_d(ℂ)` (one block): a vector orthogonal to
+/-- For `k` copies of `M_d(ℂ)` (one block): a vector orthogonal to
 `U^{⊗k}` for every `U ∈ SU(d)` is orthogonal to `x^{⊗k}` for every `x ∈ M_d(ℂ)`. -/
 theorem inner_tpow_eq_zero_of_su {d k : ℕ} (v : Copies 1 d k)
     (h : ∀ U ∈ Matrix.specialUnitaryGroup (Fin d) ℂ, ⟪v, tpow k (ofBlocks fun _ => U)⟫_ℂ = 0)

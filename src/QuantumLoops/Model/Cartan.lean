@@ -20,7 +20,7 @@ def traceJordanCube (a : Hermitian3) : ℝ :=
   jordanTrace (jordanMul a (jordanMul a a))
 
 /-- For a traceless element of the real form, the trace of the cube in the Fourier
-model is three times the triangle cubic. -/
+model is three times the cubic `N`. -/
 theorem thetaReal_trace_cube {v : Space 3 3} (hv : v ∈ J0) :
     (traceJordanCube (thetaReal v) : ℂ) = 3 * Ncubic v := by
   have hJ : v ∈ Jset := hv.1
@@ -52,7 +52,8 @@ theorem rDet_unit_J0 {v : Space 3 3} (hv : v ∈ J0) (hn : ‖v‖ = 1) : rDet v
   norm_num [Real.cos_pi_div_two, Real.sin_pi_div_two] at h ⊢
   exact h
 
-/-- The angular formula expressed in the same probability contrast as `thm:maximum`. -/
+/-- The formula for `r(cos t a + sin t v)` in terms of the cubic `F_a` of `thm:maximum`
+(`contrast`). -/
 theorem rDet_angle_eq_contrast {a v : Space 3 3}
     (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) (hv : v ∈ Maximum.directions a)
     (hn : ‖v‖ = 1) (t : ℝ) :
@@ -64,7 +65,7 @@ theorem rDet_angle_eq_contrast {a v : Space 3 3}
   exact (Measure.FE_angular_e ha hr v ht h0 hn).2 t
 
 /-- The gradient of the homogeneous Cartan cubic on the traceless real
-space. Subtract the scalar part from the Albert adjoint before applying the scale. -/
+space. Subtract the scalar part from the sharp map before applying the scale. -/
 def cartanGradient (x : Space 3 3) : Space 3 3 :=
   (3 * (Real.sqrt 6 : ℂ)) •
     (sharpMap x - (Measure.trUnit (sharpMap x) / 3) • one)
@@ -84,7 +85,8 @@ theorem cartanGradient_mem_J0 {x : Space 3 3} (hx : x ∈ J0) : cartanGradient x
     rw [cartanGradient, Measure.trUnit_smul, Measure.trUnit_sub, Measure.trUnit_smul, Measure.trUnit_one]
     ring
 
-/-- Pairing with the projected adjoint represents the differential along the traceless real space. -/
+/-- Pairing with the projected sharp map represents the differential along the traceless real
+space. -/
 theorem cartanGradient_pairing {x y : Space 3 3} (hx : x ∈ J0) (hy : y ∈ J0) :
     ⟪cartanGradient x, y⟫_ℂ =
       (3 * (Real.sqrt 6 : ℂ)) * fderiv ℂ Ncubic x y := by

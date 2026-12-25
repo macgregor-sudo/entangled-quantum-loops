@@ -4,12 +4,12 @@ module
 public import QuantumLoops.Measure.Real
 
 /-!
-# The reflected coherent state has unit length (`thm:reflection`)
+# The reflection of a unit zero has unit length (`thm:reflection`)
 
 The first clause of `thm:reflection`: for a unit vector `e` and a unit vector `c`, with
 `α = ⟪e, c⟫`, the vector `c − 2αe = (1 − 2ee†)c` has unit length, since `1 − 2ee†` is unitary:
 `‖c − 2αe‖² = ‖c‖² − 4|α|² + 4|α|² = 1`. In particular this holds for a unit maximizer `e` of `r`
-and a coherent state `c`.
+and a unit zero `c`.
 
 ## Main results
 
@@ -47,8 +47,8 @@ theorem norm_sub_two_inner_smul {E : Type*} [NormedAddCommGroup E] [InnerProduct
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h
 
 /-- `thm:reflection`, first clause. For any unit vector `e` (in particular a unit maximizer
-of `r`) and a coherent state `c`, put `α = ⟪e, c⟫`. Reversing the component of `c` along `e` gives the
-unit vector `c − 2αe`. -/
+of `r`) and a unit zero `c`, put `α = ⟪e, c⟫`. The reflection of `c` in the hyperplane orthogonal to
+`e` is the unit vector `c − 2αe`. -/
 theorem reflection_e_unit {e : Space 3 3} (he : ‖e‖ = 1) {c : Space 3 3} (hc : IsCoherent c) :
     ‖c - (2 * ⟪e, c⟫_ℂ) • e‖ = 1 :=
   norm_sub_two_inner_smul he hc.1

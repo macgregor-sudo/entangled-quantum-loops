@@ -170,4 +170,7 @@ public import QuantumLoops.Waves.Operations
 # The whole proof library
 
 Imports every module of `QuantumLoops`, including the proofs of the results in the appendix.
+
+Comments cite the paper by the labels of its TeX source; `docs/PAPER-COVERAGE.tsv` gives the printed
+numbers.
 -/

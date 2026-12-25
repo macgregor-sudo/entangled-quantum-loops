@@ -15,7 +15,7 @@ open Challenge.EntangledLoops QuantumLoops.Waves QuantumLoops.Cubic
 
 namespace QuantumLoops.Geometry
 
-/-- The real trace pairing, before dividing it by two. -/
+/-- The real part of the inner product (on the real form, the trace form), before halving it. -/
 def tracePair (u v : Space 3 3) : ℝ := (⟪u, v⟫_ℂ).re
 
 theorem tracePair_comm (u v : Space 3 3) : tracePair u v = tracePair v u := by
@@ -148,7 +148,7 @@ theorem hasDerivAt_traceOneChart_affine (w u : Space 3 3) :
     (u + chartPolar w u - tracePair w u • ((chartDenominator w)⁻¹ • affineChart w))
   module
 
-/-- The half-trace pairing on the tangent directions, pulled back through the differential. -/
+/-- Half the trace form on the tangent directions, pulled back through the differential. -/
 def pullbackMetric (w u v : Space 3 3) : ℝ :=
   tracePair (chartDifferential w u) (chartDifferential w v) / 2
 

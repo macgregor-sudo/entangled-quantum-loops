@@ -25,9 +25,9 @@ of them. These are the projectors for the square's optimal two-copy tests and it
 * `formSpan_forms11_le_unambSpace`, `isUnambiguous_of_le_Pi11`: the eleven forms vanish on the
   reference states, so every `0 ≤ E ≤ Π₁₁` is unambiguous.
 * `detectionProbability_revState_of_le`: every `Π₈ ≤ E ≤ Π₁₁` has detection probability `1/8` on
-  every reversed loop, and `Π₁₁ − Π₈` has detection probability `0` there (`thm:optimal`).
-* `detectionProbability_loopState_of_le`: on a loop state with arbitrary special unitary links,
-  every `Π₈ ≤ E ≤ Π₁₁` has detection probability `(1 − W)/16`, with `W` the Wilson value
+  every reversed state, and `Π₁₁ − Π₈` has detection probability `0` there (`thm:optimal`).
+* `detectionProbability_loopState_of_le`: on the state with special unitary links `V`, of any
+  holonomy, every `Π₈ ≤ E ≤ Π₁₁` has detection probability `(1 − W)/16`, with `W` the Wilson value
   (`prop:wilson`).
 * `isUnambiguous_Pi10`, `power_Pi10`, `one_eighth_le_pStar`, `pStar_pos`: `Π₁₀` is unambiguous of
   power `1/8`, so `p*(4, 2) ≥ 1/8 > 0`.
@@ -464,7 +464,7 @@ theorem detectionProbability_Pi11 (x : Space 4 2) :
     formNormSq, Fintype.univ_unit, Finset.sum_singleton]
   ring
 
-/-! ## The forms on loops of special unitary blocks -/
+/-! ## The forms on states with special unitary links -/
 
 /-- On `SU(2)` the adjugate is the inverse: `adj U = U⁻¹ = U†`. -/
 theorem adjugate_coe_su (U : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
@@ -566,7 +566,7 @@ theorem frob_sub_su (Y Z : Matrix.specialUnitaryGroup (Fin 2) ℂ) :
   simp
   ring
 
-/-- The normalization `1/√8` of the loop states of the square. -/
+/-- The normalization `1/√8` of the states of the square with special unitary links. -/
 def loopScale : ℂ := ((Real.sqrt ((4 : ℕ) * (2 : ℕ)) : ℝ) : ℂ)⁻¹
 
 /-- `(1/√8)² = 1/8`. -/
@@ -589,14 +589,14 @@ theorem finRotate_four_two : finRotate 4 2 = 3 := by decide
 /-- The cyclic successor on four links. -/
 theorem finRotate_four_three : finRotate 4 3 = 0 := by decide
 
-/-- The adjugate rule on the square: `(V₂V₃)⁻¹ = V₀V₁` for the links of a frame. -/
+/-- On the square, `(V₂V₃)⁻¹ = V₀V₁` for the links of a frame. -/
 theorem linkSU_inv_two_three (g : Frames 4 2) :
     (linkSU g 2 * linkSU g 3)⁻¹ = linkSU g 0 * linkSU g 1 := by
   simp only [linkSU, finRotate_four_zero, finRotate_four_one, finRotate_four_two,
     finRotate_four_three]
   group
 
-/-- The adjugate rule on the square: `(V₃V₀)⁻¹ = V₁V₂` for the links of a frame. -/
+/-- On the square, `(V₃V₀)⁻¹ = V₁V₂` for the links of a frame. -/
 theorem linkSU_inv_three_zero (g : Frames 4 2) :
     (linkSU g 3 * linkSU g 0)⁻¹ = linkSU g 1 * linkSU g 2 := by
   simp only [linkSU, finRotate_four_zero, finRotate_four_one, finRotate_four_two,
@@ -608,7 +608,7 @@ theorem refState_eq (g : Frames 4 2) :
     refState g = ofBlocks fun l => loopScale • (linkSU g l : Matrix (Fin 2) (Fin 2) ℂ) := by
   rw [refState, smul_ofBlocks_eq]; rfl
 
-/-- The reversed loop in blocks: block `i` of the reference state changes sign. -/
+/-- The reversed state in blocks: block `i` of the reference state changes sign. -/
 theorem revState_eq (i : Fin 4) (g : Frames 4 2) :
     revState i g =
       ofBlocks fun l => (loopScale * if l = i then -1 else 1) • (linkSU g l : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -617,7 +617,7 @@ theorem revState_eq (i : Fin 4) (g : Frames 4 2) :
   funext l
   split_ifs <;> simp [link_eq_linkSU, loopScale]
 
-/-- The loop state in blocks. -/
+/-- The state with special unitary links `V`, in blocks. -/
 theorem loopState_eq (V : Fin 4 → Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     loopState V = ofBlocks fun l => loopScale • (V l : Matrix (Fin 2) (Fin 2) ℂ) := by
   rw [loopState, smul_ofBlocks_eq]; rfl
@@ -670,10 +670,10 @@ theorem isUnambiguous_of_le_Pi11 {E : Op 4 2 2} (h0 : 0 ≤ E) (h1 : E ≤ Pi11)
 /-- `Π₁₁` is unambiguous. -/
 theorem isUnambiguous_Pi11 : IsUnambiguous Pi11 := isUnambiguous_of_le_Pi11 isTest_Pi11.1 le_rfl
 
-/-! ## Reversed loops (`thm:optimal`) -/
+/-! ## Reversed states (`thm:optimal`) -/
 
-/-- On the reversed loop `ψᵢ(g)`, `P = ∓ ¼ (U₀U₁†)(U₁U₂†)`, with sign `−` when the reversed link
-`i` is `0` or `1`. -/
+/-- On the reversed state `revState i g`, `P = ∓ ¼ (U₀U₁†)(U₁U₂†)`, with sign `−` when the reversed
+link `i` is `0` or `1`. -/
 theorem pForm_revState (i : Fin 4) (g : Frames 4 2) :
     pForm (revState i g) =
       ((if i = 0 ∨ i = 1 then -1 else 1) / 4 : ℂ) • (link g 0 * link g 1) := by
@@ -684,8 +684,8 @@ theorem pForm_revState (i : Fin 4) (g : Frames 4 2) :
     | linear_combination (-2 : ℂ) * loopScale_mul_self
     | linear_combination (2 : ℂ) * loopScale_mul_self
 
-/-- On the reversed loop `ψᵢ(g)`, `R = ∓ ¼ (U₁U₂†)(U₂U₃†)`, with sign `−` when the reversed link
-`i` is `1` or `2`. -/
+/-- On the reversed state `revState i g`, `R = ∓ ¼ (U₁U₂†)(U₂U₃†)`, with sign `−` when the reversed
+link `i` is `1` or `2`. -/
 theorem rForm_revState (i : Fin 4) (g : Frames 4 2) :
     rForm (revState i g) =
       ((if i = 1 ∨ i = 2 then -1 else 1) / 4 : ℂ) • (link g 1 * link g 2) := by
@@ -697,22 +697,22 @@ theorem rForm_revState (i : Fin 4) (g : Frames 4 2) :
     | linear_combination (-2 : ℂ) * loopScale_mul_self
     | linear_combination (2 : ℂ) * loopScale_mul_self
 
-/-- `ρ₁` vanishes on the reversed loops. -/
+/-- `ρ₁` vanishes on the reversed states. -/
 theorem rho1_revState (i : Fin 4) (g : Frames 4 2) : rho1 (revState i g) = 0 := by
   simp only [rho1, revState_eq, det_block_ofBlocks_smul]
   fin_cases i <;> simp
 
-/-- `ρ₂` vanishes on the reversed loops. -/
+/-- `ρ₂` vanishes on the reversed states. -/
 theorem rho2_revState (i : Fin 4) (g : Frames 4 2) : rho2 (revState i g) = 0 := by
   simp only [rho2, revState_eq, det_block_ofBlocks_smul]
   fin_cases i <;> simp
 
-/-- `ρ₀` vanishes on the reversed loops. -/
+/-- `ρ₀` vanishes on the reversed states. -/
 theorem rho0_revState (i : Fin 4) (g : Frames 4 2) : rho0 (revState i g) = 0 := by
   simp only [rho0, revState_eq, det_block_ofBlocks_smul]
   fin_cases i <;> simp
 
-/-- `Π₈` has detection probability `1/8` on every reversed loop. -/
+/-- `Π₈` has detection probability `1/8` on every reversed state. -/
 theorem detectionProbability_Pi8_revState (i : Fin 4) (g : Frames 4 2) :
     detectionProbability Pi8 (revState i g) = 1 / 8 := by
   rw [detectionProbability_Pi8, pForm_revState, rForm_revState, frob_smul, frob_smul,
@@ -720,7 +720,7 @@ theorem detectionProbability_Pi8_revState (i : Fin 4) (g : Frames 4 2) :
     frob_su, frob_su]
   fin_cases i <;> norm_num
 
-/-- `Π₁₁` has detection probability `1/8` on every reversed loop. -/
+/-- `Π₁₁` has detection probability `1/8` on every reversed state. -/
 theorem detectionProbability_Pi11_revState (i : Fin 4) (g : Frames 4 2) :
     detectionProbability Pi11 (revState i g) = 1 / 8 := by
   rw [detectionProbability_Pi11, rho1_revState, rho2_revState, rho0_revState]
@@ -729,14 +729,14 @@ theorem detectionProbability_Pi11_revState (i : Fin 4) (g : Frames 4 2) :
   simp only [norm_zero]
   linarith
 
-/-- `thm:optimal`: `Π₁₁ − Π₈` has detection probability zero on every reversed loop. -/
+/-- `thm:optimal`: `Π₁₁ − Π₈` has detection probability zero on every reversed state. -/
 theorem detectionProbability_Pi11_sub_Pi8_revState (i : Fin 4) (g : Frames 4 2) :
     detectionProbability (Pi11 - Pi8) (revState i g) = 0 := by
   rw [detectionProbability_sub, detectionProbability_Pi11_revState,
     detectionProbability_Pi8_revState, sub_self]
 
 /-- `thm:optimal` (b): every `Π₈ ≤ E ≤ Π₁₁` has detection probability exactly
-`1/8` on every reversed loop. -/
+`1/8` on every reversed state. -/
 theorem detectionProbability_revState_of_le {E : Op 4 2 2} (h1 : Pi8 ≤ E) (h2 : E ≤ Pi11)
     (i : Fin 4) (g : Frames 4 2) : detectionProbability E (revState i g) = 1 / 8 := by
   refine le_antisymm ?_ ?_
@@ -746,7 +746,7 @@ theorem detectionProbability_revState_of_le {E : Op 4 2 2} (h1 : Pi8 ≤ E) (h2 
 /-! ## Holonomy (`prop:wilson`) -/
 
 /-- `prop:wilson`: for special unitary links `V₀, …, V₃` with any holonomy, every
-`Π₈ ≤ E ≤ Π₁₁` has detection probability `(1 − W)/16` on the loop state, where
+`Π₈ ≤ E ≤ Π₁₁` has detection probability `(1 − W)/16` on the state with these links, where
 `W = Re tr(V₀V₁V₂V₃)/2` is the Wilson value. -/
 theorem detectionProbability_loopState_of_le (V : Fin 4 → Matrix.specialUnitaryGroup (Fin 2) ℂ)
     {E : Op 4 2 2} (h1 : Pi8 ≤ E) (h2 : E ≤ Pi11) :

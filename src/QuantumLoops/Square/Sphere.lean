@@ -5,14 +5,14 @@ public import QuantumLoops.Square.Optimal
 public import QuantumLoops.Square.Blocks
 
 /-!
-# Symmetries of the ten forms and a six-sphere of nearest coherent states
+# Symmetries of the ten forms and a six-sphere of nearest unit zeros
 
 For every unitary `V` of `H_{4,2}` that acts on the ten forms by an
 invertible linear substitution, `V ⊗ V` maps `W₁₀` to itself and commutes with `Π₁₀`, and `r₁₀` is
 constant on the orbits. The converse is proved here. The direct implication follows from
 the explicit unitary construction in `QuantumLoops.Spin.Orbit`.
 
-A coherent state of `Π₁₀` is a unit vector `c` of `H_{4,2}` that `Π₁₀`
+A unit zero of `r₁₀` is a unit vector `c` of `H_{4,2}` that `Π₁₀`
 annihilates, that is, a unit pure spinor: the ten forms `P`, `R`, `ρ₁`, `ρ₂` vanish at `c`. For
 `x⋆ = (I, 0, 0, 0)/√2` one has `|⟪x⋆, c⟫|² ≤ 1/2`, with equality exactly when, after a
 phase, `c = ½(1 + i w, 0)` in the octonionic coordinates `(u, v)` of `prop:octonions`, with `w` an
@@ -32,10 +32,10 @@ so that `ν(w) = det w_a + det w_b = ‖t‖²`. The point `½(1 + i w, 0)` is t
 * `Quoted_rem_sq_sphere_orbit`, `quoted_rem_sq_sphere_orbit_converse`: the single orbit of unit maximizers
   and its converse, with both directions assembled in `Spin.square_maximum_single_orbit`.
 * `pi10_tpow_eq_zero_iff`: `Π₁₀ c^{⊗2} = 0` iff the ten forms vanish at `c`.
-* `normSq_inner_xStar_le`: `|⟪x⋆, c⟫|² ≤ 1/2` for every coherent state `c` of `Π₁₀`.
+* `normSq_inner_xStar_le`: `|⟪x⋆, c⟫|² ≤ 1/2` for every unit zero `c` of `r₁₀`.
 * `normSq_inner_xStar_eq_iff`: equality holds iff `c = ζ · sixSpherePoint t` with `|ζ| = 1` and
   `‖t‖ = 1`.
-* `isCoherent10_smul_sixSpherePoint`: each such vector is a coherent state of `Π₁₀`.
+* `isCoherent10_smul_sixSpherePoint`: each such vector is a unit zero of `r₁₀`.
 * `sixSpherePoint_ray_injective`, `norm_sq_sixSpherePoint_sub`: distinct unit `t` give distinct
   rays, and `t ↦ sixSpherePoint t` is `1/√2` times an isometry: the rays form a round six-sphere.
 * `spinorU_sixSpherePoint`, `octCNorm_imagOct`: the point is `u = ½(1 + i w)`, `v = 0`, with
@@ -151,7 +151,7 @@ theorem detectionProbability_Pi10_map {V : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2}
     show (V.toLinearEquiv : Space 4 2 → Space 4 2) x = V.toLinearMap x from rfl,
     ← tmap_tpow, ← hc, ContinuousLinearMap.inner_map_map_of_mem_unitary (Core.tmap_mem_unitary 2 V)]
 
-/-! ## the square orbit and nearest zeros: the orbit of the maximizers -/
+/-! ## The orbit of the maximizers -/
 
 /-- The state `x⋆ = (I, 0, 0, 0)/√2`. -/
 def xStar : Space 4 2 := ofBlocks ![((Real.sqrt 2 : ℂ)⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℂ), 0, 0, 0]
@@ -161,15 +161,16 @@ def xStar : Space 4 2 := ofBlocks ![((Real.sqrt 2 : ℂ)⁻¹) • (1 : Matrix (
 Sect. 4). The proof in this library uses explicit unitary maps. In terms of
 the group `tenFormSymmetries`, which contains compact `Spin(10)`: on unit vectors `r₁₀ ≤ 1/8`, and
 `r₁₀ = 1/8` exactly on the orbit of `x⋆`. The reverse implication is proved in
-`quoted_rem_sq_sphere_orbit_converse`, and the reversed loops are unit vectors with `r₁₀ = 1/8`
+`quoted_rem_sq_sphere_orbit_converse`, and the reversed states are unit vectors with `r₁₀ = 1/8`
 (`detectionProbability_revState_of_le`, `Core.norm_revState`). -/
 def Quoted_rem_sq_sphere_orbit : Prop :=
   ∀ x : Space 4 2, ‖x‖ = 1 →
     detectionProbability Pi10 x ≤ 1 / 8 ∧
       (detectionProbability Pi10 x = 1 / 8 ↔ ∃ V ∈ tenFormSymmetries, V xStar = x)
 
-/-- The proved half of `Quoted_rem_sq_sphere_orbit`: every point of the orbit of `x⋆` under the
-symmetries of the ten forms is a unit vector with `r₁₀ = 1/8`. -/
+/-- One implication of `Quoted_rem_sq_sphere_orbit`: every point of the orbit of `x⋆` under the
+symmetries of the ten forms is a unit vector with `r₁₀ = 1/8`. The full statement is
+`Spin.square_maximum_single_orbit`. -/
 theorem quoted_rem_sq_sphere_orbit_converse {V : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2}
     (hV : V ∈ tenFormSymmetries) :
     ‖V xStar‖ = 1 ∧ detectionProbability Pi10 (V xStar) = 1 / 8 := by
@@ -456,7 +457,7 @@ theorem spinorU_sixSpherePoint (t : EuclideanSpace ℝ (Fin 7)) :
     simp [spinorU, spinorV, sixSpherePoint, block, ofBlocks, imagOctA, imagOctB,
       Matrix.adjugate_fin_two] <;> ring
 
-/-! ## Coherent states of `Π₁₀` -/
+/-! ## Unit zeros of `r₁₀` -/
 
 /-- `Π₁₀` annihilates `c^{⊗2}` exactly when the ten forms `P`, `R`, `ρ₁`, `ρ₂` vanish at `c`. -/
 theorem pi10_tpow_eq_zero_iff (c : Space 4 2) :
@@ -505,7 +506,7 @@ theorem pi10_tpow_eq_zero_iff (c : Space 4 2) :
     rw [hnorm, h1, h2, h3, h4, (hfrob 0).2 rfl] at h'
     simpa using h'
 
-/-- For every coherent state `c` of `Π₁₀` (a unit vector
+/-- For every unit zero `c` of `r₁₀` (a unit vector
 annihilated by `Π₁₀`), `|⟪x⋆, c⟫|² ≤ 1/2`. -/
 theorem normSq_inner_xStar_le (c : Space 4 2) (hc : ‖c‖ = 1) (h0 : Pi10 (tpow 2 c) = 0) :
     ‖⟪xStar, c⟫_ℂ‖ ^ 2 ≤ 1 / 2 := by
@@ -522,8 +523,8 @@ theorem normSq_inner_xStar_le (c : Space 4 2) (hc : ‖c‖ = 1) (h0 : Pi10 (tpo
   rw [inner_xStar, norm_mul, mul_pow, hs]
   nlinarith
 
-/-- Each `ζ · ½(1 + i w, 0)` with `|ζ| = 1` and `w` imaginary of norm one is a coherent state of
-`Π₁₀` at which `|⟪x⋆, c⟫|² = 1/2`. -/
+/-- Each `ζ · ½(1 + i w, 0)` with `|ζ| = 1` and `w` imaginary of norm one is a unit zero of
+`r₁₀` at which `|⟪x⋆, c⟫|² = 1/2`. -/
 theorem isCoherent10_smul_sixSpherePoint (ζ : ℂ) (hζ : ‖ζ‖ = 1) (t : EuclideanSpace ℝ (Fin 7))
     (ht : ‖t‖ = 1) :
     ‖ζ • sixSpherePoint t‖ = 1 ∧ Pi10 (tpow 2 (ζ • sixSpherePoint t)) = 0 ∧
@@ -563,7 +564,7 @@ theorem isCoherent10_smul_sixSpherePoint (ζ : ℂ) (hζ : ‖ζ‖ = 1) (t : Eu
     rw [inner_xStar, htr, norm_mul, mul_pow, hs, hζ]
     norm_num
 
-/-- Equality case. For a coherent state `c` of `Π₁₀`,
+/-- Equality case. For a unit zero `c` of `r₁₀`,
 `|⟪x⋆, c⟫|² = 1/2` if and only if, after a phase `ζ`, `c = ½(1 + i w, 0)` with `w` an imaginary
 real octonion of norm one, here `w` with coordinates `t ∈ ℝ⁷`, `‖t‖ = 1`. -/
 theorem normSq_inner_xStar_eq_iff (c : Space 4 2) (hc : ‖c‖ = 1) (h0 : Pi10 (tpow 2 c) = 0) :

@@ -13,7 +13,7 @@ power (an infimum over frames and links) and `p*⁽ᵏ⁾(m,d)` (a supremum over
 real infima and suprema, which Lean totalizes. This file proves the guards that make those
 definitions mean what `def:routes:test` says: detection probabilities of tests lie in
 `[0, ‖x‖^{2k}]`, the zero test is unambiguous, the power of a test lies in `[0, 1]` and is the
-greatest lower bound of its detection probabilities on reversed loops, and `p*` is the least upper
+greatest lower bound of its detection probabilities on reversed states, and `p*` is the least upper
 bound of the powers of unambiguous tests, in `[0, 1]`.
 
 ## Main results
@@ -123,7 +123,7 @@ theorem isUnambiguous_zero : IsUnambiguous (0 : Op m d k) := by
 theorem power_nonneg {E : Op m d k} (hE : 0 ≤ E) : 0 ≤ power E := by
   exact Real.iInf_nonneg fun g => Real.iInf_nonneg fun i => detectionProbability_nonneg hE _
 
-/-- The power of a positive operator is at most its detection probability on each reversed loop
+/-- The power of a positive operator is at most its detection probability on each reversed state
 (the infimum is over a set bounded below by `0`). -/
 theorem power_le_detectionProbability {E : Op m d k} (hE : 0 ≤ E) (g : Frames m d) (i : Fin m) :
     power E ≤ detectionProbability E (revState i g) := by
@@ -144,21 +144,21 @@ theorem power_le_one {E : Op m d k} (hE : IsTest E) : power E ≤ 1 := by
       (detectionProbability_le_one hE (norm_revState_le_one i 1))
 
 /-- The power is the greatest lower bound: a lower bound for the detection probabilities on all
-reversed loops is at most the power (there is at least one link). -/
+reversed states is at most the power (there is at least one link). -/
 theorem le_power (hm : 0 < m) {E : Op m d k} {c : ℝ}
     (h : ∀ (g : Frames m d) (i : Fin m), c ≤ detectionProbability E (revState i g)) :
     c ≤ power E := by
   have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   exact le_ciInf fun g => le_ciInf fun i => h g i
 
-/-- If the detection probability is the same number `p` on every reversed loop, the power is `p`. -/
+/-- If every reversed state has the same detection probability `p`, the power is `p`. -/
 theorem power_eq_of_forall (hm : 0 < m) {E : Op m d k} {p : ℝ}
     (h : ∀ (g : Frames m d) (i : Fin m), detectionProbability E (revState i g) = p) :
     power E = p := by
   have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   simp only [power, h, ciInf_const]
 
-/-! ## The best power `p*` -/
+/-! ## The optimal power `p*` -/
 
 /-- The powers of the unambiguous tests are bounded above (by one). -/
 theorem bddAbove_power :

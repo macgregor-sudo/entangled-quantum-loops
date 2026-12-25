@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 /-!
 # The cubic `N` and its gradient `q`
 
-In the notation of `prop:cubic`, with `N(x) = det X + det Y + det Z − tr(XYZ)` and the
+With `N(x) = det X + det Y + det Z − tr(XYZ)` as in `prop:cubic` and the
 bilinear form `B(a, b) = ∑ₗ tr(aₗ bₗ)` on `ℂ²⁷ = M₃(ℂ)³`, the map `q` is the gradient of `N` for `B`:
 along a line, `N(x + t y) = N(x) + t B(q(x), y) + t² B(q(y), x) + t³ N(y)`, so the derivative of
 `t ↦ N(x + t y)` at `0` is `B(q(x), y)`. Since `B` is nondegenerate, an invertible linear map `g`
@@ -21,8 +21,8 @@ onto itself; so does every nonzero scalar, since `q(cx) = c² q(x)`.
 * `Ncubic_add_smul`, `Ncubic_add`: the cubic along a line and the expansion of `N(x + y)`.
 * `hasDerivAt_Ncubic`: `d/dt N(x + t y)|_{t=0} = B(q(x), y)`.
 * `bPair_qMap_map`: `B(q(gx), ga) = B(q(x), a)` for `g` preserving `N`.
-* `qMap_map_eq_zero_iff`, `image_zeroSet_of_N` (the cubic and its symmetries), and `qMap_smul`,
-  `image_zeroSet_smul` for nonzero scalars.
+* `qMap_map_eq_zero_iff`, `image_zeroSet_of_N`, `qMap_smul`, `image_zeroSet_smul`: maps that
+  preserve `N`, and nonzero scalars, preserve the zero set of `q`.
 -/
 
 @[expose] public section
@@ -74,7 +74,7 @@ theorem trace_mul_mul_add_smul_three (A B C A' B' C' : Matrix (Fin 3) (Fin 3) �
     Matrix.trace_smul, smul_eq_mul]
   ring
 
-/-- The cubic and its symmetries, the cubic along a line:
+/-- The cubic along a line:
 `N(x + t y) = N(x) + t B(q(x), y) + t² B(q(y), x) + t³ N(y)`. -/
 theorem Ncubic_add_smul (x y : Space 3 3) (t : ℂ) :
     Ncubic (x + t • y) = Ncubic x + t * bPair (qMap x) y + t ^ 2 * bPair (qMap y) x +
@@ -98,7 +98,7 @@ theorem Ncubic_add (x y : Space 3 3) :
   have := Ncubic_add_smul x y 1
   simpa using this
 
-/-- The cubic and its symmetries: `q` is the gradient of `N` for `B`,
+/-- `prop:cubic`: `q` is the gradient of `N` for `B`,
 `d/dt N(x + t y)|_{t=0} = B(q(x), y)`. -/
 theorem hasDerivAt_Ncubic (x y : Space 3 3) :
     HasDerivAt (fun t : ℂ => Ncubic (x + t • y)) (bPair (qMap x) y) 0 := by
@@ -128,7 +128,7 @@ theorem bPair_qMap_map (g : Space 3 3 ≃ₗ[ℂ] Space 3 3) (hg : ∀ x, Ncubic
   rw [hf] at h1
   exact h1.unique h2
 
-/-- The cubic and its symmetries: an invertible linear map preserving `N` preserves the zero set of `q`. -/
+/-- An invertible linear map preserving `N` preserves the zero set of `q`. -/
 theorem qMap_map_eq_zero_iff (g : Space 3 3 ≃ₗ[ℂ] Space 3 3) (hg : ∀ x, Ncubic (g x) = Ncubic x)
     (x : Space 3 3) : qMap (g x) = 0 ↔ qMap x = 0 := by
   constructor
@@ -143,7 +143,7 @@ theorem qMap_map_eq_zero_iff (g : Space 3 3 ≃ₗ[ℂ] Space 3 3) (hg : ∀ x, 
     rw [LinearEquiv.apply_symm_apply, h, bPair_zero_left] at this
     exact this
 
-/-- The cubic and its symmetries: an invertible linear map preserving `N` maps the zero set of `q` onto
+/-- An invertible linear map preserving `N` maps the zero set of `q` onto
 itself. -/
 theorem image_zeroSet_of_N (g : Space 3 3 ≃ₗ[ℂ] Space 3 3) (hg : ∀ x, Ncubic (g x) = Ncubic x) :
     g '' zeroSet = zeroSet := by
@@ -157,13 +157,13 @@ theorem image_zeroSet_of_N (g : Space 3 3 ≃ₗ[ℂ] Space 3 3) (hg : ∀ x, Nc
     rw [g.apply_symm_apply] at this
     exact this.1 hy
 
-/-- The cubic and its symmetries, scalars: a nonzero scalar preserves the zero set of `q`. -/
+/-- A nonzero scalar preserves the zero set of `q`. -/
 theorem qMap_smul_eq_zero_iff {c : ℂ} (hc : c ≠ 0) (x : Space 3 3) :
     qMap (c • x) = 0 ↔ qMap x = 0 := by
   rw [qMap_smul, smul_eq_zero]
   simp [hc]
 
-/-- The cubic and its symmetries, scalars: a nonzero scalar maps the zero set of `q` onto itself. -/
+/-- A nonzero scalar maps the zero set of `q` onto itself. -/
 theorem image_zeroSet_smul {c : ℂ} (hc : c ≠ 0) : (fun x => c • x) '' zeroSet = zeroSet := by
   ext y
   constructor

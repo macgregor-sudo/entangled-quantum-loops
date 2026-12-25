@@ -19,18 +19,18 @@ probabilities on Bryant's representatives.
 * `pStar_eq_one_eighth`: `p*(4, 2) = 1/8` (`thm:power`).
 * `power_eq_one_eighth_iff`: an unambiguous test has power `1/8` iff `Π₈ ≤ E ≤ Π₁₁`
   (`thm:optimal`).
-* `reversalSpan_eq_formSpan_forms8`: the projected reversed loops span `W₈`.
+* `reversalSpan_eq_formSpan_forms8`: the projected reversed states span `W₈`.
 * `relTensor_mem_range_map_iff`: `W₁₀` is the smallest
   subspace `U` with the relation, as a tensor over `W₁₁`, in `U ⊗ U`.
 * `tmap_comp_Pi10_comm`: `Π₁₀` commutes with `V ⊗ V`
   for every unitary `V` with `(V ⊗ V) W₁₁ = W₁₁`.
-* `detectionProbability_Pi10_of_spinor`: the square orbit and nearest zeros, `r₁₀ = (1/8) cos² 2θ` on Bryant's
-  representatives.
+* `detectionProbability_Pi10_of_spinor`: `r₁₀ = (1/8) cos² 2θ` on Bryant's representatives
+  (`eq:prep:bryant`).
 
 ## Proof
 
-For `thm:optimal` (b), the reversed loop at link `0` of the frame `(U₀, I, I, U₃)` has
-`(P, R) = (−U₀/4, U₃†/4)`, and `SU(2)` spans `M₂(ℂ)` (`span_specialUnitaryGroup_fin_two`).
+For `thm:optimal` (b), the reversal of link `0` of the reference state with frame `(U₀, I, I, U₃)`
+has `(P, R) = (−U₀/4, U₃†/4)`, and `SU(2)` spans `M₂(ℂ)` (`span_specialUnitaryGroup_fin_two`).
 For equivariance, use the relation in `thm:relation` as the bilinear form
 `β(s, t) = ∑ Γ_{vw} ⟪w_v, s⟫ ⟪w_w, t⟫` on `Sym² H`. Uniqueness of the relation implies that `β` is carried by `V ⊗ V` to a
 multiple of itself; contracting with `w_{ρ₀}`, on which `β` vanishes, shows that `V ⊗ V` keeps
@@ -53,7 +53,8 @@ theorem unambProj_eq_Pi11 :
     (unambSpace 4 2 2).starProjection = Pi11 :=
   Submodule.starProjection_inj.mpr unambSpace_four_two_two_eq
 
-/-- On a reversed loop the three determinant forms vanish, so `Π₁₁ ψᵢ(g)^{⊗2} = Π₈ ψᵢ(g)^{⊗2}`. -/
+/-- On a reversed state the three determinant differences `ρ₀, ρ₁, ρ₂` vanish, so
+`Π₁₁ (revState i g)^{⊗2} = Π₈ (revState i g)^{⊗2}`. -/
 theorem Pi11_tpow_revState (i : Fin 4) (g : Frames 4 2) :
     Pi11 (tpow 2 (revState i g)) = Pi8 (tpow 2 (revState i g)) := by
   rw [Pi11_apply, Pi8_apply]
@@ -156,14 +157,14 @@ theorem span_specialUnitaryGroup_fin_two :
       rw [Matrix.smul_single, smul_eq_mul, mul_one]]
     exact S.smul_mem _ (hsingle i j)
 
-/-- `thm:optimal`, proof: the projected reversed loops span `L = W₈`. -/
+/-- `thm:optimal`, proof: the projected reversed states span `L = W₈`. -/
 theorem reversalSpan_eq_formSpan_forms8 :
     Loops.reversalSpan 4 2 2 = formSpan forms8 := by
   have hgen : ∀ (g : Frames 4 2) (i : Fin 4),
       (unambSpace 4 2 2).starProjection (tpow 2 (revState i g)) = Pi8 (tpow 2 (revState i g)) :=
     fun g i => by rw [unambProj_eq_Pi11, Pi11_tpow_revState]
   apply le_antisymm
-  · -- each projected reversed loop lies in `W₈`
+  · -- each projected reversed state lies in `W₈`
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨⟨g, i⟩, rfl⟩
     show (unambSpace 4 2 2).starProjection (tpow 2 (revState i g)) ∈ formSpan forms8
@@ -247,7 +248,7 @@ theorem reversalSpan_eq_formSpan_forms8 :
 /-- `thm:power`: `p*(4, 2) = 1/8`. -/
 theorem pStar_eq_one_eighth :
     pStar 4 2 2 = 1 / 8 := by
-  -- `p* = r(Π_W, ψ₁(1)) = r(Π₁₁, ψ₁(1)) = 1/8` (`lem:tests` (b)).
+  -- `p* = r(Π_W, revState 0 1) = r(Π₁₁, revState 0 1) = 1/8` (`lem:tests` (b)).
   rw [Loops.pStar_eq (by norm_num), unambProj_eq_Pi11]
   exact detectionProbability_Pi11_revState _ _
 
@@ -466,7 +467,8 @@ theorem eval_linForm (c X : Var11 → ℂ) : MvPolynomial.eval X (linForm c) = �
   simp [linForm]
 
 /-- By uniqueness in `thm:relation`, if `V ⊗ V` maps `W₁₁` onto itself, the relation is
-carried to a multiple of itself, `β((V⊗V)s, (V⊗V)s) = c β(s, s)` (by (b)). -/
+carried to a multiple of itself, `β((V⊗V)s, (V⊗V)s) = c β(s, s)`
+(`eq_smul_Gamma0_of_eval_forms11`). -/
 theorem exists_relForm_tmap (V : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2)
     (hV : (formSpan forms11).map (tmap 2 V.toLinearMap).toLinearMap = formSpan forms11) :
     ∃ c : ℂ, ∀ s, relForm (tmap 2 V.toLinearMap s) (tmap 2 V.toLinearMap s) = c * relForm s s := by
@@ -586,9 +588,9 @@ theorem tmap_comp_Pi10_comm (V : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2)
     | smul a x _ hx => rw [map_smul]; exact Submodule.smul_mem _ _ hx
   exact QuantumLoops.Tools.comp_starProjection_comm_of_mapsTo _ (Core.tmap_mem_unitary 2 V) hmaps
 
-/-! ## the square orbit and nearest zeros -/
+/-! ## Detection probabilities on Bryant's representatives -/
 
-/-- The square orbit and nearest zeros: on Bryant's representatives `u = (cos θ + i w sin θ)/√2`, `v = 0`, with `w`
+/-- `eq:prep:bryant`: on Bryant's representatives `u = (cos θ + i w sin θ)/√2`, `v = 0`, with `w`
 an octonion orthogonal to `1` (here only `tr w₁ = 0` is used) and `ν(w) = 1`,
 `r₁₀ = (1/8) cos² 2θ`. -/
 theorem detectionProbability_Pi10_of_spinor (θ : ℝ) (w : OctC) (htr : w.1.trace = 0)
@@ -630,7 +632,7 @@ theorem detectionProbability_Pi10_of_spinor (θ : ℝ) (w : OctC) (htr : w.1.tra
   rw [hn] at h
   linarith
 
-/-- The square orbit and nearest zeros: `x⋆ = (I, 0, 0, 0)/√2` has `r₁₀ = 1/8`. -/
+/-- `x⋆ = (I, 0, 0, 0)/√2` has `r₁₀ = 1/8`. -/
 theorem detectionProbability_Pi10_xStar :
     detectionProbability Pi10
       (ofBlocks ![((Real.sqrt 2 : ℂ)⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℂ), 0, 0, 0]) = 1 / 8 := by

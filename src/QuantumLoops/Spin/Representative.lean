@@ -386,8 +386,8 @@ private theorem exists_real_octonion_representative (u : OctVec)
       show octVecMul hC (vecOfReal q) = y from rfl, hy, smul_smul]
   rw [ho]
 
-/-- Every unit square input can be carried by a symmetry of its rank-ten detection probability
-to the half-spin representative with angle in the closed interval from zero to π/4. -/
+/-- Every unit square input can be carried by a unitary preserving the detection probability of
+`Π₁₀` to the half-spin representative with angle in the closed interval from zero to π/4. -/
 theorem square_spinor_representative (a : Space 4 2) (ha : ‖a‖ = 1) :
     ∃ U : Space 4 2 ≃ₗᵢ[ℂ] Space 4 2, (∀ x, detectionProbability Pi10 (U x) =
       detectionProbability Pi10 x) ∧
@@ -453,7 +453,7 @@ theorem square_spinor_representative (a : Space 4 2) (ha : ‖a‖ = 1) :
   rw [← hsymm a]
   exact detectionProbability_Pi10_of_spinor θ wOct htr hnw (U a) hus hvs
 
-/-- The closed reference square with all four site frames equal to the identity. -/
+/-- The reference state of the square with all four site frames equal to the identity. -/
 def identityClosedSquare : Space 4 2 := refState (fun _ : Fin 4 => (1 : Matrix.specialUnitaryGroup (Fin 2) ℂ))
 
 theorem identityClosedSquare_blocks :
@@ -467,8 +467,8 @@ theorem identityClosedSquare_detection : detectionProbability Pi10 identityClose
   unfold identityClosedSquare detectionProbability
   rw [isUnambiguous_Pi10.2, inner_zero_right, Complex.zero_re]
 
-/-- For a square reference state the overlap at the standard maximum is determined by
-the trace of its marked link. -/
+/-- For a reference state of the square the overlap with the unit maximizer `x⋆` is determined by
+the trace of its first link. -/
 theorem refState_xStar_overlap (g : Frames 4 2) :
     ‖⟪xStar, refState g⟫_ℂ‖ ^ 2 =
       ‖(linkSU g 0 : Matrix (Fin 2) (Fin 2) ℂ).trace‖ ^ 2 / 16 := by
@@ -497,7 +497,8 @@ private theorem first_link_reflection_coefficient (c : Space 4 2) :
   field_simp [sqrtTwoC_ne_zero]
   linear_combination -(block c 0 0 0 + block c 0 1 1) * sqrtTwoC_mul
 
-/-- When the marked link is a scalar matrix, the component reflection is its full reversal. -/
+/-- When the first link is a scalar matrix, the reflection along `x⋆` is the reversal of that
+link. -/
 theorem refState_reflect_eq_reversal_of_scalar (g : Frames 4 2) (scalar : ℂ)
     (hscalar : (linkSU g 0 : Matrix (Fin 2) (Fin 2) ℂ) =
       scalar • (1 : Matrix (Fin 2) (Fin 2) ℂ)) :
@@ -528,7 +529,8 @@ theorem refState_reflect_eq_reversal_of_first_link_neg_identity (g : Frames 4 2)
     refState g - (2 * ⟪xStar, refState g⟫_ℂ) • xStar = revState 0 g :=
   refState_reflect_eq_reversal_of_scalar g (-1) (by simpa using hg)
 
-/-- Every closed square with marked link equal to the identity attains the reflection bound. -/
+/-- Every reference state of the square with first link equal to the identity attains the reflection
+bound. -/
 theorem refState_reflect_detection_of_first_link_identity (g : Frames 4 2)
     (hg : (linkSU g 0 : Matrix (Fin 2) (Fin 2) ℂ) = 1) :
     detectionProbability Pi10 (refState g - (2 * ⟪xStar, refState g⟫_ℂ) • xStar) =
@@ -536,7 +538,7 @@ theorem refState_reflect_detection_of_first_link_identity (g : Frames 4 2)
   rw [refState_reflect_eq_reversal_of_first_link_identity g hg]
   exact detectionProbability_revState_of_le Pi8_le_Pi10 Pi10_le_Pi11 0 g
 
-/-- These closed squares belong to the octonionic equality family. -/
+/-- These reference states belong to the octonionic equality family. -/
 theorem refState_reflectionEquality_of_first_link_identity (g : Frames 4 2)
     (hg : (linkSU g 0 : Matrix (Fin 2) (Fin 2) ℂ) = 1) :
     SquarePhase.firstLinkOverlap (refState g) = 1 / 4 ∧

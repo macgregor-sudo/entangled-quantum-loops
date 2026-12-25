@@ -6,8 +6,9 @@ public import QuantumLoops.Spin.Bound
 /-!
 # Reversing a link in a zero of an optimal square test
 
-A sign reversal preserves the three determinant readings. For an initial zero of an optimal test,
-the remaining contribution after reversal is the rank-eight test on the two route differences.
+A sign reversal preserves the values of the three determinant differences. For an initial zero of an
+optimal test, the remaining contribution after reversal is the rank-eight test on the two product
+differences.
 -/
 
 @[expose] public section
@@ -42,7 +43,7 @@ private theorem norm_reverse (i : Fin 4) (x : Space 4 2) :
     simp only [norm_sq_eq_frob_blocks, hf])
   simpa using h
 
-/-- The projection onto the three determinant forms does not change under a link reversal. -/
+/-- The projection onto the three determinant differences does not change under a link reversal. -/
 private theorem determinantProjection_reverse (i : Fin 4) (x : Space 4 2) :
     (Pi11 - Pi8) (tpow 2 (reverseSquareLink i x) - tpow 2 x) = 0 := by
   simp only [map_sub, sub_apply]
@@ -52,8 +53,8 @@ private theorem determinantProjection_reverse (i : Fin 4) (x : Space 4 2) :
   simp [forms11, forms10, rho1, rho2, rho0, formNormSq, det_reverse]
   abel
 
-/-- At a zero of an optimal square test, only the rank-eight route contribution remains
-after reversing a link. -/
+/-- At a zero of an optimal square test, only the rank-eight contribution of the product differences
+remains after reversing a link. -/
 theorem reverseSquareLink_detectionProbability_eq (E : Op 4 2 2)
     (h8 : Pi8 ≤ E) (h11 : E ≤ Pi11) (x : Space 4 2)
     (hzero : detectionProbability E x = 0) (i : Fin 4) :

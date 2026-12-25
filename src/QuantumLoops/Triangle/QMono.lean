@@ -172,8 +172,9 @@ theorem finrank_span_qVec : Module.finrank ℂ (Submodule.span ℂ (Set.range qV
   rw [finrank_span_eq_card linearIndependent_qVec]
   rfl
 
-/-- The linear map `Q : (ℂ²⁷)^{⊗2} → ℂ²⁷` of `def:routes:test`, `(Q v)_p = ⟪qVec p, v⟫`. Its rows are
-the vectors `qVec p`, and `Q (x ⊗ x) = q(x)` (`Qlin_tpow`). -/
+/-- The linear map `Q : (ℂ²⁷)^{⊗2} → ℂ²⁷` of `def:routes:omega`, `(Q v)_p = ⟪qVec p, v⟫`. Its rows
+are the vectors `qVec p`, and `Q (x ⊗ x) = q(x)` (`Qlin_tpow`), the product differences of the
+paper with the opposite sign. -/
 def Qlin : Copies 3 3 2 →ₗ[ℂ] Space 3 3 where
   toFun v := WithLp.toLp 2 fun p => ⟪qVec p, v⟫_ℂ
   map_add' v w := by ext p; simp [inner_add_right]
@@ -193,7 +194,7 @@ theorem symTensor_eq (x y : Space 3 3) :
     Fin.prod_univ_two]
   ring
 
-/-- The rank of the triangle test: `Q((x ⊗ y + y ⊗ x)/2) = (q(x + y) − q(x) − q(y))/2`. -/
+/-- `Q((x ⊗ y + y ⊗ x)/2) = (q(x + y) − q(x) − q(y))/2`. -/
 theorem Qlin_symTensor (x y : Space 3 3) :
     Qlin (symTensor x y) = (1 / 2 : ℂ) • (qMap (x + y) - qMap x - qMap y) := by
   rw [symTensor_eq, map_smul, map_sub, map_sub, Qlin_tpow, Qlin_tpow, Qlin_tpow]

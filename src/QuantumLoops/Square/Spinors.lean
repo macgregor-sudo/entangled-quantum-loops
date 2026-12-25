@@ -4,9 +4,9 @@ module
 public import EntangledLoops.Definitions
 
 /-!
-# The ten forms of the square as complex octonions
+# The ten forms of the square as complexified octonions
 
-The complex octonions are modelled, as in the paper, by the Cayley–Dickson doubling
+The complexified octonions are modelled, as in the paper, by the Cayley–Dickson doubling
 `𝕆_ℂ = M₂(ℂ) ⊕ M₂(ℂ)` of `M₂(ℂ)`, with product `(a, b)(c, d) = (ac − adj d · b, da + b · adj c)`
 and norm `ν(a, b) = det a + det b`. For `x = (A, B, C, D)` in `H_{4,2}` put
 `u = (A, i adj C)` and `v = (B, −iD)`. Then `ν(u) = ρ₁`, `ν(v) = ρ₂` and `uv = (P, i adj R)`, so
@@ -21,7 +21,7 @@ the ten forms of the square are `ν(u)`, `ν(v)` and the eight components of `uv
 * `octCNorm_spinorU`, `octCNorm_spinorV`, `octCMul_spinor`: `prop:octonions`.
 * `det_pForm_sub_det_rForm_of_octonions`: `thm:relation` recovered from
   `ν(uv) = ν(u)ν(v)`.
-* `four_detection_eq_bryant`: the identity of the square orbit and nearest zeros,
+* `four_detection_eq_bryant`: the identity
   `2(|P|² + |R|² + |ρ₁|² + |ρ₂|²) = |ν(u)+ν(v)|² + |ν(u)−ν(v)|² + ‖2uv‖²_B`, whose left side is
   `4 r₁₀` by `eq:square:r10`.
 
@@ -30,7 +30,7 @@ the ten forms of the square are `ν(u)`, `ν(v)` and the eight components of `uv
 * T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups* (2000),
   Ch. 1: the Cayley–Dickson doubling and the multiplicativity of its norm.
 * R. L. Bryant, *Notes on spinors in low dimension* (2020), Sect. 4: the norm `‖·‖_B`, in which
-  the unit `(I, 0)` has length one.
+  the identity element `(I, 0)` has length one.
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Square
 
-/-- The complex octonions in the paper's model: pairs of complex `2 × 2` matrices. -/
+/-- The complexified octonions in the paper's model: pairs of complex `2 × 2` matrices. -/
 abbrev OctC := Matrix (Fin 2) (Fin 2) ℂ × Matrix (Fin 2) (Fin 2) ℂ
 
 /-- The Cayley–Dickson product `(a, b)(c, d) = (ac − adj d · b, da + b · adj c)`. -/
@@ -61,7 +61,7 @@ def spinorV (x : Space 4 2) : OctC := (block x 1, -Complex.I • block x 3)
 /-- Bryant's squared norm `‖s‖²_B = ½ |s|²`, half the squared Frobenius norm. -/
 def bryantNormSq (s : OctC) : ℝ := (frob s.1 + frob s.2) / 2
 
-/-- The norm `ν` of the complex octonions is multiplicative. -/
+/-- The norm `ν` of the complexified octonions is multiplicative. -/
 theorem octCNorm_mul (s t : OctC) : octCNorm (octCMul s t) = octCNorm s * octCNorm t := by
   obtain ⟨a, b⟩ := s
   obtain ⟨c, d⟩ := t
@@ -138,11 +138,11 @@ theorem det_pForm_sub_det_rForm_of_octonions (x : Space 4 2) :
     (pForm x).det - (rForm x).det = rho1 x * rho2 x := by
   rw [← octCNorm_octCMul_spinor, octCNorm_mul, octCNorm_spinorU, octCNorm_spinorV]
 
-/-- The octonion unit `(I, 0)` has length one in Bryant's norm. -/
+/-- The identity element `(I, 0)` has length one in Bryant's norm. -/
 theorem bryantNormSq_one : bryantNormSq ((1 : Matrix (Fin 2) (Fin 2) ℂ), 0) = 1 := by
   simp [bryantNormSq, frob, Fin.sum_univ_two, Matrix.one_apply]
 
-/-- The square orbit and nearest zeros, the identity: `2(|P|² + |R|² + |ρ₁|² + |ρ₂|²)`, which is `4 r₁₀` by
+/-- For every `x`, `2(|P|² + |R|² + |ρ₁|² + |ρ₂|²)`, which is `4 r₁₀` by
 `eq:square:r10`, equals `|ν(u)+ν(v)|² + |ν(u)−ν(v)|² + ‖2uv‖²_B`. -/
 theorem four_detection_eq_bryant (x : Space 4 2) :
     2 * (frob (pForm x) + frob (rForm x) + ‖rho1 x‖ ^ 2 + ‖rho2 x‖ ^ 2) =

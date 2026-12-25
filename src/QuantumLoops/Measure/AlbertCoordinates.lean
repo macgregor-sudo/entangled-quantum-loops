@@ -6,12 +6,12 @@ public import EntangledLoops.Definitions
 /-!
 # Octonionic coordinates on the real form `J`
 
-This file writes down an explicit real-linear map
+This file writes down an explicit real linear map
 `albertCoord : Hermitian3 →ₗ[ℝ] Space 3 3`
-from the octonionic Hermitian `3 × 3` matrices (in the coordinates of `Definitions.lean`: real
+from the Hermitian octonionic `3 × 3` matrices (in the coordinates of `Definitions.lean`: real
 diagonal and the upper entries in positions `01`, `02`, `12`) to `ℂ²⁷ = M₃(ℂ)³`, together with its
 left inverse `albertCoordInv`, and proves the laws that need no Jordan product: the image is
-exactly the real form `J = {x : τ x = x}`, the unit goes to `𝟏 = (I, 0, 0)`, the trace
+exactly the real form `J = {x : τ x = x}`, the identity goes to `𝟏 = (I, 0, 0)`, the trace
 `Tr z = ⟪𝟏, z⟫` restricts to the Jordan trace, and the cubic `N` restricts to the Albert
 determinant `albertDet`. The product law and the trace-form isometry are in
 `QuantumLoops.Measure.Albert`.
@@ -26,11 +26,11 @@ For `y` with diagonal `d` and upper entries `o₀₁ = y.2 0`, `o₀₂ = y.2 1`
 upper entries `titsHead o₀₁`, `titsHead o₀₂`, `titsHead o₁₂`, and `B` has rows
 `titsTail o₁₂`, `−titsTail o₀₂`, `titsTail o₀₁`.
 
-These are the compact first Tits coordinates used for the native Albert algebra in the package
-cartan-cubic-planes (`ThirteenPlanes.nativeToCompactTits`), which follow Yokota's identification of
-the first Tits construction on `M₃(ℂ)` with the complexified Albert algebra (Yokota, *Exceptional
-Lie groups*, 2009, §2.12; McCrimmon 1969, Sect. 5). The Fourier-coordinate
-map Θ uses the isotope of the real mode space from the tangent compression theorem. The first Tits
+These are the compact first Tits coordinates used for the Albert algebra `Glennie.Albert` in the
+package cartan-cubic-planes (`ThirteenPlanes.nativeToCompactTits`), which follow Yokota's
+identification of the first Tits construction on `M₃(ℂ)` with the complexified Albert algebra
+(Yokota, *Exceptional Lie groups*, 2009, §2.12; McCrimmon 1969, Sect. 5). The mode-coordinate
+map Θ uses the isotope of the real mode space from `thm:compression`. The first Tits
 coordinates here are fixed by the Lean octonion model.
 -/
 
@@ -63,7 +63,7 @@ def albertCoordInvFun (x : Space 3 3) : Hermitian3 :=
      octOfCoords (x (0, 0, 2)) (fun k => -x (1, 1, k)),
      octOfCoords (x (0, 1, 2)) (fun k => x (1, 0, k))])
 
-/-- The real-linear left inverse of `albertCoord`, a bijection of `J` onto `Hermitian3`. -/
+/-- The real linear left inverse of `albertCoord`, a bijection of `J` onto `Hermitian3`. -/
 def albertCoordInv : Space 3 3 →ₗ[ℝ] Hermitian3 where
   toFun := albertCoordInvFun
   map_add' x y := by
@@ -80,7 +80,7 @@ def albertCoordInv : Space 3 3 →ₗ[ℝ] Hermitian3 where
 /-- The octonion norm `ν(q) = |a|² + |b|²` of `q = (a, b)`. -/
 def octNormSq (q : Octonion) : ℝ := Quaternion.normSq q.1 + Quaternion.normSq q.2
 
-/-- The Albert determinant (Freudenthal's cubic norm) of the octonionic Hermitian matrix with
+/-- The Albert determinant (Freudenthal's cubic norm) of the Hermitian octonionic matrix with
 diagonal `d` and upper entries `x = o₀₁`, `y = o₀₂`, `z = o₁₂`:
 `d₀d₁d₂ + 2 Re((x z) ȳ) − d₀ ν(z) − d₁ ν(y) − d₂ ν(x)` (Springer–Veldkamp 2000, §5.1;
 Freudenthal 1951). -/
@@ -88,7 +88,7 @@ def albertDet (y : Hermitian3) : ℝ :=
   y.1 0 * y.1 1 * y.1 2 + 2 * (octMul (octMul (y.2 0) (y.2 2)) (octConj (y.2 1))).1.re
     - y.1 0 * octNormSq (y.2 2) - y.1 1 * octNormSq (y.2 1) - y.1 2 * octNormSq (y.2 0)
 
-/-! ## Image, inverse, unit, trace and determinant -/
+/-! ## Image, inverse, identity, trace and determinant -/
 
 /-- `albertCoord y` lies in the real form `J = {x : τ x = x}`. -/
 theorem albertCoord_mem_Jset (y : Hermitian3) : albertCoord y ∈ Jset := by
@@ -148,7 +148,7 @@ theorem range_albertCoord : Set.range albertCoord = Jset := by
   rintro ⟨y, rfl⟩
   exact albertCoord_mem_Jset y
 
-/-- The identity matrix goes to the unit `𝟏 = (I, 0, 0)`. -/
+/-- The identity matrix goes to the identity element `𝟏 = (I, 0, 0)`. -/
 theorem albertCoord_one : albertCoord hermitianOne = one := by
   ext ⟨l, i, j⟩
   rw [albertCoord_apply]
@@ -166,7 +166,7 @@ theorem inner_one_albertCoord (y : Hermitian3) :
   rw [inner_one_eq]
   simp [albertCoord_apply, titsBlockA, jordanTrace, Fin.sum_univ_three]
 
-/-- The real Albert coordinate map, determinant clause: `N(albertCoord y) = det y`. -/
+/-- The determinant clause of `albert_real_form`: `N(albertCoord y) = det y`. -/
 theorem Ncubic_albertCoord (y : Hermitian3) : Ncubic (albertCoord y) = (albertDet y : ℂ) := by
   -- Both sides are explicit cubics in the 27 real coordinates of `y`; compare real and
   -- imaginary parts.

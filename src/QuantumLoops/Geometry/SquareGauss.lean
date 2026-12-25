@@ -26,7 +26,8 @@ theorem gaussCurvatureHalfTrace_eq_square (x y : Space 3 3) (hx : RealTangent x)
   rw [rDet_tangentToSquare]
   ring
 
-/-- The trace-one compact chart has curvature in the closed interval `[1, 4]` on every real plane. -/
+/-- The Gauss expression `gaussCurvatureHalfTrace` lies in the closed interval `[1, 4]` on every
+real orthonormal tangent pair. -/
 theorem gaussCurvatureHalfTrace_bounds (x y : Space 3 3) (hx : RealTangent x)
     (hy : RealTangent y) (hx1 : ‖x‖ = 1) (hy1 : ‖y‖ = 1) (hxy : (⟪x, y⟫_ℂ).re = 0) :
     1 ≤ gaussCurvatureHalfTrace x y ∧ gaussCurvatureHalfTrace x y ≤ 4 := by

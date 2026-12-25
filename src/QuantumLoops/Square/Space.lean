@@ -12,7 +12,7 @@ public import QuantumLoops.Square.Relation
 # Quadratic forms vanishing on the reference states of the square (`thm:forms`)
 
 On the square, `(m, d) = (4, 2)`, write `x = (A, B, C, D) ∈ M₂(ℂ)⁴`. The eleven quadratic forms of
-`forms11` are the entries of `P = AB − adj(CD)` and `R = BC − adj(DA)` and the determinant
+`forms11` are the entries of `P = AB − adj(CD)` and `R = BC − adj(DA)` and the three determinant
 differences `ρ₁ = det A − det C`, `ρ₂ = det B − det D`, `ρ₀ = det A + det C − det B − det D`.
 
 ## Main results
@@ -26,11 +26,12 @@ differences `ρ₁ = det A − det C`, `ρ₂ = det B − det D`, `ρ₀ = det A
 
 ## Proof
 
-By extension to complex determinant-one frames (`QuantumLoops.Tools.Extend.inner_tpow_eq_zero_of_prod`) the form vanishes at
+By `QuantumLoops.Tools.Extend.inner_tpow_eq_zero_of_prod` the form vanishes at
 every quadruple of `SL₂(ℂ)` with product `1`. Writing the form through the bilinear forms
 `blockForm v l l'` between blocks, the sign changes `(A, B, C, D) ↦ (±A, ±B, ±C, ±D)` with an even
-number of signs (the centre of the frame group) separate the single-block, adjacent and opposite
-terms, each of which then vanishes on the loops; `QuantumLoops.Square.SqSpace.single_eq`,
+number of signs (the center of the frame group) separate the single-block, adjacent and opposite
+terms, each of which then vanishes on `Σ`, the set of
+quadruples defined in `SpaceSL2.lean`; `QuantumLoops.Square.SqSpace.single_eq`,
 `adjacent_eq` and `opposite_eq_zero` identify them. The vector statement follows because a vector of
 `Sym² H` is determined by its form (`QuantumLoops.Core.eq_of_inner_tpow`). The easy inclusion uses
 that the eleven forms vanish on `Σ` (`forms11_refState`); representing vectors of the eleven forms are
@@ -40,8 +41,8 @@ coefficients.
 ## Forms on one or two links
 
 The forms are defined in the namespace `QuantumLoops.Square.SqSpace`: `blockForm`, `pairForm`,
-`inner_tpow_eq_sum_blockForm`, `pieces_eq_zero` (the centre split), `coeff11` (the coefficients),
-`inner_tpow_eq_sum_coeff11` (the core), `forms11_refState`, `hasRep_forms11`.
+`inner_tpow_eq_sum_blockForm`, `pieces_eq_zero` (the split by the center), `coeff11` (the
+coefficients), `inner_tpow_eq_sum_coeff11` (the core), `forms11_refState`, `hasRep_forms11`.
 -/
 
 @[expose] public section
@@ -94,7 +95,7 @@ theorem inner_tpow_eq_sum_blockForm (v : Copies 4 2 2) (x : Space 4 2) :
   ring
 
 /-- The form of a vector orthogonal to every reference state vanishes on `Σ` (by
-extension to complex determinant-one frames), written through the block forms. -/
+`inner_tpow_eq_zero_of_prod`), written through the block forms. -/
 theorem sum_blockForm_eq_zero {v : Copies 4 2 2}
     (h : ∀ g : Frames 4 2, ⟪v, tpow 2 (refState g)⟫_ℂ = 0) {A B C D : M2}
     (hl : InLoop A B C D) :
@@ -147,7 +148,7 @@ theorem InLoop.rotate {A B C D : M2} (h : InLoop A B C D) : InLoop B C D A := by
   have : A * (B * C * D) = 1 := by simpa only [Matrix.mul_assoc] using hP
   exact mul_eq_one_comm.mp this
 
-/-- The centre splits the form: each of the four groups of terms vanishes on `Σ` separately. -/
+/-- The center splits the form: each of the four groups of terms vanishes on `Σ` separately. -/
 theorem pieces_eq_zero {v : Copies 4 2 2}
     (h : ∀ g : Frames 4 2, ⟪v, tpow 2 (refState g)⟫_ℂ = 0) {A B C D : M2}
     (hl : InLoop A B C D) :

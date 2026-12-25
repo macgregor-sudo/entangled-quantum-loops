@@ -185,8 +185,9 @@ theorem exists_move_real_left_spinor (u : Fin 8 → ℝ) (hu : u ⬝ᵥ u = 1) :
       spinCoordinates_xStar]
     ext (j | j) <;> simp
 
-/-- Every unit square state has rank-ten detection probability at most `1/8`. The states attaining it
-can be carried to the first-link state by a unitary preserving the rank-ten test on all states. -/
+/-- On every unit vector the square test `Π₁₀` has detection probability at most `1/8`. The states
+attaining it can be carried to `x⋆` by a unitary preserving the detection probability of `Π₁₀` on
+all states. -/
 theorem square_maximum_transport (a : Space 4 2) (ha : ‖a‖ = 1) :
     detectionProbability Pi10 a ≤ 1 / 8 ∧
       (detectionProbability Pi10 a = 1 / 8 ↔

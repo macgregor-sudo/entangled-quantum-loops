@@ -31,7 +31,7 @@ namespace QuantumLoops.Main
 /-- The classification (`thm:two` and `note:threshold`). For
 `m ≥ 3` and `d ≥ 2`: some unambiguous two-copy test has positive power exactly on the triangle
 `(3, 3)` and the square `(4, 2)`; on every other loop every unambiguous two-copy test detects no
-reversed loop; one copy never has positive power; on the triangle with `d` even no number of
+reversed state; one copy never has positive power; on the triangle with `d` even no number of
 copies has positive power, and with `d ≥ 3` odd the least number of copies with positive power is
 `2d/3` if `3 ∣ d` and `d` otherwise. -/
 theorem classification :

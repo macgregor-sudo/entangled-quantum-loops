@@ -13,7 +13,7 @@ public import QuantumLoops.Square.Forms
 For `m ≥ 3` and `d ≥ 2` an unambiguous two-copy test has positive power only for
 `(m, d) = (3, 3)` and `(4, 2)`. This file proves the exclusion direction and its strengthening used
 by the holonomy proposition (`prop:wilson`): away from the two loops every unambiguous
-two-copy test annihilates every loop state `(V₁, …, V_m)/√(md)` with `V_ℓ ∈ SU(d)`, whatever the
+two-copy test annihilates every state `(V₁, …, V_m)/√(md)` with `V_ℓ ∈ SU(d)`, whatever the
 holonomy `V₁ ⋯ V_m`. It also records `p*⁽¹⁾ = 0` (`thm:two`) and the equivalence of
 `thm:two`.
 
@@ -26,17 +26,17 @@ different link counts, then away from the two loops both are single-block, `a = 
 (`eq_of_two_congr`): if every entry of `w` is nonzero then `m ≤ 4` and a finite check leaves only
 `(3, 3)` and `(4, 2)`; otherwise all entries are multiples of `d`, so `d = 2` and `w = 2δ_a - 2δ_{a'}`.
 
-Hence, within one character class, either every monomial misses some link `ℓ`, and the form does not
-see block `ℓ`, which can be replaced to close the loop (`inner_tpow_loopState_eq_zero_of_avoid`); or
-every monomial is quadratic in a single block, and then each single-block part is constant on
-`SU(d)` because its variation is a bounded additive function on `SU(d)`
-(`inner_tpow_loopState_eq_zero_of_diag`).
+Hence, within one central character, either every monomial misses some link `ℓ`, and the form does
+not see block `ℓ`, which can be replaced to close the loop
+(`inner_tpow_loopState_eq_zero_of_avoid`); or every monomial is quadratic in a single block, and
+then each single-block part is constant on `SU(d)` because its variation is a bounded additive
+function on `SU(d)` (`inner_tpow_loopState_eq_zero_of_diag`).
 
 ## Main results
 
 * `QuantumLoops.Count.eq_of_two_congr`: the counting step of `thm:two`.
 * `QuantumLoops.Count.inner_tpow_loopState_eq_zero`: every vector of `W⁽²⁾` is orthogonal to every
-  `x ⊗ x` with `x` a loop state, away from the two loops.
+  `x ⊗ x` with `x` a state with special unitary links, away from the two loops.
 * `QuantumLoops.Count.detectionProbability_revState_eq_zero`, `pStar_two_eq_zero`: the exclusion
   direction of `thm:two`.
 * `QuantumLoops.Count.apply_tpow_loopState_eq_zero`: `prop:wilson`.
@@ -213,8 +213,8 @@ theorem exists_update_prod_eq_one {G : Type*} [Group G] (X : Fin m → G) (ℓ :
   group
 
 /-- Case of a form missing a link: if `u` is orthogonal to every `ψ₀(g)^{⊗k}` and no coordinate in
-the support of `u` uses block `ℓ`, then `u` is orthogonal to `x^{⊗k}` for every loop state `x`. The
-block `ℓ` is replaced so that the links multiply to `I`. -/
+the support of `u` uses block `ℓ`, then `u` is orthogonal to `x^{⊗k}` for every state `x` with
+special unitary links. The block `ℓ` is replaced so that the links multiply to `I`. -/
 theorem inner_tpow_loopState_eq_zero_of_avoid {k : ℕ} {u : Copies m d k}
     (hu : ∀ g : Frames m d, ⟪u, tpow k (refState g)⟫_ℂ = 0) (ℓ : Fin m)
     (havoid : ∀ ι, u ι ≠ 0 → ∀ j, (ι j).1 ≠ ℓ)
@@ -241,7 +241,7 @@ theorem finRotate_finRotate_ne (hm : 3 ≤ m) (j : Fin m) : finRotate m (finRota
   rw [Fin.val_add] at this
   simp [Nat.mod_eq_of_lt (by omega : 1 < n + 3), Nat.mod_eq_of_lt (by omega : 2 < n + 3)] at this
 
-/-- The single-block part, in block `b`, of the form `x ↦ ⟪u, x ⊗ x⟫` evaluated at the loop state
+/-- The single-block part, in block `b`, of the form `x ↦ ⟪u, x ⊗ x⟫` evaluated at the state
 whose block `b` is `M` (scaled by `c = (md)^{-1/2}`). -/
 def blockPart (u : Copies m d 2) (b : Fin m) (M : Matrix (Fin d) (Fin d) ℂ) : ℂ :=
   ∑ ι : Fin 2 → Idx m d, if (ι 0).1 = b then
@@ -307,9 +307,9 @@ theorem eq_zero_of_add_of_bounded {G : Type*} [Monoid G] {φ : G → ℂ}
 
 /-- Case of single-block monomials (`prop:wilson`, second case; the argument of
 `thm:forms`, the case of one link used twice): if `u` is orthogonal to every `ψ₀(g)^{⊗2}` and every coordinate in
-its support lies twice in one block, then `u` is orthogonal to `x ⊗ x` for every loop state `x`.
-The variation `P ↦ blockPart u b P − blockPart u b I` is additive on `SU(d)` (three frames around
-link `b`) and bounded, hence zero. -/
+its support lies twice in one block, then `u` is orthogonal to `x ⊗ x` for every state `x` with
+special unitary links. The variation `P ↦ blockPart u b P − blockPart u b I` is additive on `SU(d)`
+(three frames around link `b`) and bounded, hence zero. -/
 theorem inner_tpow_loopState_eq_zero_of_diag (hm : 3 ≤ m) {u : Copies m d 2}
     (hu : ∀ g : Frames m d, ⟪u, tpow 2 (refState g)⟫_ℂ = 0)
     (hdiag : ∀ ι, u ι ≠ 0 → (ι 0).1 = (ι 1).1)
@@ -398,7 +398,7 @@ theorem inner_tpow_loopState_eq_zero_of_diag (hm : 3 ≤ m) {u : Copies m d 2}
       blockPart u b ((1 : Matrix.specialUnitaryGroup (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ) := fun b => sub_eq_zero.mp (hzero b (V b))
   rw [Finset.sum_congr rfl fun b _ => this b, hone]
 
-/-! ## Character classes on two copies -/
+/-! ## Central characters on two copies -/
 
 /-- Two coordinates of `H ⊗ H` with the same central character and different link-count vectors
 are both single-block, away from the two loops (`eq_of_two_congr` in coordinates). -/
@@ -420,15 +420,15 @@ theorem even_linkCount_of_eq {ι : Fin 2 → Idx m d} (h : (ι 0).1 = (ι 1).1) 
   rw [h] at e
   split_ifs at e <;> omega
 
-/-- The coordinates with central key `κ` sum back to the vector. -/
+/-- The coordinates with key `κ` sum back to the vector. -/
 theorem sum_classProj [NeZero d] {k : ℕ} (v : Copies m d k) : ∑ κ, classProj κ v = v := by
   ext ι
   simp [classProj, WithLp.ofLp_sum, Finset.sum_apply]
 
-/-- `prop:wilson` for one character class: if `u` is orthogonal to every
-`ψ₀(g)^{⊗2}` and all coordinates in its support have the same central key, then `u` is orthogonal to
-`x ⊗ x` for every loop state `x`, away from the two loops. Either all monomials have one link-count
-vector, which misses a link as `m ≥ 3`, or they are all single-block. -/
+/-- `prop:wilson` for one central character: if `u` is orthogonal to every
+`ψ₀(g)^{⊗2}` and all coordinates in its support have the same key, then `u` is orthogonal to
+`x ⊗ x` for every state `x` with special unitary links, away from the two loops. Either all
+monomials have one link-count vector, which misses a link as `m ≥ 3`, or all are single-block. -/
 theorem inner_tpow_loopState_eq_zero_of_class (hm : 3 ≤ m) (hd : 2 ≤ d)
     (hmd : ¬((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) {u : Copies m d 2}
     (hu : ∀ g : Frames m d, ⟪u, tpow 2 (refState g)⟫_ℂ = 0) (κ : Fin m → ZMod d)
@@ -469,7 +469,7 @@ theorem inner_tpow_loopState_eq_zero_of_class (hm : 3 ≤ m) (hd : 2 ≤ d)
     · exact (hpair ι ι₁ hι h₁ h).1
 
 /-- `prop:wilson`, vector form: for `m ≥ 3`, `d ≥ 2` and `(m, d)` neither `(3, 3)` nor
-`(4, 2)`, every vector of `W⁽²⁾` is orthogonal to `x ⊗ x` for every loop state
+`(4, 2)`, every vector of `W⁽²⁾` is orthogonal to `x ⊗ x` for every state
 `x = (V₁, …, V_m)/√(md)` with `V_ℓ ∈ SU(d)`. -/
 theorem inner_tpow_loopState_eq_zero (hm : 3 ≤ m) (hd : 2 ≤ d)
     (hmd : ¬((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) {v : Copies m d 2} (hv : v ∈ unambSpace m d 2)
@@ -485,8 +485,8 @@ theorem inner_tpow_loopState_eq_zero (hm : 3 ≤ m) (hd : 2 ≤ d)
   exact hι (by simp [classProj, h])
 
 /-- The exclusion of `thm:two`, vector form: away from the two loops every vector of `W⁽²⁾`
-is orthogonal to every `ψᵢ(g) ⊗ ψᵢ(g)`. Within a character class, two monomials of different link
-counts are single-block, so the link counts at `i` always have even sum. -/
+is orthogonal to every `revState i g ⊗ revState i g`. Within one central character, two monomials of
+different link counts are single-block, so the link counts at `i` always have even sum. -/
 theorem inner_tpow_revState_eq_zero (hm : 3 ≤ m) (hd : 2 ≤ d)
     (hmd : ¬((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2))) {v : Copies m d 2} (hv : v ∈ unambSpace m d 2)
     (i : Fin m) (g : Frames m d) : ⟪v, tpow 2 (revState i g)⟫_ℂ = 0 := by
@@ -508,7 +508,7 @@ theorem apply_tpow_eq_zero_of_forall_inner {k : ℕ} {E : Op m d k} (hE : IsUnam
 
 /-- The theorem `thm:two`, exclusion direction: for `m ≥ 3`, `d ≥ 2` and `(m, d)` neither
 `(3, 3)` nor `(4, 2)`, every unambiguous two-copy test has detection probability zero on every
-reversed loop. -/
+reversed state. -/
 theorem detectionProbability_revState_eq_zero :
     ∀ m d : ℕ, 3 ≤ m → 2 ≤ d → ¬((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2)) →
       ∀ E : Op m d 2, IsUnambiguous E → ∀ (g : Frames m d) (i : Fin m),
@@ -526,7 +526,7 @@ theorem pStar_two_eq_zero (hm : 3 ≤ m) (hd : 2 ≤ d)
     _ = 0 := detectionProbability_revState_eq_zero m d hm hd hmd E hE 1 _
 
 /-- `prop:wilson`: for `m ≥ 3` and `(m, d)` neither `(3, 3)` nor `(4, 2)`, every
-unambiguous two-copy test annihilates `x ⊗ x` for every loop state `x = (V₁, …, V_m)/√(md)` with
+unambiguous two-copy test annihilates `x ⊗ x` for every state `x = (V₁, …, V_m)/√(md)` with
 `V_ℓ ∈ SU(d)`, whatever its holonomy. (For `d = 0, 1` this is degenerate and true.) -/
 theorem apply_tpow_loopState_eq_zero :
     ∀ m d : ℕ, 3 ≤ m → ¬((m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 2)) →
@@ -534,7 +534,7 @@ theorem apply_tpow_loopState_eq_zero :
         E (tpow 2 (loopState V)) = 0 := by
   intro m d hm hmd V E hE
   rcases Nat.lt_or_ge d 2 with hd | hd
-  · -- `d ≤ 1`: the only loop state is the reference state `ψ₀(1)`.
+  · -- `d ≤ 1`: the only state with special unitary links is the reference state `ψ₀(1)`.
     have hx : loopState V = refState 1 := by
       ext p
       obtain ⟨l, r, c⟩ := p

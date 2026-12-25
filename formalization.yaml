@@ -2,13 +2,13 @@ version: v0.4
 project:
   name: "On entangled quantum loops and the Cayley plane"
   description: |-
-    A maximally entangled pair is in equal coherent superposition over the links of a consistently oriented loop of m ≥ 3 sites, in unknown local SU(d) frames with d ≥ 2. One link changes sign. All copies share the frames and the changed link. We optimize over effects on the symmetric tensor power that annihilate every unchanged input. Power is the least detection probability over frames and reversed links.
+    A maximally entangled pair is in equal superposition over the links of a consistently oriented loop of m ≥ 3 sites, in unknown local SU(d) frames, d ≥ 2. One link changes sign, and all copies share it and the frames. We optimize over tests, operators 0 ≤ E ≤ 1 on the symmetric tensor power, that annihilate every unchanged (reference) state. Power is the least detection probability over frames and reversed links.
 
-    For k copies put g = gcd(m,d) and j = d/g. Positive power is possible exactly when d is odd and k ≥ d, or when g > 1, j is odd and k ≥ (m − m/g)j. One copy never suffices. The quadratic forms vanishing on unchanged loops yield just two cases with positive two-copy power. The qutrit triangle has a unique optimal test of power 16/135. On the qubit square the optimal tests form an operator interval and have power 1/8. For equally weighted special unitary links on either loop, every optimal two-copy test has detection probability proportional to Wilson’s plaquette term.
+    For k copies put g = gcd(m,d) and j = d/g. Positive power is possible exactly when d is odd and k ≥ d, or g > 1, j is odd and k ≥ (m − m/g)j. One copy never suffices. Just two cases have positive two-copy power. The qutrit triangle has a unique optimal test of power 16/135. On the qubit square the optimal tests are the operators E with Π₈ ≤ E ≤ Π₁₁ (projectors in the README), of power 1/8. For equally weighted special unitary links on either loop, optimal two-copy tests have detection probability proportional to Wilson’s plaquette term.
 
-    The zero rays of the triangle test form the complex Cayley plane. On the symmetric square of each tangent space the test compresses to four fifths of the distinguished square projector, of rank ten. At a unit maximizer, detection probabilities recover Cartan’s cubic and the Albert algebra. Reflecting a unit zero across the orthogonal complement of the maximizer gives probability at most 16/135, with equality precisely on a compact Cayley plane.
+    The triangle test’s unit zeros, the unit vectors it annihilates, have rays forming the complex Cayley plane. A unitary from the square’s space onto each tangent space identifies the test’s compression to the symmetric square with 4/5 of one optimal square test, the rank-ten projector Π₁₀. At a unit vector of largest detection probability, a maximizer, the test recovers Cartan’s cubic and the Albert algebra. Reflecting a unit zero in the hyperplane orthogonal to the maximizer gives probability at most 16/135, with equality precisely for the rays of a compact Cayley plane.
 
-    The README states all eighteen compared results, including unitary symmetries, the Fourier expansion of the determinant, tests for the extrema, bounds on link reversals and the recovery of the prepared triangles.
+    The README states all eighteen compared results, including vanishing quadratic forms, symmetries, four-probability identities, the excess criterion, a determinant’s Fourier expansion, the square test’s maximizers, link-reversal bounds and recovery of reference states.
 
   authors:
     - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
@@ -23,9 +23,9 @@ sources:
     title: "On entangled quantum loops and the Cayley plane"
     authors: ["Robert R. MacGregor"]
     relationship: formalizes
-    id: "https://hexagonmath.org/abs/2612.03493v1"
-    location: "Theorems A and B, Sections 2–8 and Appendix A"
-    note: "Version 1, 17 December 2026. The numbering and scope in docs/PAPER-COVERAGE.tsv refer to this version, including the partial coverage of Remarks 7.5 and 7.7."
+    id: "https://hexagonmath.org/abs/2612.03493v3"
+    location: "Theorems A and B, Sections 2–8 and Appendix A, in the models of Appendix B"
+    note: "Version 3, 24 December 2026. The numbering and scope in docs/PAPER-COVERAGE.tsv refer to this version, including the partial coverage of Remarks 7.5 and 7.7. Appendix B of the paper names commit 81731d98337f, version 1.0.1 of this package, which has the same Lean code apart from comments."
   - type: paper
     title: "E₆ and the bipartite entanglement of three qutrits"
     authors: ["M. J. Duff", "S. Ferrara"]
@@ -46,7 +46,7 @@ sources:
     relationship: background
     id: "https://arxiv.org/abs/2609.07538v1"
     location: "Section 5, equations (10)–(12) and Theorem 11"
-    note: "The determinant and the adjoint on triples of matrices."
+    note: "The determinant and the Jordan adjugate on triples of matrices."
   - type: paper
     title: "Straightened law for quantum isotropic Grassmannian OGr⁺(5,10)"
     authors: ["M. V. Movshev"]
@@ -59,7 +59,7 @@ sources:
     authors: ["I. Yokota"]
     relationship: background
     id: "https://arxiv.org/abs/0902.0431v1"
-    location: "Sections 2.8, 3.1, 3.7 and 3.8"
+    location: "Sections 2.8, 2.12, 3.1, 3.7 and 3.8"
     note: "The models of the compact groups, diagonal forms and automorphisms of the Albert algebra."
   - type: paper
     title: "Orbit spaces of low-dimensional representations of simple compact connected Lie groups and extrema of a group-invariant scalar potential"
@@ -73,7 +73,7 @@ sources:
     authors: ["A. Elduque", "M. Kochetov"]
     relationship: background
     id: "https://ems.press/journals/rmi/articles/11378"
-    location: "Section 6.4, equation (6.4) and Remark 6.5"
+    location: "Section 6.4, equation (6.4) of the published version, which is (12) in the arXiv version, and Remark 6.5"
     note: "The order-three decomposition of the Albert algebra."
   - type: paper
     title: "Okubo algebras: automorphisms, derivations and idempotents"
@@ -81,48 +81,136 @@ sources:
     relationship: background
     id: "https://arxiv.org/abs/1310.5455"
     location: "Section 2, equations (2.1)–(2.4) and Remark 19"
-    note: "The composition product in the traceless matrix coordinates."
+    note: "The composition product in the traceless matrix coordinates. The paper cites the 2018 survey arXiv:1810.09979, Example 3.4 and Remark 3.5, for the same product."
+  - type: paper
+    title: "Nearly tight bounds for testing tree tensor network states"
+    authors: ["B. Lovitz", "A. Lowe"]
+    relationship: background
+    id: "https://arxiv.org/abs/2410.21417v2"
+    location: "Lemma 2.1 and proof"
+    note: "For any property of pure states, the acceptance effects of tests that always accept states with the property. With the reference rays as the property, the complementary outcome on the symmetric power gives part (a) of Lemma 2.4 of the paper."
+  - type: paper
+    title: "Optimal finite-copy readout of three-qubit entanglement with state retention"
+    authors: ["Y.-X. Wu", "Y.-H. Tao", "J.-H. Mo", "P.-F. Ma", "S.-H. Wu", "S.-M. Fei"]
+    relationship: background
+    id: "https://arxiv.org/abs/2611.08233v2"
+    location: "Section III.A, Theorem 1"
+    note: "The detection projector for a complex homogeneous algebraic cone of three-qubit states, described by the forms of degree k vanishing on the cone."
+  - type: paper
+    title: "The Freudenthal–Springer–Tits constructions of exceptional Jordan algebras"
+    authors: ["K. McCrimmon"]
+    relationship: background
+    id: "https://doi.org/10.1090/S0002-9947-1969-0238916-9"
+    location: "Section 5, Theorem 6"
+    note: "The first Tits construction on triples of complex matrices."
+  - type: book
+    title: "Octonions, Jordan Algebras and Exceptional Groups"
+    authors: ["T. A. Springer", "F. D. Veldkamp"]
+    relationship: background
+    id: "https://doi.org/10.1007/978-3-662-12622-6"
+    location: "Theorem 1.6.2 and Section 5.1"
+    note: "Hurwitz’s classification of composition algebras and the cubic norm of the Albert algebra."
+  - type: paper
+    title: "Oktaven, Ausnahmegruppen und Oktavengeometrie"
+    authors: ["H. Freudenthal"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF00233101"
+    location: "Geom. Dedicata 19 (1985), 7–63, lecture notes of 1951"
+    note: "The diagonal form of a Hermitian octonionic matrix."
+  - type: paper
+    title: "Sur des familles remarquables d’hypersurfaces isoparamétriques dans les espaces sphériques"
+    authors: ["É. Cartan"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF01580289"
+    location: "Math. Z. 45 (1939), page 341, equation (17)"
+    note: "Cartan’s cubic on the real traceless subspace."
+  - type: paper
+    title: "On the projective geometry of rational homogeneous varieties"
+    authors: ["J. M. Landsberg", "L. Manivel"]
+    relationship: background
+    id: "https://doi.org/10.1007/s000140300003"
+    location: "Section 3.3, Proposition 3.4"
+    note: "The ten forms on the tangent space of the complex Cayley plane."
+  - type: paper
+    title: "Maximal representations of cocompact complex hyperbolic lattices, a uniform approach"
+    authors: ["P.-E. Chaput", "J. Maubon"]
+    relationship: background
+    id: "https://doi.org/10.5802/jep.93"
+    location: "Section 5.2.1, Proposition 5.3"
+    note: "The ten forms in octonion coordinates."
+  - type: paper
+    title: "Notes on spinors in low dimension"
+    authors: ["R. L. Bryant"]
+    relationship: background
+    id: "https://arxiv.org/abs/2011.05568v1"
+    location: "Section 4"
+    note: "Orbit representatives in the half-spin representation of Spin(10)."
+  - type: book
+    title: "Leçons sur la théorie des spineurs"
+    authors: ["É. Cartan"]
+    relationship: background
+    location: "Hermann, Paris, 1938"
+    note: "The pure spinors of Spin(10), whose quadrics are the ten forms of the square."
+  - type: book
+    title: "The Algebraic Theory of Spinors"
+    authors: ["C. Chevalley"]
+    relationship: background
+    location: "Columbia University Press, New York, 1954"
+    note: "The pure spinors of Spin(10), whose quadrics are the ten forms of the square."
 related_formalizations:
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1
+    relationship: supersedes
+    note: "entangled-quantum-loops v1.0.1 at 81731d98337fcb01dcb1898badad871b6e1f6fcd, the earlier version of this package. Version 1.0.2 has the same Lean code apart from comments."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1
     relationship: builds-on
     note: "cartan-cubic-planes, earlier AI-generated work of the author. Lake dependency v1.0.2 at 1757cc7c89275ab7add4f8bbde4ca7171422bbc4. The registered v1.0.0 at 38a79db212924d3f85f38d86277330d833f8c83f has the same Lean sources. The proofs use the first Tits construction and the product law. The statement and proof definitions reproduce the Hermitian matrix and Cartan cubic definitions and adapt the compact coordinates. The proofs adapt the coordinate equivalence in AlbertCarrierBridge.lean."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=1
     relationship: builds-on
-    note: "albert-sequential-measurements, earlier AI-generated work of the author. Transitive Lake dependency v2.0.0 at 10e5ca8ce341a1cb3a812569d3081005a40007c8, through cartan-cubic-planes. The proofs use Glennie.Albert and Glennie.native_diagonalization. The octonion and upper-entry conventions come from its statement file through cartan-cubic-planes."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+    note: "albert-sequential-measurements, earlier AI-generated work of the author. Transitive Lake dependency v2.0.0 at 10e5ca8ce341a1cb3a812569d3081005a40007c8, through cartan-cubic-planes. The proofs use Glennie.Albert and Glennie.native_diagonalization. The octonion and upper-entry conventions come from its statement file through cartan-cubic-planes. Version 2 of the same entry, https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2, registers the later v3.0.1."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-09-13-000001&version=1
     relationship: builds-on
     note: "albert-frame-triple-invariants at dd06ef5d423a0e4a5d814d2c221e999b98887ee1, earlier AI-generated work of the author. The first Tits calculations in cartan-cubic-planes adapt modules from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000034&version=1
     relationship: builds-on
     note: "tight-39-code at 46f01c135aacea9003435e7f1dc99b4a69568e83, earlier AI-generated work of the author. The compact coordinates in cartan-cubic-planes specialize TitsS.titsOfNative from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1
     relationship: builds-on
     note: "compact-albert-recognition at 40d3b344180d9ddb78aaa2876873377c1e631515, earlier AI-generated work of the author. The Glennie modules in albert-sequential-measurements descend from the compact Albert development."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-10-000057-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1
     relationship: other
     note: "quaternionic-mub-bound at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, earlier AI-generated work of the author. For context on quaternionic mutually unbiased bases. No code is taken from this package."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1
     relationship: other
     note: "finite-quantum-memory at cfa30b0baf15776a75eb6007e1189391b1891b56, earlier AI-generated work of the author. For context on quantum memory for Jordan measurements. No code is taken from this package."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1
+    relationship: other
+    note: "projective-face-lattices, earlier AI-generated work of the author. No code is taken from this package."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1
+    relationship: other
+    note: "cartan-cubic-rigidity, earlier AI-generated work of the author. No code is taken from this package. It reproduces the same octonionic definitions from cartan-cubic-planes."
 automation:
   methods:
     - method: agent
       models: [Anthropic Claude, OpenAI models, Google Gemini]
       tool_setup: AI-generated mathematics and Lean proofs
       note: Except for attributed material, the text, mathematics, proofs and Lean code were generated by AI and have not been understood without AI interpretation.
+    - method: agent
+      models: [Claude Opus 5.6]
+      note: Revised comments and documents for this version; no Lean code.
     - method: other
       tool_setup: Lean 4.36.0 and dependencies pinned in lake-manifest.json
-      note: Lean checks the proofs. The comparator checks their statements against the separately compiled statement file.
+      note: Lean checks the proofs. The program Comparator checks that the statement proved is the one in `Challenge.lean`, that the proof uses only the permitted axioms, and that the Lean kernel accepts it.
 review:
   status: agent-reviewed
   reviewers: ["OpenAI Codex agents"]
   notes: >-
     Separate agents compared the hypotheses and conclusions of the eighteen
-    Challenge statements with the claims in the README and project description.
+    Challenge statements with the claims in the README and project description of
+    version 1.0.0, whose wording was revised for version 1.0.2.
     Two agents also checked the Lean definitions and proofs against version 1
-    of the paper and reviewed the limits of coverage for Remarks 7.5 and 7.7.
-    They reviewed the sources at 68dd91c15998d439111cfc7dbf72d3609df95400.
-    The Lean sources and comparison configuration are unchanged.
+    of the paper, whose numbering version 3 keeps, and reviewed the limits of coverage for Remarks 7.5 and 7.7.
+    They reviewed version 1.0.0, the sources at 68dd91c15998d439111cfc7dbf72d3609df95400.
+    The Lean code, apart from comments, and the comparison configuration are unchanged.
 status:
   scope: The README states all eighteen results selected in comparator.json. The coverage table in docs/PAPER-COVERAGE.tsv lists the declarations for each statement in the models of Appendix B. Remarks 7.5 and 7.7 are formalized in part.
   permitted_axioms: [propext, Quot.sound, Classical.choice]
@@ -168,8 +256,9 @@ status:
     - The threshold holds for m ≥ 2, d ≥ 1 and k ≥ 0. The classification in the paper takes m ≥ 3 and d ≥ 2.
     - Compact E₆ is modeled by unitaries preserving the cubic norm. The stabilizer is identified through the product automorphisms of the real Albert algebra. Lie group classifications are cited in the paper.
     - The statements use unit vectors up to phase and describe the tangent space by linear equations.
-    - The equal-weight four-probability comparison and the weighted reconstruction are separate statements.
+    - The equal-weight four-probability comparison and the reconstruction of the product from the weighted probabilities R₊ and R₋ are separate statements.
     - Remark 7.5 is formalized in part. Lean proves the characterization of both extreme sets but uses a different witness for necessity.
     - Remark 7.7 is formalized in part. The geometric interpretation of the coordinate formula uses the cited curvature identity.
-    - Remark 7.7 uses the half-trace metric. Lean evaluates the standard normal-coordinate expression for sectional curvature from metric derivatives in the trace-one chart. It proves agreement with the Gauss expression and verifies transport and sharp endpoints.
+    - Remark 7.7 uses the metric equal to half the trace form. Lean evaluates the standard normal-coordinate expression for sectional curvature from metric derivatives in the trace-one chart. It proves agreement with the Gauss expression and verifies transport and sharp endpoints.
+    - Version 1.0.2 has the same Lean code, comparison configuration and pinned dependencies as version 1.0.1, commit 81731d98337fcb01dcb1898badad871b6e1f6fcd, tag v1.0.1, registered as PALOMAR-2026-12-23-000118 version 1. Its comments and prose are revised to follow version 3 of the paper.
     - Apache-2.0 covers the software.

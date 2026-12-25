@@ -15,7 +15,8 @@ namespace QuantumLoops.Excess
 
 open Challenge.EntangledLoops Measure
 
-/-- The traceless fixed subspace of the real form at the maximal state. -/
+/-- The space of real directions at the unit maximizer `e₀`: the elements of the real form
+orthogonal to `e₀`. -/
 abbrev Le : Submodule ℝ (Space 3 3) := J0
 
 theorem mem_Le_iff (v : Space 3 3) :
@@ -79,7 +80,8 @@ theorem infDist_Le {v : Space 3 3} (hv : ⟪e, v⟫_ℂ = 0) :
       norm_num
       ring
 
-/-- Both distance formulas for the maximal state, with the real equality subspace (thm:excess-max). -/
+/-- Both distance formulas at the unit maximizer `e₀`, with the space of real directions
+(thm:excess-max). -/
 theorem excess_max {v : Space 3 3} (hv : ⟪e, v⟫_ℂ = 0) :
     excess e v = 2 / 135 * ‖v - tauMap v‖ ^ 2 ∧
       excess e v = 8 / 135 * Metric.infDist v (Le : Set (Space 3 3)) ^ 2 ∧

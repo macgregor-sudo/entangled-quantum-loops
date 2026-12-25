@@ -12,10 +12,10 @@ open Challenge.EntangledLoops QuantumLoops.Core QuantumLoops.Square QuantumLoops
 
 namespace QuantumLoops.SquarePhase
 
-/-- Reflection reversing the component along the normalized first link. -/
+/-- The reflection along the normalized first link `x⋆`, in the hyperplane orthogonal to `x⋆`. -/
 def reflectAtXStar (c : Space 4 2) : Space 4 2 := c - (2 * ⟪xStar, c⟫_ℂ) • xStar
 
-/-- Squared overlap with the normalized first link. -/
+/-- Squared overlap `|⟪x⋆, c⟫|²` with the normalized first link `x⋆`. -/
 def firstLinkOverlap (c : Space 4 2) : ℝ := ‖⟪xStar, c⟫_ℂ‖ ^ 2
 
 /-- Squared Hilbert norm of the second octonion coordinate. -/

@@ -9,8 +9,8 @@ public import QuantumLoops.Core.Forms
 
 The representing-vector description in Section 2 of the paper says that every homogeneous
 polynomial `f` of degree `k` in the matrix entries of `x ∈ H` is `f(x) = ⟪v, x^{⊗k}⟫` for a unique
-`v ∈ Symᵏ H` (`existsUnique_symSub_eval`); that `v ↦ f` is conjugate-linear is the
-conjugate-linearity of the inner product in its first slot. Existence
+`v ∈ Symᵏ H` (`existsUnique_symSub_eval`); that `v ↦ f` is conjugate linear is the
+conjugate linearity of the inner product in its first slot. Existence
 expands `f` into monomials, each a product of coordinates, and uses that products of forms are forms
 (`QuantumLoops.Count.TriangleK.IsForm`); uniqueness is `QuantumLoops.Core.eq_of_inner_tpow`, since
 the tensor powers span `Symᵏ H`.
@@ -27,8 +27,8 @@ namespace QuantumLoops.Loops
 
 variable {m d : ℕ}
 
-/-- The correspondence of the loop section: a homogeneous polynomial `f` of degree `k` in the matrix
-entries of `x ∈ H` is `x ↦ ⟪v, x^{⊗k}⟫` for a unique `v ∈ Symᵏ H`. -/
+/-- The correspondence in Section 2 of the paper: a homogeneous polynomial `f` of degree `k` in the
+matrix entries of `x ∈ H` is `x ↦ ⟪v, x^{⊗k}⟫` for a unique `v ∈ Symᵏ H`. -/
 theorem existsUnique_symSub_eval {k : ℕ} (f : MvPolynomial (Idx m d) ℂ) (hf : f.IsHomogeneous k) :
     ∃! v : Copies m d k, v ∈ symSub m d k ∧
       ∀ x : Space m d, ⟪v, tpow k x⟫_ℂ = MvPolynomial.eval (fun p => x p) f := by

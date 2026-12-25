@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  Please cite this Lean 4 companion to version 1 of Robert R. MacGregor’s paper
-  “On entangled quantum loops and the Cayley plane” as software.
+  Please cite this Lean 4 companion to version 3 of Robert R. MacGregor’s paper
+  “On entangled quantum loops and the Cayley plane” (24 December 2026,
+  https://hexagonmath.org/abs/2612.03493v3) as software.
 title: On entangled quantum loops and the Cayley plane — Lean 4 formalization
 type: software
 authors:
@@ -9,7 +10,7 @@ authors:
     given-names: Robert R.
     orcid: https://orcid.org/0009-0003-1734-8054
 license: Apache-2.0
-version: 1.0.1
+version: 1.0.2
 repository-code: "https://github.com/macgregor-sudo/entangled-quantum-loops"
 abstract: >-
   This Lean 4 library studies unambiguous detection of a sign reversal on

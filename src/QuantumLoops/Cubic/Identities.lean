@@ -44,7 +44,7 @@ theorem fderiv_phase_covariant (c : ℂ) (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3
   exact h1.unique h2
 
 /-- The squared operator norm of the cubic derivative equals the squared Hilbert
-norm of the adjoint in the particular complexified Albert model. -/
+norm of the sharp map in the particular complexified Albert model. -/
 theorem fderiv_norm_sq_albertAdjoint (x : Space 3 3) :
     ‖fderiv ℂ Ncubic x‖ ^ 2 = (Measure.complexAlbertInner
       (Model.albertAdjoint (Model.thetaComplex x)) (Model.albertAdjoint (Model.thetaComplex x))).re := by

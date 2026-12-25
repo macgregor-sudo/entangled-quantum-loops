@@ -8,8 +8,8 @@ public import QuantumLoops.Count.TriangleKValues
 /-!
 # Copies needed on an oriented loop: the forms
 
-Two forms on `H = M_d(ℂ)^m` that vanish on every reference state and not on the loop with link `0`
-reversed at identity frames, and the step from one number of copies to more.
+Two forms on `H = M_d(ℂ)^m` that vanish on every reference state and not on the reversed state with
+link `0` reversed at identity frames, and the step from one number of copies to more.
 
 * For `d` odd, `det x₀ − det x₁` has degree `d`; it is `c^d − c^d = 0` on the reference states
   (blocks `c V_ℓ`, `det V_ℓ = 1`, `c = (md)^{-1/2}`) and `(−c)^d − c^d = −2c^d` at the reversal.
@@ -53,7 +53,7 @@ variable {m d : ℕ}
 
 /-! ## Blocks of the reference states and of `ψ₁(1)` -/
 
-/-- The normalization `c = (md)^{-1/2}` of the loop's states. -/
+/-- The normalization `c = (md)^{-1/2}` of the states. -/
 abbrev loopScale (m d : ℕ) : ℂ := ((Real.sqrt (m * d) : ℂ)⁻¹)
 
 /-- The normalization is nonzero for `m, d > 0`. -/

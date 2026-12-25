@@ -4,21 +4,21 @@ module
 public import QuantumLoops.Core.Copies
 
 /-!
-# The map `q` on the loop states of the triangle
+# The map `q` on the reference states and reversed states of the triangle
 
 On the triangle `(m, d) = (3, 3)`, with frames `g = (U₀, U₁, U₂) ∈ SU(3)³` (links indexed from `0`),
-the reference state `ψ₀(g)` has blocks `Uₗ Uₗ₊₁†/3`. By the adjugate rule `adj(Uₗ Uₗ₊₁†) = Uₗ₊₁ Uₗ†`,
+the reference state `ψ₀(g)` has blocks `Uₗ Uₗ₊₁†/3`. By `adjugate_link`, `adj(Uₗ Uₗ₊₁†) = Uₗ₊₁ Uₗ†`,
 every block of `q(ψ₀(g))` vanishes, while reversing link `i` leaves block `i` of `q` at zero and
 replaces every other block `l` by `(2/9) Uₗ₊₁ Uₗ†` (`thm:power`). Each such block has squared
-norm `(4/81)·3`, so `‖q(ψᵢ(g))‖² = 8/27`. The block law `q(g·x)ₗ = Uₗ₊₁ q(x)ₗ Uₗ†` of the frame action
-and the commutation of `q` with the cyclic shift are proved at the level of blocks.
+norm `(4/81)·3`, so `‖q(revState i g)‖² = 8/27`. The block law `q(g·x)ₗ = Uₗ₊₁ q(x)ₗ Uₗ†` of the
+frame action and the commutation of `q` with the cyclic shift are proved at the level of blocks.
 
 ## Main results
 
 * `block_qMap`: block `l` of `q(x)` is `adj xₗ − xₗ₊₁ xₗ₊₂`.
 * `qMap_refState`: `q(ψ₀(g)) = 0`.
-* `block_qMap_revState` (`thm:power`): block `l` of `q(ψᵢ(g))` is `0` for `l = i` and
-  `(2/9) Uₗ₊₁ Uₗ†` otherwise; `norm_sq_qMap_revState`: `‖q(ψᵢ(g))‖² = 8/27`.
+* `block_qMap_revState` (`thm:power`): block `l` of `q(revState i g)` is `0` for `l = i` and
+  `(2/9) Uₗ₊₁ Uₗ†` otherwise; `norm_sq_qMap_revState`: `‖q(revState i g)‖² = 8/27`.
 * `block_qMap_frame`: `q` of the vector with blocks `Uₗ xₗ Uₗ₊₁†` has blocks `Uₗ₊₁ q(x)ₗ Uₗ†`.
 * `qMap_shift`: `q` commutes with the cyclic shift of blocks.
 
@@ -142,7 +142,7 @@ theorem mem_unitaryGroup_link_star (l : Fin 3) :
 
 end Links
 
-/-! ## `q` on reference states and reversed loops -/
+/-! ## `q` on reference states and reversed states -/
 
 /-- The normalization `1/√(md)` of the triangle is `1/3`. -/
 theorem triangle_norm_const : ((Real.sqrt ((3 : ℕ) * (3 : ℕ)) : ℂ)⁻¹) = (1 / 3 : ℂ) := by
@@ -170,7 +170,7 @@ theorem refState_eq_signed (g : Frames 3 3) :
   apply Core.ext_block; intro l
   simp
 
-/-- A reversed loop as a vector with signed link blocks. -/
+/-- A reversed state as a vector with signed link blocks. -/
 theorem revState_eq_signed (i : Fin 3) (g : Frames 3 3) :
     revState i g = ofBlocks fun l => ((1 / 3 : ℂ) * if l = i then -1 else 1) • link g l := by
   rw [revState, triangle_norm_const]
@@ -183,7 +183,7 @@ theorem qMap_refState (g : Frames 3 3) : qMap (refState g) = 0 := by
   rw [refState_eq_signed, block_qMap_signed]
   simp
 
-/-- `thm:power`: block `l` of `q(ψᵢ(g))` is `0` for `l = i` and `(2/9) Uₗ₊₁ Uₗ†` otherwise.
+/-- `thm:power`: block `l` of `q(revState i g)` is `0` for `l = i` and `(2/9) Uₗ₊₁ Uₗ†` otherwise.
 For `i = 0` this is `q(revState 0 g) = (2/9)(0, U₂U₁†, U₀U₂†)` with indices starting at zero. -/
 theorem block_qMap_revState (i : Fin 3) (g : Frames 3 3) (l : Fin 3) :
     block (qMap (revState i g)) l =
@@ -200,7 +200,7 @@ theorem block_qMap_revState (i : Fin 3) (g : Frames 3 3) (l : Fin 3) :
   split_ifs <;> simp
 
 /-- `thm:power` for the reversal of the first link, as a vector:
-`q(ψ₁(g)) = (2/9)(0, U₂U₁†, U₀U₂†)` with frames indexed from `0`. -/
+`q(revState 0 g) = (2/9)(0, U₂U₁†, U₀U₂†)` with frames indexed from `0`. -/
 theorem qMap_revState_zero (g : Frames 3 3) :
     qMap (revState 0 g) = (2 / 9 : ℂ) • ofBlocks ![0,
       (g 2 : Matrix (Fin 3) (Fin 3) ℂ) * star (g 1 : Matrix (Fin 3) (Fin 3) ℂ),
@@ -209,7 +209,7 @@ theorem qMap_revState_zero (g : Frames 3 3) :
   rw [block_qMap_revState]
   fin_cases l <;> simp
 
-/-- `‖q(ψᵢ(g))‖² = 2 · (2/9)² · 3 = 8/27`. -/
+/-- `‖q(revState i g)‖² = 2 · (2/9)² · 3 = 8/27`. -/
 theorem norm_sq_qMap_revState (i : Fin 3) (g : Frames 3 3) :
     ‖qMap (revState i g)‖ ^ 2 = 8 / 27 := by
   rw [norm_sq_eq_sum_blocks]

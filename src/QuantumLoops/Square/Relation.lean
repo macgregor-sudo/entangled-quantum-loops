@@ -25,7 +25,8 @@ the determinant identity and uniqueness in `thm:relation`. The forms satisfy
 
 ## Proof
 
-The uniqueness proof separates degrees as in the appendix on the square's quadratic relation. A polynomial of total degree at most two
+The uniqueness proof separates degrees as in the appendix
+`sec:A2:uniqueness`. A polynomial of total degree at most two
 is written as `c₀ + ∑ lᵥ aᵥ + ∑ qᵥ_w aᵥ a_w` with a symmetric coefficient matrix
 (`eval_eq_quadRep`). The forms are homogeneous of degree two, so the substitutions at `x` and at
 `i x` separate the linear and quadratic parts. The remaining coefficients of `Γ + c Γ₀` for a suitable `c`

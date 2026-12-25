@@ -22,7 +22,7 @@ namespace QuantumLoops.Maximum
 open QuantumLoops.Model
 
 
-/-- The real span of the measured directions and the unit at `a`. -/
+/-- The real span of the real directions and the identity element at `a`. -/
 def realSpan (a : Space 3 3) : Set (Space 3 3) :=
   {w | ∃ t : ℝ, ∃ v ∈ directions a, (t : ℂ) • oneE a + v = w}
 
@@ -39,7 +39,7 @@ theorem directions_phase (hζ : ‖ζ‖ = 1) (hg : g ∈ compactE6) (v : Space 
   · intro hv
     exact ⟨by rw [e0, inner_smul_left, hv.2, mul_zero], hv.1⟩
 
-/-- The decomposition into the unit and the traceless subspace at the standard point. -/
+/-- The decomposition into the identity element and the traceless subspace at `e₀`. -/
 theorem decompose (hw : w ∈ Jset) : ∃ t : ℝ, ∃ v ∈ J0, (t : ℂ) • one + v = w := by
   change tauMap w = w at hw
   have ht := Complex.conj_eq_iff_re.mp ((trUnit_tauMap w).symm.trans (congrArg trUnit hw))
@@ -77,7 +77,7 @@ theorem mem_realSpan (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) :
   rw [span_phase hζ hg, tauE_phase_eq_self_iff hg hζ]
   rfl
 
-/-- Components along the unit and each measured direction specify an element uniquely. -/
+/-- Components along the identity element and each real direction specify an element uniquely. -/
 def components (a x y w : Space 3 3) : Prop :=
   w ∈ realSpan a ∧ (⟪oneE a, w⟫_ℂ).re = (⟪x, y⟫_ℂ).re ∧
     ∀ z ∈ directions a, (⟪z, w⟫_ℂ).re = measuredTriple a x y z
@@ -112,7 +112,7 @@ theorem components_unique {v : Space 3 3} (hv : components a x y v)
     Complex.ofReal_re, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero] at eq
   exact eq
 
-/-- The defining conditions in the reconstruction theorem have exactly one solution. -/
+/-- The defining conditions in `thm:maximum` (c) have exactly one solution. -/
 theorem product_unique (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
     (hx : x ∈ directions a) (hy : y ∈ directions a) :
     ∃! w, components a x y w :=
@@ -135,8 +135,8 @@ theorem unit_left (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15) (x : Space 3 3) :
   obtain ⟨v, rfl⟩ := exists_phase_eq hζ g x
   rw [oneE_phase, jmulE_phase hg hζ, jmul_unit]
 
-/-- Undo the symmetry taking the standard unit to the given maximizer and apply the
-Fourier coordinates. Its restriction to the real span is the required isomorphism. -/
+/-- Undo the symmetry taking `e₀` to the given maximizer and apply the
+mode coordinates. Its restriction to the real span is the required isomorphism. -/
 def toAlbert (ζ : ℂ) (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) : Space 3 3 →ₗ[ℝ] Hermitian3 :=
   thetaRealLinear.comp
     ((ζ⁻¹ • g.symm.toLinearEquiv.toLinearMap).restrictScalars ℝ)
@@ -147,7 +147,7 @@ theorem toAlbert_phase (hζ : ‖ζ‖ = 1) (g : Space 3 3 ≃ₗᵢ[ℂ] Space 
   change thetaReal (ζ⁻¹ • g.symm (ζ • g x)) = _
   rw [map_smul, g.symm_apply_apply, inv_smul_smul₀ hn]
 
-/-- A real-linear bijection carrying the unit to the identity matrix and preserving
+/-- A real linear bijection carrying the identity element to the identity matrix and preserving
 the multiplication and trace form. -/
 theorem albert_isomorphism (hζ : ‖ζ‖ = 1) (hg : g ∈ compactE6) :
     let a := ζ • g e0

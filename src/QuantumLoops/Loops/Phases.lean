@@ -4,28 +4,29 @@ module
 public import QuantumLoops.Core.Frames
 
 /-!
-# Unitary frames: the sign of a link is unobservable (the unrestricted-unitary case)
+# Unitary frames: the sign of a link is unobservable
 
-If the frames range over `U(d)^m` instead of `SU(d)^m`, the reference states are all the vectors
+If the frames range over `U(d)^m` instead of `SU(d)^m`, the states `ψ₀(g)` are all the vectors
 `(V₁, …, V_m)/√(md)` with `V_ℓ ∈ U(d)` and `V₁⋯V_m = I` (`refStateU_iff_links`). Choose `λ` with
-`λ^m = −1` and `|λ| = 1`. The blocks of `λ⁻¹ ψᵢ(g) √(md)` are `±λ⁻¹ V_ℓ ∈ U(d)`, with product
-`λ^{−m}(−1)I = I`, so every reversed loop is a phase times a reference state in unitary frames,
-and its tensor power is a phase times a tensor power of a reference state. Hence an operator that
-annihilates the `k`-th tensor powers of all reference states in unitary frames annihilates the
-`k`-th tensor powers of all reversed loops, and no such test has positive power.
+`λ^m = −1` and `|λ| = 1`. The blocks of `√(md) λ⁻¹ revState i g` are `±λ⁻¹ V_ℓ ∈ U(d)`, with product
+`λ^{−m}(−1)I = I`, so every reversed state is a phase times a state `ψ₀(g)` with frames in `U(d)`,
+and its tensor power is a phase times a tensor power of such a state. Hence an operator that
+annihilates the `k`-th tensor powers of all states `ψ₀(g)` with frames in `U(d)` annihilates the
+`k`-th tensor powers of all reversed states, and no such test has positive power.
 
 ## Main definitions
 
-* `revStateU i g`: the reversed loop in unitary frames, `ψᵢ(g)` with `g ∈ U(d)^m`.
+* `revStateU i g`: the reversed state for frames `g ∈ U(d)^m`.
 
 ## Main results
 
-* `revState_eq_smul_refStateU`, `revStateU_eq_smul_refStateU`: every reversed loop, in special
+* `revState_eq_smul_refStateU`, `revStateU_eq_smul_refStateU`: every reversed state, with special
   unitary or unitary frames, is `λ ψ₀(g')` for a unit `λ` and unitary frames `g'`.
 * `apply_tpow_revState_eq_zero_of_unitary`, `apply_tpow_revStateU_eq_zero_of_unitary`: an operator
-  annihilating every `ψ₀(g)^{⊗k}`, `g ∈ U(d)^m`, annihilates every `ψᵢ(g)^{⊗k}`.
+  annihilating every `ψ₀(g)^{⊗k}`, `g ∈ U(d)^m`, annihilates every `(revState i g)^{⊗k}` and
+  every `(revStateU i g)^{⊗k}`.
 * `unitary_frames_detectionProbability_eq_zero`, `unitary_frames_power_zero`
-  (the unrestricted-unitary case): its detection probability on every reversed loop is zero, so its power is
+  (frames in `U(d)`): its detection probability on every reversed state is zero, so its power is
   zero.
 
 No hypothesis on `m`, `d`, `k` or on the operator (positivity, `E ≤ 1`) is needed.
@@ -42,7 +43,7 @@ namespace QuantumLoops.Loops
 
 variable {m d k : ℕ}
 
-/-- The reversed loop in unitary frames, `ψᵢ(g)` for `g ∈ U(d)^m`: the reference state
+/-- The reversed state for frames `g ∈ U(d)^m`: the state
 `refStateU g` with the sign of block `i` changed. -/
 def revStateU (i : Fin m) (g : UFrames m d) : Space m d :=
   ((Real.sqrt (m * d) : ℂ)⁻¹) • ofBlocks (fun l => if l = i then -linkU g l else linkU g l)
@@ -72,7 +73,7 @@ private theorem exists_root_neg_one (hm : 0 < m) : ∃ c : ℂ, ‖c‖ = 1 ∧ 
     push_cast; field_simp
   rw [this, Complex.exp_pi_mul_I]
 
-/-- The key step of the unrestricted-unitary case: a normalized tuple of unitary blocks with product `−I` is
+/-- The key step for frames in `U(d)`: a normalized tuple of unitary blocks with product `−I` is
 `λ ψ₀(g')` for a unit `λ` and unitary frames `g'`. -/
 private theorem signed_eq_smul_refStateU (hm : 0 < m) (B : Fin m → Matrix (Fin d) (Fin d) ℂ)
     (hB : ∀ l, B l ∈ Matrix.unitaryGroup (Fin d) ℂ) (hprod : (List.ofFn B).prod = -1) :
@@ -104,7 +105,7 @@ private theorem signed_eq_smul_refStateU (hm : 0 < m) (B : Fin m → Matrix (Fin
   congr 1
   field_simp
 
-/-- The sign pattern of a reversed loop: `sₗ = −1` at `l = i`, else `1`; `∏ sₗ = −1`. -/
+/-- The sign pattern of a reversed state: `sₗ = −1` at `l = i`, else `1`; `∏ sₗ = −1`. -/
 private theorem prod_sign (i : Fin m) :
     (∏ l : Fin m, (if l = i then (-1 : ℂ) else 1)) = -1 := by
   rw [Finset.prod_ite_eq' Finset.univ i (fun _ => (-1 : ℂ))]
@@ -128,11 +129,11 @@ private theorem signed_prod (i : Fin m) (B : Fin m → Matrix (Fin d) (Fin d) �
     (List.ofFn fun l => if l = i then -B l else B l).prod = -1 := by
   rw [signed_blocks, prod_ofFn_smul, prod_sign, hB, neg_one_smul]
 
-/-! ## Reversed loops are phases of reference states -/
+/-! ## Reversed states are phases times states with frames in `U(d)` -/
 
 
-/-- The unrestricted-unitary case, the key step: every reversed loop `ψᵢ(g)`, `g ∈ SU(d)^m`, is `λ ψ₀(g')` for
-a complex number `λ` of modulus one and frames `g' ∈ U(d)^m`. -/
+/-- The key step for frames in `U(d)`: every reversed state `revState i g`, `g ∈ SU(d)^m`, is
+`λ ψ₀(g')` for a complex number `λ` of modulus one and frames `g' ∈ U(d)^m`. -/
 theorem revState_eq_smul_refStateU (i : Fin m) (g : Frames m d) :
     ∃ (c : ℂ) (g' : UFrames m d), ‖c‖ = 1 ∧ revState i g = c • refStateU g' := by
   have hm : 0 < m := Fin.pos i
@@ -140,7 +141,7 @@ theorem revState_eq_smul_refStateU (i : Fin m) (g : Frames m d) :
   intro l
   exact (Matrix.mem_specialUnitaryGroup_iff.mp (link_mem_specialUnitaryGroup g l)).1
 
-/-- The same for reversed loops in unitary frames: `ψᵢ(g) = λ ψ₀(g')` with `|λ| = 1`,
+/-- The same for reversed states with frames in `U(d)`: `revStateU i g = λ ψ₀(g')` with `|λ| = 1`,
 `g, g' ∈ U(d)^m`. -/
 theorem revStateU_eq_smul_refStateU (i : Fin m) (g : UFrames m d) :
     ∃ (c : ℂ) (g' : UFrames m d), ‖c‖ = 1 ∧ revStateU i g = c • refStateU g' := by
@@ -162,23 +163,23 @@ theorem revStateU_eq_smul_refStateU (i : Fin m) (g : UFrames m d) :
     simpa [revStateU] using this
 
 /-- An operator on `k` copies that annihilates `ψ₀(g)^{⊗k}` for every `g ∈ U(d)^m` annihilates
-`ψᵢ(g)^{⊗k}` for every `g ∈ SU(d)^m` and every link `i`. -/
+`(revState i g)^{⊗k}` for every `g ∈ SU(d)^m` and every link `i`. -/
 theorem apply_tpow_revState_eq_zero_of_unitary (E : Op m d k)
     (hE : ∀ g : UFrames m d, E (tpow k (refStateU g)) = 0) (i : Fin m) (g : Frames m d) :
     E (tpow k (revState i g)) = 0 := by
   obtain ⟨c, g', -, h⟩ := revState_eq_smul_refStateU i g
   rw [h, tpow_smul, map_smul, hE, smul_zero]
 
-/-- The same for reversed loops in unitary frames. -/
+/-- The same for reversed states with frames in `U(d)`. -/
 theorem apply_tpow_revStateU_eq_zero_of_unitary (E : Op m d k)
     (hE : ∀ g : UFrames m d, E (tpow k (refStateU g)) = 0) (i : Fin m) (g : UFrames m d) :
     E (tpow k (revStateU i g)) = 0 := by
   obtain ⟨c, g', -, h⟩ := revStateU_eq_smul_refStateU i g
   rw [h, tpow_smul, map_smul, hE, smul_zero]
 
-/-- The unrestricted-unitary case. With frames in `U(d)^m`, a `k`-copy operator that annihilates every
-reference state `ψ₀(g)^{⊗k}`, `g ∈ U(d)^m`, has detection probability zero on every reversed loop
-`ψᵢ(g)`, for frames in `SU(d)^m` and in `U(d)^m`. -/
+/-- With frames in `U(d)^m`, a `k`-copy operator that annihilates every
+tensor power `ψ₀(g)^{⊗k}`, `g ∈ U(d)^m`, has detection probability zero on every reversed state,
+`revState i g` for frames in `SU(d)^m` and `revStateU i g` for frames in `U(d)^m`. -/
 theorem unitary_frames_detectionProbability_eq_zero (E : Op m d k)
     (hE : ∀ g : UFrames m d, E (tpow k (refStateU g)) = 0) (i : Fin m) :
     (∀ g : Frames m d, detectionProbability E (revState i g) = 0) ∧
@@ -187,7 +188,7 @@ theorem unitary_frames_detectionProbability_eq_zero (E : Op m d k)
   · simp [detectionProbability, apply_tpow_revState_eq_zero_of_unitary E hE i g]
   · simp [detectionProbability, apply_tpow_revStateU_eq_zero_of_unitary E hE i g]
 
-/-- The unrestricted-unitary case: with frames in `U(d)^m`, no unambiguous test on any number of copies has
+/-- With frames in `U(d)^m`, no unambiguous test on any number of copies has
 positive power. An operator annihilating every `ψ₀(g)^{⊗k}`, `g ∈ U(d)^m`, has power zero, both
 for the power of `def:routes:test` (an infimum over `SU(d)^m`) and for the infimum over `U(d)^m`. -/
 theorem unitary_frames_power_zero (E : Op m d k)

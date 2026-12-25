@@ -6,31 +6,34 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 
 /-!
-# The centre of the frame group and link-count classes
+# The center of the frame group and phase classes
 
-The centre of `SU(d)^m` consists of the tuples `(ζ₁ I, …, ζ_m I)` with each `ζ_ℓ` a `d`-th root of
+The center of `SU(d)^m` consists of the tuples `(ζ₁ I, …, ζ_m I)` with each `ζ_ℓ` a `d`-th root of
 unity. Its parameters are `a : Fin m → ZMod d`, with `ζ_ℓ = e(a_ℓ)` and
 `e = ZMod.stdAddChar`, `e(j) = exp(2πi j/d)`; this is a bijection of `(ZMod d)^m` onto `μ_d^m`.
 The element `a` multiplies block `ℓ` of a vector of `H` by `ζ_ℓ ζ_{ℓ+1}^{-1} = e(a_ℓ - a_{ℓ+1})`
 (`centralAct`), and it maps each reference state `ψ₀(g)` to `ψ₀(ζ g)` (`centralAct_refState`).
 
 A coordinate `ι : Fin k → Idx m d` of `k` copies is a monomial of degree `k` in the entries of
-`H`. Its link-count vector `n = linkCount ι` records how many of its factors come from each
-block. On `k` copies the element `a` multiplies coordinate `ι` by `e(∑_ℓ a_ℓ κ_ℓ)`, where
-`κ = linkKey d n` has entries `κ_ℓ = n_ℓ - n_{ℓ-1}` in `ZMod d` (`copiesAct_tpow`). Two link-count
-vectors give the same character exactly when their keys agree.
+`H`. Its link-count vector `n = linkCount ι` (the multidegree of the paper) records how many of its
+factors come from each block. On `k` copies the element `a` multiplies coordinate `ι` by
+`e(∑_ℓ a_ℓ κ_ℓ)`, where `κ = linkKey d n` has entries `κ_ℓ = n_ℓ - n_{ℓ-1}` in `ZMod d`
+(`copiesAct_tpow`). Two link-count vectors have the same central character, that is, lie in one
+phase class, exactly when their keys agree.
 
-The coordinate projection `classProj κ` keeps the coordinates of key `κ`. By orthogonality of
-the characters of `(ZMod d)^m` it is an average of the central action (`classProj_eq_sum`), so
-it preserves every subspace stable under the centre, in particular `Symᵏ H`
-(`classProj_mem_symSub`), the orthogonal complement of the reference states
-(`classProj_mem_refPerp`) and `W⁽ᵏ⁾` (`classProj_mem_unambSpace`).
+The projection `classProj κ` onto a phase class keeps the coordinates of key `κ`. By orthogonality
+of the characters of `(ZMod d)^m` it is an average of the central action (`classProj_eq_sum`), so
+it preserves every subspace stable under the center, in particular `Symᵏ H`
+(`classProj_mem_symSub`), the orthogonal complement of the tensor powers
+`ψ₀(g)^{⊗k}` of the reference states (`classProj_mem_refPerp`) and `W⁽ᵏ⁾`
+(`classProj_mem_unambSpace`).
 
 ## Main results
 
 * `QuantumLoops.Tools.sum_stdAddChar_sum_mul`: `∑_a e(∑_ℓ a_ℓ t_ℓ) = d^m` if `t = 0`, else `0`.
 * `QuantumLoops.Tools.copiesAct_tpow`: the central action on `x^{⊗k}`.
-* `QuantumLoops.Tools.classProj_eq_sum`: the class projection as a character average.
+* `QuantumLoops.Tools.classProj_eq_sum`: the class projection as an average over
+  the center, weighted by a character.
 * `QuantumLoops.Tools.classProj_mem_unambSpace`: class projections preserve `W⁽ᵏ⁾`.
 * `QuantumLoops.Tools.tpow_revState_apply`: reversing link `i` multiplies coordinate `ι` of
   `ψ₀(g)^{⊗k}` by `(-1)^{n_i}`.
@@ -68,7 +71,7 @@ theorem sum_linkCount (ι : Fin k → Idx m d) : ∑ l, linkCount ι l = k := by
   simp
 
 /-- The key `κ_ℓ = n_ℓ - n_{ℓ-1}` in `ZMod d` of a link-count vector `n` (indices cyclic). The
-character `χ_n` of the centre is `a ↦ e(∑_ℓ a_ℓ κ_ℓ)`. -/
+character `χ_n` of the center is `a ↦ e(∑_ℓ a_ℓ κ_ℓ)`. -/
 def linkKey (d : ℕ) (n : Fin m → ℕ) : Fin m → ZMod d :=
   fun l => (n l : ZMod d) - n ((finRotate m).symm l)
 
@@ -102,7 +105,7 @@ theorem eq_of_finRotate_invariant {α : Type*} {f : Fin m → α}
         rw [← ih (by omega), ← hf ⟨j, by omega⟩, finRotate_of_lt hjn]
     rw [key l.1 l.2, key l'.1 l'.2]
 
-/-- Two keys agree all entries of `w = n - n'` are congruent modulo `d`, that is, iff
+/-- Two keys agree iff all entries of `w = n - n'` are congruent modulo `d`, that is, iff
 `w_ℓ ≡ w_{ℓ'} (mod d)` for all links `ℓ, ℓ'`. -/
 theorem linkKey_eq_iff (n n' : Fin m → ℕ) :
     linkKey d n = linkKey d n' ↔
@@ -135,11 +138,11 @@ theorem linkKey_eq_iff (n n' : Fin m → ℕ) :
 def classProj (κ : Fin m → ZMod d) (v : Copies m d k) : Copies m d k :=
   WithLp.toLp 2 fun ι => if linkKey d (linkCount ι) = κ then v ι else 0
 
-/-- The span of the reference states `ψ₀(g)^{⊗k}`. -/
+/-- The span of the tensor powers `ψ₀(g)^{⊗k}` of the reference states. -/
 abbrev refSpan (m d k : ℕ) : Submodule ℂ (Copies m d k) :=
   Submodule.span ℂ (Set.range fun g : Frames m d => tpow k (refState g))
 
-/-! ## Reversed loops -/
+/-! ## Reversed states -/
 
 /-- Reversing link `i` multiplies coordinate `ι` of `ψ₀(g)^{⊗k}` by `(-1)^{n_i}`, where `n` is
 the link-count vector of `ι`. -/
@@ -217,7 +220,7 @@ theorem link_centralFrame_mul (a : Fin m → ZMod d) (g : Frames m d) (l : Fin m
   rw [linkPhase, sub_eq_add_neg, AddChar.map_add_eq_mul, ← star_stdAddChar]
   simp only [smul_mul_assoc, one_mul, mul_smul_comm, star_smul, smul_smul, mul_comm]
 
-/-- The centre preserves the reference states: `ψ₀(ζ g) = ζ · ψ₀(g)`. -/
+/-- The center preserves the set of reference states: `ψ₀(ζ g) = ζ · ψ₀(g)`. -/
 theorem centralAct_refState (a : Fin m → ZMod d) (g : Frames m d) :
     centralAct a (refState g) = refState (centralFrame a * g) := by
   ext p
@@ -275,7 +278,7 @@ theorem inner_copiesAct (a : Fin m → ZMod d) (u v : Copies m d k) :
 
 /-! ## Class projections -/
 
-/-- The class projection is the character average
+/-- The class projection is the average over the center, weighted by a character,
 `d^{-m} ∑_a e(-∑_ℓ a_ℓ κ_ℓ) (a · v)`. -/
 theorem classProj_eq_sum (κ : Fin m → ZMod d) (v : Copies m d k) :
     classProj κ v = ((d : ℂ) ^ m)⁻¹ •
@@ -299,14 +302,14 @@ theorem classProj_eq_sum (κ : Fin m → ZMod d) (v : Copies m d k) :
     simp [h1, hd]
   · simp [h1, sub_eq_zero]
 
-/-- A class projection preserves every subspace stable under the centre. -/
+/-- A class projection preserves every subspace stable under the center. -/
 theorem classProj_mem_of_stable (S : Submodule ℂ (Copies m d k))
     (hS : ∀ a : Fin m → ZMod d, ∀ v ∈ S, copiesAct a v ∈ S) (κ : Fin m → ZMod d)
     {v : Copies m d k} (hv : v ∈ S) : classProj κ v ∈ S := by
   rw [classProj_eq_sum]
   exact S.smul_mem _ (S.sum_mem fun a _ => S.smul_mem _ (hS a v hv))
 
-/-- The centre preserves `Symᵏ H`. -/
+/-- The center preserves `Symᵏ H`. -/
 theorem copiesAct_mem_symSub (a : Fin m → ZMod d) {v : Copies m d k}
     (hv : v ∈ symSub m d k) : copiesAct a v ∈ symSub m d k := by
   refine (Submodule.span_le.mpr ?_ : symSub m d k ≤ (symSub m d k).comap (copiesAct a)) hv
@@ -314,7 +317,7 @@ theorem copiesAct_mem_symSub (a : Fin m → ZMod d) {v : Copies m d k}
   rw [SetLike.mem_coe, Submodule.mem_comap, copiesAct_tpow]
   exact Submodule.subset_span ⟨_, rfl⟩
 
-/-- The centre preserves the span of the reference states. -/
+/-- The center preserves the span of the tensor powers of the reference states. -/
 theorem copiesAct_mem_refSpan (a : Fin m → ZMod d) {v : Copies m d k}
     (hv : v ∈ refSpan m d k) : copiesAct a v ∈ refSpan m d k := by
   refine (Submodule.span_le.mpr ?_ : refSpan m d k ≤ (refSpan m d k).comap (copiesAct a)) hv
@@ -322,7 +325,7 @@ theorem copiesAct_mem_refSpan (a : Fin m → ZMod d) {v : Copies m d k}
   rw [SetLike.mem_coe, Submodule.mem_comap, copiesAct_tpow, centralAct_refState]
   exact Submodule.subset_span ⟨_, rfl⟩
 
-/-- The centre preserves the orthogonal complement of the reference states. -/
+/-- The center preserves the orthogonal complement of the tensor powers of the reference states. -/
 theorem copiesAct_mem_refPerp (a : Fin m → ZMod d) {v : Copies m d k}
     (hv : v ∈ (refSpan m d k)ᗮ) : copiesAct a v ∈ (refSpan m d k)ᗮ := by
   rw [Submodule.mem_orthogonal] at hv ⊢
@@ -335,7 +338,8 @@ theorem classProj_mem_symSub (κ : Fin m → ZMod d) {v : Copies m d k}
     (hv : v ∈ symSub m d k) : classProj κ v ∈ symSub m d k :=
   classProj_mem_of_stable _ (fun a _ hw => copiesAct_mem_symSub a hw) κ hv
 
-/-- Class projections preserve the orthogonal complement of the reference states. -/
+/-- Class projections preserve the orthogonal complement of the tensor powers of the reference
+states. -/
 theorem classProj_mem_refPerp (κ : Fin m → ZMod d) {v : Copies m d k}
     (hv : v ∈ (refSpan m d k)ᗮ) : classProj κ v ∈ (refSpan m d k)ᗮ :=
   classProj_mem_of_stable _ (fun a _ hw => copiesAct_mem_refPerp a hw) κ hv

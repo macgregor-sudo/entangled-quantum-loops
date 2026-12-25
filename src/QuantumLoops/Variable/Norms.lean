@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Variable.Complexification
 
-/-! The quadratic norm and the Frobenius norm of the complex extensions. -/
+/-! The octonion norm `ν` and the Frobenius norm of the complex extensions. -/
 
 @[expose] public section
 noncomputable section
@@ -47,7 +47,7 @@ private theorem sum_sq_im (a : Coords) :
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun k _ => by simp [pow_two, Complex.mul_im, coordRe, coordIm]; ring
 
-/-- A real octonion isometry preserves the complex quadratic norm after extension. -/
+/-- A real octonion isometry preserves the octonion norm `ν` after complex linear extension. -/
 theorem extendOct_octCNorm (f : Octonion ≃ₗ[ℝ] Octonion)
     (hf : ∀ u, octNormSq (f u) = octNormSq u) (u : OctC) :
     octCNorm (extendOct f u) = octCNorm u := by
@@ -67,7 +67,7 @@ private theorem sum_norm_sq_coords (a : Coords) :
   simp_rw [Complex.sq_norm, Complex.normSq_apply, ← pow_two, Finset.sum_add_distrib]
   rfl
 
-/-- A real octonion isometry extends to a Frobenius isometry on complex octonions. -/
+/-- A real octonion isometry extends to a Frobenius isometry on complexified octonions. -/
 theorem extendOct_octFrobSq (f : Octonion ≃ₗ[ℝ] Octonion)
     (hf : ∀ u, octNormSq (f u) = octNormSq u) (u : OctC) :
     octFrobSq (extendOct f u) = octFrobSq u := by

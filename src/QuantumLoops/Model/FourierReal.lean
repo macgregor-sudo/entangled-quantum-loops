@@ -5,7 +5,7 @@ public import QuantumLoops.Cubic.Expansion
 public import QuantumLoops.Isotopy.Product
 public import QuantumLoops.Measure.Yokota
 
-/-! # Fourier coordinates for the real Albert algebra -/
+/-! # Mode coordinates (Fourier modes) for the real Albert algebra -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ open QuantumLoops.Waves QuantumLoops.Isotopy
 
 namespace QuantumLoops.Model
 
-/-- The Fourier coordinates of the Hermitian octonionic matrix in `thm:determinant`.
+/-- The mode coordinates of the Hermitian octonionic matrix in `thm:determinant`.
 The upper entries are ordered as positions 01, 02, 12. On the real form the scalars
 `alpha x s` are real, so taking real parts in this formula leaves them unchanged. -/
 def thetaReal (x : Space 3 3) : Hermitian3 :=
@@ -60,7 +60,7 @@ private theorem trace_product_real (A B : Mat3) (hA : A.IsHermitian) (hB : B.IsH
   apply ofReal_re_of_star_eq
   rw [← Matrix.trace_conjTranspose, Matrix.conjTranspose_mul, hA.eq, hB.eq, Matrix.trace_mul_comm]
 
-/-- The Albert determinant of the prescribed Fourier coordinates is the triangle cubic. -/
+/-- The Albert determinant of the prescribed mode coordinates is the cubic `N`. -/
 theorem thetaReal_det {x : Space 3 3} (hx : x ∈ Jset) :
     (Measure.albertDet (thetaReal x) : ℂ) = Ncubic x := by
   have ha (s : Fin 3) : ((alpha x s).re : ℂ) = alpha x s :=
@@ -91,7 +91,7 @@ private theorem trace_jordanSq (a : Hermitian3) :
     Fin.sum_univ_three, Measure.octNormSq, Quaternion.normSq_def', pow_two]
   ring
 
-/-- The trace norm of the prescribed Fourier coordinates equals the Hilbert norm on `Jset`. -/
+/-- The trace norm of the prescribed mode coordinates equals the Hilbert norm on `Jset`. -/
 theorem thetaReal_norm {x : Space 3 3} (hx : x ∈ Jset) :
     ‖Measure.albertCoord (thetaReal x)‖ = ‖x‖ := by
   apply (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp
@@ -119,7 +119,7 @@ private theorem octConj_add (a b : Octonion) : octConj (a + b) = octConj a + oct
 private theorem octConj_smul (r : ℝ) (a : Octonion) : octConj (r • a) = r • octConj a := by
   simp [octConj]
 
-/-- The Fourier identification as a real-linear map. Its domain restriction to `Jset`
+/-- The Fourier identification as a real linear map. Its domain restriction to `Jset`
 is the real Albert identification. -/
 def thetaRealLinear : Space 3 3 →ₗ[ℝ] Hermitian3 where
   toFun := thetaReal
@@ -178,7 +178,7 @@ private theorem U_pPhase (s t : Fin 3) : U (pPhase s) t = 0 := by
   rw [U, mode_pPhase]
   split <;> simp [traceless]
 
-/-- Each closed Fourier triangle is the corresponding diagonal matrix unit. -/
+/-- Each reference state `p_s` (`pPhase`) is sent to the corresponding diagonal matrix unit. -/
 theorem thetaReal_pPhase (s : Fin 3) :
     thetaReal (pPhase s) = (fun t => if t = s then 1 else 0, fun _ => 0) := by
   apply Prod.ext
@@ -192,7 +192,7 @@ theorem thetaReal_pPhase (s : Fin 3) :
     funext t
     fin_cases t <;> simp [thetaReal, U_pPhase, houtput, hright, hleft, octConj]
 
-/-- The triangle Jordan unit is sent to the Albert identity. -/
+/-- The identity element `𝟏` is sent to the identity matrix. -/
 theorem thetaReal_one : thetaReal one = hermitianOne := by
   have h : one = ∑ s, pPhase s := by
     have he : e0 = sqrt3⁻¹ • one := rfl
@@ -208,7 +208,7 @@ theorem thetaReal_one : thetaReal one = hermitianOne := by
     change (∑ _ : Fin 3, (0 : Fin 3 → Octonion)) = 0
     simp
 
-/-- The single-link maximum, multiplied by `√3`, is sent to the Albert identity. -/
+/-- The unit maximizer `e₀`, multiplied by `√3`, is sent to the identity matrix. -/
 theorem thetaReal_sqrt3_e0 : thetaReal (sqrt3 • e0) = hermitianOne := by
   change thetaReal (sqrt3 • sqrt3⁻¹ • one) = hermitianOne
   rw [smul_smul, mul_inv_cancel₀ sqrt3_ne_zero, one_smul, thetaReal_one]

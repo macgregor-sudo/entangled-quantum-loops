@@ -9,9 +9,9 @@ public import QuantumLoops.Count.Diamond
 A network has `n` sites joined by `L` directed links,
 each between two distinct sites, any two sites joined by at most one link in total (`Network`).
 A link from site `s` to site `t` carries the block `U_s U_t†` of the frames `g = (U_s)`, and the
-reference state `ψ₀(g)` has these blocks, normalized by `1/√(L d)` as for the loop
-(`Network.refState`); reversing link `i` changes the sign of block `i` (`Network.revState`).
-Tests, unambiguous tests, the power and the best power `p*` are defined as for the loop, with the
+reference state `ψ₀(g)` has these blocks, normalized by `1/√(L d)` (`Network.refState`); for the
+loop it is `refState g`. Reversing link `i` changes the sign of block `i` (`Network.revState`).
+Tests, unambiguous tests, the power and the optimal power `p*` are defined as for the loop, with the
 network's reference and reversed states (`Network.IsUnambiguous`, `Network.power`,
 `Network.pStar`, `Network.unambSpace`).
 
@@ -20,13 +20,13 @@ to depend on the reversed link:
 
 * `Network.isUnambiguous_iff_le`: a test is unambiguous iff `E ≤ Π_W⁽ᵏ⁾`;
 * `Network.isUnambiguous_unambProj`, `Network.detectionProbability_unambProj_revState`:
-  `Π_W⁽ᵏ⁾` is unambiguous, and its detection probability on `ψᵢ(g)` does not depend on `g`;
+  `Π_W⁽ᵏ⁾` is unambiguous, and its detection probability on `N.revState i g` does not depend on `g`;
 * `Network.power_unambProj`, `Network.pStar_eq`: `Π_W⁽ᵏ⁾` attains
-  `p* = minᵢ ‖Π_W⁽ᵏ⁾ ψᵢ(1)^{⊗k}‖²`; `Network.pStar_pos_iff_form`: `p* > 0` iff for each link `i` some
-  form of degree `k` vanishes on the reference states and not at `ψᵢ(1)`.
+  `p* = minᵢ ‖Π_W⁽ᵏ⁾ (N.revState i 1)^{⊗k}‖²`; `Network.pStar_pos_iff_form`: `p* > 0` iff for each
+  link `i` some form of degree `k` vanishes on the reference states and not at `N.revState i 1`.
 
 Instances. The loop of `m ≥ 3` sites, link `ℓ` from site `ℓ` to site `ℓ + 1`, is a network
-(`loopNetwork`) whose reference states, reversed loops, unambiguous tests, power, `W⁽ᵏ⁾` and `p*`
+(`loopNetwork`) whose reference states, reversed states, unambiguous tests, power, `W⁽ᵏ⁾` and `p*`
 are those of `EntangledLoops.Definitions` (`loopNetwork_refState`, ..., `loopNetwork_pStar`).
 The diamond of `QuantumLoops.Count.Diamond` is a network (`diamondNetwork`) with the same reference
 and reversed states, unambiguous tests and power (`diamondNetwork_refState`, ...,
@@ -149,7 +149,7 @@ theorem isUnambiguous_iff_le (E : Op L d k) (hE : IsTest E) :
 
 /-! ## The frame action on a network -/
 
-/-- The action of frames `g = (U_s)` on the state space of a network:
+/-- The action of frames `g = (U_s)` on the Hilbert space of a network:
 `(g·x)_ℓ = U_{src ℓ} x_ℓ U_{tgt ℓ}†`, a unitary operator. -/
 protected def frameAction (g : Frames n d) : Space L d ≃ₗᵢ[ℂ] Space L d where
   toFun x := ofBlocks fun l =>
@@ -225,7 +225,7 @@ theorem frameAction_refState (g h : Frames n d) :
   apply Core.ext_block; intro l
   simp [block_frameAction, linkBlock, Matrix.mul_assoc, star_mul]
 
-/-- `g·ψᵢ(h) = ψᵢ(gh)`. -/
+/-- `g·(N.revState i h) = N.revState i (gh)`. -/
 theorem frameAction_revState (g h : Frames n d) (i : Fin L) :
     N.frameAction g (N.revState i h) = N.revState i (g * h) := by
   unfold Network.revState
@@ -265,11 +265,11 @@ theorem copiesAction_mem_unambSpace (g : Frames n d) {v : Copies L d k}
 theorem isUnambiguous_unambProj : N.IsUnambiguous (N.unambSpace d k).starProjection :=
   (N.isUnambiguous_iff_le _ (isTest_starProjection N.unambSpace_le_symSub)).mpr le_rfl
 
-/-- The detection probability of `Π_W⁽ᵏ⁾` on `ψᵢ(g)` depends only on the reversed link `i`. -/
+/-- The detection probability of `Π_W⁽ᵏ⁾` on `N.revState i g` depends only on `i`. -/
 theorem detectionProbability_unambProj_revState (g : Frames n d) (i : Fin L) :
     detectionProbability (N.unambSpace d k).starProjection (N.revState i g) =
       detectionProbability (N.unambSpace d k).starProjection (N.revState i 1) := by
-  -- `ψᵢ(g)^{⊗k} = g^{⊗k} ψᵢ(1)^{⊗k}`, and `g^{⊗k}` is unitary and commutes with `Π_W⁽ᵏ⁾`.
+  -- `g^{⊗k}` takes the tensor power at `1` to that at `g`, is unitary and commutes with `Π_W⁽ᵏ⁾`.
   have hU := N.copiesAction_mem_unitary (k := k) g
   have hcomm := QuantumLoops.Tools.comp_starProjection_comm_of_mapsTo (N.unambSpace d k) hU
     fun _ hv => N.copiesAction_mem_unambSpace g hv
@@ -314,7 +314,7 @@ theorem power_unambProj : N.power (N.unambSpace d k).starProjection = N.pStar d 
   have : Nonempty {E : Op L d k // N.IsUnambiguous E} := ⟨⟨_, N.isUnambiguous_unambProj⟩⟩
   exact ciSup_le fun E => N.power_le_power_unambProj E.2
 
-/-- The network version of `lem:tests` (b): `p*⁽ᵏ⁾ = minᵢ ‖Π_W⁽ᵏ⁾ ψᵢ(1)^{⊗k}‖²`. -/
+/-- The network version of `lem:tests` (b): `p*⁽ᵏ⁾ = minᵢ ‖Π_W⁽ᵏ⁾ (N.revState i 1)^{⊗k}‖²`. -/
 theorem pStar_eq :
     N.pStar d k = ⨅ i : Fin L, ‖(N.unambSpace d k).starProjection (tpow k (N.revState i 1))‖ ^ 2 := by
   rw [← power_unambProj, Network.power]
@@ -345,7 +345,7 @@ private theorem norm_starProjection_sq_pos_iff (K : Submodule ℂ (Copies L d k)
     exact hne (hker v hv)
 
 /-- Positive power on a network requires, for each link `i`, a form of degree `k` that vanishes
-on the reference states and not at `ψᵢ(1)`; and this suffices. (A network with no link has
+on the reference states and not at `N.revState i 1`; and this suffices. (A network with no link has
 `p* = 0`, so `0 < L` is assumed.) -/
 theorem pStar_pos_iff_form (hL : 0 < L) :
     0 < N.pStar d k ↔ ∀ i : Fin L,
@@ -393,7 +393,7 @@ variable {m d k : ℕ} (hm : 3 ≤ m)
 theorem loopNetwork_refState (g : Frames m d) : (loopNetwork m hm).refState g = refState g :=
   rfl
 
-/-- The reversed states of the loop network are the reversed loops. -/
+/-- The reversed states of the loop network are those of the loop. -/
 theorem loopNetwork_revState (i : Fin m) (g : Frames m d) :
     (loopNetwork m hm).revState i g = revState i g :=
   rfl

@@ -5,7 +5,8 @@ public import QuantumLoops.Variable.Theta
 public import QuantumLoops.Variable.Transport
 public import QuantumLoops.Triality.Isotope
 
-/-! The particular Fourier maps for any Hermitian mode and any octonion isotope isomorphism. -/
+/-! The Fourier maps for every admissible `h` and `ψ`: `h` traceless Hermitian with `ν(h) = 1`, and
+`ψ` an isomorphism of the isotope, the product made unital by means of `h`, onto the octonions. -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +22,8 @@ variable (h : realTraceZero) (hh : modeNormSq h = 1)
   (ψ : realTraceZero ≃ₗ[ℝ] Octonion)
   (hψ : ∀ A B, ψ (hProduct h hh A B) = octMul (ψ A) (ψ B))
 
-/-- The relative triple taking the fixed Fourier identification to the one chosen by `h` and `ψ`. -/
+/-- The isometric triple taking the fixed Fourier identification to the one chosen by `h` and
+`ψ`. -/
 def isotopeTriple : IsometricTriple :=
   Classical.choose (exists_triality_of_isotope_equiv h hh ψ hψ)
 
@@ -31,7 +33,7 @@ theorem isotopeTriple_factors :
     (∀ C, (isotopeTriple h hh ψ hψ).C (output C.1) = ψ C) :=
   Classical.choose_spec (exists_triality_of_isotope_equiv h hh ψ hψ)
 
-/-- A Fourier wave with its real trace-zero structure. -/
+/-- The traceless part `U_s` of mode `s`, when Hermitian, as a real traceless mode. -/
 def hermitianWave (x : Space 3 3) (s : Fin 3) (hx : (U x s).IsHermitian) : realTraceZero :=
   ⟨U x s, trace_traceless _, hx⟩
 
@@ -56,7 +58,7 @@ theorem isotope_spinorV (x : Tp) (hx : (U x 2).IsHermitian) :
   exact congrArg octEmbedding ((isotopeTriple_factors h hh ψ hψ).2.1 (hermitianWave x 2 hx))
 
 /-- In the coordinates chosen by any admissible `h` and `ψ`, the triangle compression is the
-square test scaled by four fifths, with the two prescribed eigenspace dimensions. -/
+square test `Π₁₀` scaled by four fifths, with the two prescribed eigenspace dimensions. -/
 theorem isotope_compression :
     let T := isotopeTriple h hh ψ hψ
     (∀ x : Tp, rDet x = 4 / 5 * detectionProbability Pi10 (tangentToSquare T x)) ∧

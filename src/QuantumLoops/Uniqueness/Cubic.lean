@@ -5,7 +5,7 @@ public import QuantumLoops.Uniqueness.Coefficients
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
-/-! The cubic determined by the triangle's route differences. -/
+/-! The cubic determined by the triangle's product differences. -/
 
 @[expose] public section
 noncomputable section
@@ -19,7 +19,7 @@ namespace QuantumLoops.Uniqueness
 
 abbrev Poly := MvPolynomial Index ℂ
 
-/-- The coordinate polynomial for one signed route difference. The sign is opposite
+/-- The coordinate polynomial for one entry of the product differences. The sign is opposite
 to the paper's Ω, which leaves its span unchanged. -/
 def qPolynomial (p : Index) : Poly :=
   ∑ a, ∑ b, C (qPolar (e a) (e b) p) * X a * X b
@@ -124,7 +124,7 @@ private theorem hasDerivAt_eval (P : Poly) (x y : Space 3 3) :
       congr 1
       exact Finset.sum_congr rfl (fun i _ => by ring)
 
-/-- The normalized determinant supplies a nonzero witness for the hypothesis of
+/-- The cubic `N` supplies a nonzero witness for the hypothesis of
 `cubic_unique`. -/
 theorem pderiv_ncubicPolynomial (i : Index) :
     pderiv i ncubicPolynomial = qPolynomial (transposeIndex i) := by
@@ -176,8 +176,8 @@ private theorem eval_scale_cubic (K : Poly) (hK : K.IsHomogeneous 3) (c : Index 
   linear_combination -h / 3
 
 /-- Proposition `prop:A3:cubic`. A homogeneous cubic whose first partial derivatives are
-constant linear combinations of the entries of the route differences is its value at the
-block unit times the normalized triangle determinant. -/
+constant linear combinations of the entries of the product differences is its value at the
+identity element `(I, 0, 0)` times the cubic `N`. -/
 theorem cubic_unique (K : Poly) (hK : K.IsHomogeneous 3)
     (hgrad : ∀ i, ∃ c : Index → ℂ, pderiv i K = ∑ p, C (c p) * qPolynomial p) :
     K = C (eval one K) * ncubicPolynomial := by

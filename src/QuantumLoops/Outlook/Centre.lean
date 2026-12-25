@@ -5,21 +5,21 @@ public import QuantumLoops.Outlook.Holonomy
 public import QuantumLoops.Measure.Null
 
 /-!
-# Central holonomy on the triangle (the central holonomy example)
+# Central holonomy on the triangle
 
 Let `ω` be a primitive cube root of unity. A triangle configuration `V ∈ SU(3)³` whose holonomy
 `V₀V₁V₂` is the central element `ωI` has Wilson value `𝒲 = Re tr(ωI)/3 = Re ω = −1/2`. By
 `prop:wilson` (`QuantumLoops.Outlook.detectionProbability_Pi27_loopState`), `Π₂₇`
-detects the loop state `x = (V₀, V₁, V₂)/3` with probability `(4/45)(3/2) = 2/15`, the maximum of
+detects the state `x = (V₀, V₁, V₂)/3` with probability `(4/45)(3/2) = 2/15`, the maximum of
 `r` on unit vectors (`QuantumLoops.Measure.Null.rDet_le`). So `x` is a unit maximizer of `r`, and
-by the zero and maximum classification (`QuantumLoops.Measure.Null.rDet_eq_iff_orbit_e0`) it lies in the orbit of
+by `thm:plane` (c) (`QuantumLoops.Measure.Null.rDet_eq_iff_orbit_e0`) it lies in the orbit of
 `e₀` under the phases and compact `E₆`. Both central elements `ωI` and `ω²I` are covered, since
 `ω²` is also a primitive cube root of unity. The configuration `(ωI, I, I)` is an example.
 
 ## Main results
 
 * `QuantumLoops.Outlook.re_eq_of_isPrimitiveRoot_three`: `Re ω = −1/2`.
-* `QuantumLoops.Outlook.central_holonomy` (the central holonomy example).
+* `QuantumLoops.Outlook.central_holonomy`: such a state is a unit maximizer of `r`.
 * `QuantumLoops.Outlook.centreConfig`, `QuantumLoops.Outlook.central_holonomy_example`: the
   configuration `(ωI, I, I)`.
 -/
@@ -51,11 +51,11 @@ theorem re_eq_of_isPrimitiveRoot_three {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
     nlinarith [sq_nonneg (ω.re + 1 / 2)]
   · linarith
 
-/-- The central holonomy example. Let `ω` be a primitive cube root of unity and `V ∈ SU(3)³` a triangle
-configuration with central holonomy `V₀V₁V₂ = ωI`. Then `𝒲 = −1/2`, `Π₂₇` detects the loop state
+/-- Let `ω` be a primitive cube root of unity and `V ∈ SU(3)³` a triangle
+configuration with central holonomy `V₀V₁V₂ = ωI`. Then `𝒲 = −1/2`, `Π₂₇` detects the state
 `x = (V₀, V₁, V₂)/3` with probability `2/15`, and `x` is a unit maximizer of `r`: `‖x‖ = 1`,
 `r(x) = 2/15`, the maximum of `r` on unit vectors, and `x` lies in the orbit of `e₀` under the
-phases and compact `E₆` (the zero and maximum classification). -/
+phases and compact `E₆` (`thm:plane` (c)). -/
 theorem central_holonomy {ω : ℂ} (hω : IsPrimitiveRoot ω 3)
     (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ)
     (hV : (List.ofFn fun l => (V l : Matrix (Fin 3) (Fin 3) ℂ)).prod = ω • 1) :
@@ -90,8 +90,8 @@ def centralSU {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : Matrix.specialUnitaryGro
 def centreConfig {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ :=
   ![centralSU hω, 1, 1]
 
-/-- The central holonomy example, the example: the configuration `(ωI, I, I)` has holonomy `ωI`, so its
-loop state `(ωI, I, I)/3` has `𝒲 = −1/2`, detection probability `2/15` under `Π₂₇`, and is a unit
+/-- An example of `central_holonomy`: the configuration `(ωI, I, I)` has holonomy `ωI`, so its
+state `(ωI, I, I)/3` has `𝒲 = −1/2`, detection probability `2/15` under `Π₂₇`, and is a unit
 maximizer of `r`. -/
 theorem central_holonomy_example {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
     wilson (centreConfig hω) = -1 / 2 ∧

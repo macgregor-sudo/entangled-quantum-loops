@@ -4,7 +4,7 @@ module
 public import QuantumLoops.SquareClosure.SpinorKernel
 public import Mathlib.Topology.Algebra.Group.Matrix
 
-/-! Curves approaching null spinors with invertible first matrix components. -/
+/-! Curves approaching null complexified octonions with invertible first matrix components. -/
 
 @[expose] public section
 noncomputable section

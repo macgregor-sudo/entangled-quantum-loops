@@ -9,7 +9,8 @@ public import QuantumLoops.Model.Fourier
 public import QuantumLoops.Model.Primitive
 public import QuantumLoops.Maximum.Reconstruction
 
-/-! # The component reflection and whole-link reversal have different equality sets -/
+/-! # The reflection along `e₀` and the reversal of a link: the states attaining the bounds
+differ -/
 
 @[expose] public section
 noncomputable section
@@ -21,11 +22,12 @@ open QuantumLoops.Waves
 
 namespace QuantumLoops.Recovery
 
-/-- The component reflection used in `thm:reflection`. -/
+/-- The reflection along `a`, for a unit vector `a` the reflection in the hyperplane orthogonal to
+`a`, used in `thm:reflection`. -/
 def reflectComponent (a c : Space 3 3) : Space 3 3 := c - (2 * ⟪a, c⟫_ℂ) • a
 
 /-- A ray of the compact Cayley plane of a unit maximizer has a representative
-which is a trace-one idempotent in that maximizer's real Albert algebra. -/
+which is an idempotent of trace one in that maximizer's real Albert algebra. -/
 def cayleyRayAt (a c : Space 3 3) : Prop :=
   ∃ (ζ : ℂ) (p : Space 3 3), ‖ζ‖ = 1 ∧ c = ζ • p ∧
     tauE a p = p ∧ jmulE a p p = p ∧ trE a p = 1
@@ -71,7 +73,7 @@ theorem triangle_reflection {a c : Space 3 3}
     obtain ⟨-, ht⟩ := (Measure.idempotent_iff_coherent_e ha hr p).mp hp
     rw [inner_smul_right, norm_mul, hζ, one_mul, ht, Measure.norm_sqrt3_inv_sq]
 
-/-- At the standard maximizer, the Fourier image of a real representative is
+/-- At the unit maximizer `e₀`, the Fourier image of a real representative is
 a primitive idempotent exactly when its ray belongs to the compact Cayley plane. -/
 theorem cayleyRayAt_e0_iff_fourier_primitive (c : Space 3 3) :
     cayleyRayAt e0 c ↔
@@ -163,8 +165,8 @@ theorem triangle_reflection_primitive {a c : Space 3 3}
   · rintro ⟨ξ, g, hξ, hg, rfl, h⟩
     exact (cayleyRayAt_phase_iff_fourier_primitive hξ hg c).mpr h
 
-/-- The single rank-one first link attains equality under the component reflection
-and has zero probability after negating the whole link. -/
+/-- The state `E11`, whose only block is a rank-one first link, attains equality under the
+reflection along `e₀` and has zero probability after reversal of that link. -/
 theorem E11_two_operations :
     IsCoherent E11 ∧ cayleyRayAt e0 E11 ∧
       rDet (reflectComponent e0 E11) = 16 / 135 ∧ rDet (reverseFirst E11) = 0 := by
@@ -225,7 +227,7 @@ theorem D_trace : (D : Link).trace = 0 := by
     Matrix.head_cons, Matrix.tail_cons]
   linear_combination omega_sq_add_omega_add_one
 
-/-- The normalized closed triangle `(D,D†,I)/3`. -/
+/-- The reference state `(D,D†,I)/3`. -/
 def Dtriangle : Space 3 3 := closedTriangle D D⁻¹
 
 theorem Dtriangle_blocks :
@@ -234,7 +236,8 @@ theorem Dtriangle_blocks :
   simp only [Dtriangle, closedTriangle, h, Matrix.conjTranspose_one]
   rfl
 
-/-- The component reflection fixes the zero `(D,D†,I)/3`. Its whole-link reversal attains the bound. -/
+/-- The reflection along `e₀` fixes the zero `(D,D†,I)/3`. The reversal of its first link attains
+the bound. -/
 theorem Dtriangle_two_operations :
     IsCoherent Dtriangle ∧ ⟪e0, Dtriangle⟫_ℂ = 0 ∧
       reflectComponent e0 Dtriangle = Dtriangle ∧

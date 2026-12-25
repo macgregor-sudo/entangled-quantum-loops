@@ -3,7 +3,8 @@ module
 
 public import QuantumLoops.SquareClosure.Perturb
 
-/-! Density of the rescaled closed special-linear square loops in the ten-form zero set. -/
+/-! Density of the rescaled special linear loops of the square in the common zero set of the ten
+forms. -/
 
 @[expose] public section
 noncomputable section

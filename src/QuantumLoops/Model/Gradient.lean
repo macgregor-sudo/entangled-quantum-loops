@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Model.Fourier
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 
-/-! # The differential of the triangle cubic and the Albert adjoint -/
+/-! # The differential of the cubic `N` and the sharp map -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ open Challenge.EntangledLoops
 
 namespace QuantumLoops.Model
 
-/-- The continuous complex-linear differential of `Ncubic`. The Riesz vector for the
-Hilbert inner product is the conjugate of the adjoint. -/
+/-- The continuous complex linear differential of `Ncubic`. The Riesz vector for the
+Hilbert inner product is `τ(x^#)`, with `x^#` the sharp map. -/
 def cubicDifferential (x : Space 3 3) : Space 3 3 →L[ℂ] ℂ :=
   innerSL ℂ (tauMap (sharpMap x))
 
@@ -44,7 +44,7 @@ theorem hasFDerivAt_Ncubic (x : Space 3 3) : HasFDerivAt Ncubic (cubicDifferenti
   rw [← he]
   exact hd.hasFDerivAt
 
-/-- The differentiated cubic has the sign convention of ( -Omega ) in the paper. -/
+/-- The differentiated cubic has the sign convention of `−Ω` in the paper. -/
 theorem fderiv_Ncubic_routes (x h : Space 3 3) :
     fderiv ℂ Ncubic x h = - ∑ j : Fin 3, (block (-qMap x) j * block h j).trace := by
   rw [(hasFDerivAt_Ncubic x).fderiv, cubicDifferential_apply, Triangle.bPair]
@@ -64,11 +64,12 @@ theorem rDet_eq_zero_iff_fderiv (x : Space 3 3) : rDet x = 0 ↔ fderiv ℂ Ncub
   rw [rDet_fderiv]
   simp
 
-/-- Multiplication by a complex scalar in the model (H_3(mathbb O) oplus iH_3(mathbb O)). -/
+/-- Multiplication by a complex scalar in the model `H₃(𝕆) ⊕ i H₃(𝕆)`. -/
 def albertComplexSmul (c : ℂ) (z : Measure.AlbertC) : Measure.AlbertC :=
   c.re • z + c.im • Measure.complexAlbertI z
 
-/-- The adjoint defined by the degree-two coefficients of the cubic Jordan algebra. -/
+/-- The sharp map (Jordan adjugate), defined by the degree-two coefficients of the cubic Jordan
+algebra. -/
 def albertAdjoint (z : Measure.AlbertC) : Measure.AlbertC :=
   let z₂ := Measure.complexAlbertMul z z
   let tr := Measure.complexAlbertTrace z
@@ -96,7 +97,8 @@ theorem thetaComplex_sharp (x : Space 3 3) :
     thetaComplex_smul, thetaComplex_smul, thetaComplex_one, albertAdjoint, albertComplexSmul,
     albertComplexSmul, thetaComplex_trace, ← thetaComplex_jmul, thetaComplex_trace]
 
-/-- In the Fourier model, the derivative is the bilinear trace pairing with the adjoint. -/
+/-- In the Fourier model, the derivative is the bilinear trace form with the sharp map in the first
+argument. -/
 theorem fderiv_Ncubic_albert_trace (x h : Space 3 3) :
     fderiv ℂ Ncubic x h =
       Measure.complexAlbertTrace
@@ -116,7 +118,7 @@ theorem rDet_eq_zero_iff_albertAdjoint (x : Space 3 3) :
     Measure.sharpMap_eq_zero_iff, Triangle.rDet_eq]
   simp
 
-/-- The scalars in compact `E₆) among the scalar transformations of the state space. -/
+/-- The scalars in compact `E₆` among the scalar transformations of the Hilbert space. -/
 theorem scalar_preserves_Ncubic_iff (c : ℂ) :
     (∀ x : Space 3 3, Ncubic (c • x) = Ncubic x) ↔ c ^ 3 = 1 := by
   constructor

@@ -72,7 +72,8 @@ theorem spinEnergy_le (z : SpinSpace) (hz : ‖z‖ = 1) : spinEnergy z ≤ 2 :=
     nlinarith [Real.sqrt_nonneg (spinEnergy z / 2)]
   · linarith
 
-/-- The rank-ten square test is bounded by one eighth on every unit square state. -/
+/-- The detection probability of the square test `Π₁₀` is at most one eighth on every unit
+vector. -/
 theorem square_detectionProbability_le (a : Space 4 2) (ha : ‖a‖ = 1) :
     detectionProbability Pi10 a ≤ 1 / 8 := by
   have h := spinEnergy_le (spinCoordinates a) (by simpa using ha)

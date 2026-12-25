@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.SquareClosure.Invertible
 
-/-! Kernels of left multiplication by nonzero null complex octonions. -/
+/-! Kernels of left multiplication by nonzero null complexified octonions. -/
 
 @[expose] public section
 noncomputable section

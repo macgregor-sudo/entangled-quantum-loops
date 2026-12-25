@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Triality.Algebra
 public import QuantumLoops.Variable.Triple
 
-/-! Constructive double-unit transitivity of the octonionic related triples. -/
+/-! Constructive double-unit transitivity of the isometric triples of the octonions. -/
 
 @[expose] public section
 noncomputable section
@@ -35,7 +35,8 @@ private def middleTriple (a : Octonion) (ha : octNormSq a = 1) : IsometricTriple
     rw [hR, hL]
   exact ⟨normEquiv _ hL, normEquiv _ hR, normEquiv _ hC, hL, hR, hC, moufang_middle a⟩
 
-/-- This related triple fixes the unit in the first slot and multiplies the second slot by q̄. -/
+/-- For purely imaginary `q` this isometric triple fixes the identity element in the first
+slot. It multiplies the second slot by q̄. -/
 private def pureTriple (q : Octonion) (hq : octNormSq q = 1) : IsometricTriple := by
   let A := -((mulRight q).comp (mulLeft q))
   let B := mulLeft (octConj q)
@@ -117,7 +118,8 @@ private theorem exists_pure_factor (z : Octonion) :
     rw [he]
     simp [hqz]
 
-/-- Real octonion related triples send any pair of unit octonions to the pair of identities. -/
+/-- Isometric triples of the real octonions send any pair of unit octonions to the pair of
+identities. -/
 theorem exists_isometricTriple_sends_units (a b : Octonion)
     (ha : octNormSq a = 1) (hb : octNormSq b = 1) :
     ∃ T : IsometricTriple, T.A a = octScalar 1 ∧ T.B b = octScalar 1 := by

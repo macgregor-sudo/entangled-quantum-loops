@@ -4,7 +4,7 @@ module
 public import QuantumLoops.Excess.Weighted
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-/-! Invertible zeros of the triangle's route differences. -/
+/-! Invertible zeros of the triangle's product differences. -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ open Challenge.EntangledLoops
 
 abbrev Mat3 := Matrix (Fin 3) (Fin 3) ℂ
 
-/-- A triple of special-linear links with product the identity. -/
+/-- A special linear loop on the triangle: links of determinant one with product the identity. -/
 def TriangleClosed (X Y Z : Mat3) : Prop :=
   X.det = 1 ∧ Y.det = 1 ∧ Z.det = 1 ∧ X * Y * Z = 1
 
@@ -48,7 +48,7 @@ private theorem scalar_one_injective : Function.Injective (fun c : ℂ => c • 
   intro a b h
   simpa using congrArg (fun M : Mat3 => M 0 0) h
 
-/-- For invertible links, vanishing of the route differences is the common determinant and
+/-- For invertible links, vanishing of the product differences is the common determinant and
     scalar product condition (prop:A3:invertible, triangle). -/
 theorem triangle_omega_eq_zero_iff {X Y Z : Mat3}
     (hX : X.det ≠ 0) (hY : Y.det ≠ 0) (hZ : Z.det ≠ 0) :
@@ -80,7 +80,7 @@ theorem triangle_omega_eq_zero_iff {X Y Z : Mat3}
     have hz := rotate_scalar_product hY hy
     exact ⟨hdx ▸ hx, hdy ▸ hy, hdz ▸ hz⟩
 
-/-- Scaling all three links by the inverse of any cube root closes the special-linear loop. -/
+/-- Scaling all three links by the inverse of any cube root gives a special linear loop. -/
 theorem triangle_closed_of_common_det {X Y Z : Mat3} {δ c : ℂ}
     (hδ : δ ≠ 0) (hc : c ^ 3 = δ) (hp : X * Y * Z = δ • (1 : Mat3))
     (hX : X.det = δ) (hY : Y.det = δ) (hZ : Z.det = δ) :
@@ -107,7 +107,7 @@ theorem triangle_closed_iff {X Y Z : Mat3} :
     refine ⟨hX, hY, ?_, Matrix.mul_nonsing_inv _ (by simp [hxy])⟩
     simp [Matrix.det_nonsing_inv, hxy]
 
-/-- Scalar multiples of closed triangles with special-linear link matrices. -/
+/-- Scalar multiples of special linear loops on the triangle. -/
 def scaledTriangleLoops : Set (Space 3 3) :=
   {v | ∃ (c : ℂ) (X Y : Mat3), X.det = 1 ∧ Y.det = 1 ∧
     v = c • ofBlocks ![X, Y, (X * Y)⁻¹]}

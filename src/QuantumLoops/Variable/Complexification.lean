@@ -99,7 +99,7 @@ theorem extendCoords_ofReal (f : RealCoords ≃ₗ[ℝ] RealCoords) (a : RealCoo
 def inRealCoords (f : Octonion ≃ₗ[ℝ] Octonion) : RealCoords ≃ₗ[ℝ] RealCoords :=
   (realCoords.symm.trans f).trans realCoords
 
-/-- The complex-linear extension on pairs of two-by-two complex matrices. -/
+/-- The complex linear extension on pairs of two-by-two complex matrices. -/
 def extendOct (f : Octonion ≃ₗ[ℝ] Octonion) : OctC ≃ₗ[ℂ] OctC :=
   (octOfEquiv.symm.trans (extendCoords (inRealCoords f))).trans octOfEquiv
 

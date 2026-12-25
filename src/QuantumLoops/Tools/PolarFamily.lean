@@ -13,7 +13,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 For `Y ∈ SL_n(ℂ)` the construction gives an entire family `F : ℂ → M_n(ℂ)` with `F 1 = Y` and `F (i t) ∈ SU(n)`
 for every real `t`, together with an entire family `G` with `F z * G z = 1` for all `z`, so that
 `G 1 = Y⁻¹` and `G (i t) = F (i t)†`. This is the one-variable deformation behind the extension
-from `SU(d)` to `SL_d(ℂ)` (extension to complex determinant-one frames).
+from `SU(d)` to `SL_d(ℂ)` in `QuantumLoops.Tools.Extend`.
 
 The construction avoids the matrix exponential and the continuous functional calculus. The
 Hermitian matrix `A = Y Y†` is positive definite; by the spectral theorem `A = W diag(μ) W†` with
@@ -29,12 +29,12 @@ factor `P = (Y Y†)^{1/2}`.)
   complex variable is differentiable on `ℂ`.
 * `QuantumLoops.Tools.PolarFamily.prod_ofFn_mul_inv_finRotate`,
   `QuantumLoops.Tools.PolarFamily.exists_eq_mul_inv_finRotate`: in any group, the links
-  `Y_ℓ Y_{ℓ+1}⁻¹` of frames multiply to `1`, and every loop with product `1` arises so.
+  `Y_ℓ Y_{ℓ+1}⁻¹` of frames multiply to `1`, and every tuple with product `1` arises so.
 * `QuantumLoops.Tools.PolarFamily.powFamily`: the family `Q(z)` above, with its laws.
 * `QuantumLoops.Tools.PolarFamily.exists_unitary_path`: the families `F`, `G` above.
 * `QuantumLoops.Tools.PolarFamily.exists_family`: for `X₁, …, X_m ∈ SL_n(ℂ)` with product `1`, an
   entire family of `m`-tuples with product `1` at every `z`, special unitary blocks on the imaginary
-  axis, and value `X` at `z = 1` (the family used to extend vanishing to complex determinant-one frames).
+  axis, and value `X` at `z = 1` (the family used to extend vanishing to frames in `SL_n(ℂ)`).
 
 ## References
 
@@ -54,7 +54,7 @@ all of `ℂ`. -/
 def IsEntire {n p : Type*} (A : ℂ → Matrix n p ℂ) : Prop :=
   ∀ i j, Differentiable ℂ fun z => A z i j
 
-/-! ## Loops in a group -/
+/-! ## Tuples with product one in a group -/
 
 section Group
 
@@ -75,7 +75,7 @@ theorem prod_ofFn_castSucc_mul_inv_succ : ∀ {n : ℕ} (Z : Fin (n + 1) → G),
     rw [ih]
     simp [Fin.succ_last, mul_assoc]
 
-/-- The links of a loop of frames multiply to one: for `Y : Fin m → G`,
+/-- The links of frames, taken around the loop, multiply to one: for `Y : Fin m → G`,
 `(Y₀ Y₁⁻¹)(Y₁ Y₂⁻¹) ⋯ (Y_{m-1} Y₀⁻¹) = 1`. -/
 theorem prod_ofFn_mul_inv_finRotate {m : ℕ} (Y : Fin m → G) :
     (List.ofFn fun l => Y l * (Y (finRotate m l))⁻¹).prod = 1 := by
@@ -90,7 +90,7 @@ theorem prod_ofFn_mul_inv_finRotate {m : ℕ} (Y : Fin m → G) :
     rw [hpath, finRotate_last]
     group
 
-/-- Every loop is the loop of links of some frames: if `X₀ X₁ ⋯ X_{m-1} = 1` then
+/-- Every tuple with product one consists of the links of some frames: if `X₀ X₁ ⋯ X_{m-1} = 1` then
 `X_ℓ = Y_ℓ Y_{ℓ+1}⁻¹` (indices cyclic) for `Y_ℓ = (X₀ ⋯ X_{ℓ-1})⁻¹`. -/
 theorem exists_eq_mul_inv_finRotate {m : ℕ} (X : Fin m → G) (hX : (List.ofFn X).prod = 1) :
     ∃ Y : Fin m → G, ∀ l, X l = Y l * (Y (finRotate m l))⁻¹ := by
@@ -282,7 +282,7 @@ theorem exists_unitary_path (Y : Matrix.SpecialLinearGroup n ℂ) :
           rw [hstarF, Matrix.one_mul]
       _ = star (Q (t * I - 1) * M) := by rw [Matrix.mul_assoc, hFG, Matrix.mul_one]
 
-/-- The family used to extend vanishing to complex determinant-one frames. For `X₀, …, X_{m-1} ∈ SL_n(ℂ)` with
+/-- The family used to extend vanishing to frames in `SL_n(ℂ)`. For `X₀, …, X_{m-1} ∈ SL_n(ℂ)` with
 `X₀ X₁ ⋯ X_{m-1} = 1` there is an entire family `z ↦ (F z 0, …, F z (m-1))` of `m`-tuples of
 matrices with product `1` for every `z`, special unitary blocks at every point `t i` of the
 imaginary axis, and value `X` at `z = 1`. -/
@@ -291,7 +291,7 @@ theorem exists_family {m : ℕ} (X : Fin m → Matrix.SpecialLinearGroup n ℂ)
     ∃ F : ℂ → Fin m → Matrix n n ℂ, (∀ l, IsEntire fun z => F z l) ∧
       (∀ t : ℝ, ∀ l, F (t * I) l ∈ Matrix.specialUnitaryGroup n ℂ) ∧
       (∀ z, (List.ofFn (F z)).prod = 1) ∧ F 1 = fun l => (X l : Matrix n n ℂ) := by
-  -- Write the loop as the links of frames `Y`, and deform every frame separately.
+  -- Write the tuple as the links of frames `Y`, and deform every frame separately.
   obtain ⟨Y, hY⟩ := exists_eq_mul_inv_finRotate X hX
   choose Fs Gs hF hG hFG hF1 hG1 hFt using fun l => exists_unitary_path (Y l)
   refine ⟨fun z l => Fs l z * Gs (finRotate m l) z, fun l => (hF l).mul (hG _), ?_, ?_, ?_⟩

@@ -7,7 +7,7 @@ public import QuantumLoops.Count.NetworkCentre
 # No unambiguous two-copy test has positive power on the mixed qutrit four-cycle
 
 Consider the links `0 → 1`, `1 → 2`, `2 → 3` and `0 → 3` in dimension `d = 3`.
-No quadratic form vanishing on the reference states
+This example is not in the paper. No quadratic form vanishing on the reference states
 detects the reversal of any link, so every unambiguous two-copy test has power `0`.
 
 By the counting lemma for networks (`Network.count_centre`), a form that
@@ -60,9 +60,9 @@ theorem mixedFourCycle_residue (c c' : Fin 4 → ℕ) (hc : ∑ l, c l = 2) (hc'
   rintro ⟨t, ht⟩
   fin_cases i <;> simp at ht <;> omega
 
-/-- The orientation example: on `mixedFourCycle` with `d = 3`, no quadratic form vanishing on the
-reference states detects the reversal of any link: `⟪v, ψᵢ(g)^{⊗2}⟫ = 0` for every `v ∈ W⁽²⁾`,
-every link `i` and every frame `g`. -/
+/-- On `mixedFourCycle` with `d = 3`, no quadratic form vanishing on the
+reference states detects the reversal of any link: `⟪v, (mixedFourCycle.revState i g)^{⊗2}⟫ = 0` for
+every `v ∈ W⁽²⁾`, every link `i` and every frame `g`. -/
 theorem mixedFourCycle_inner_revState_eq_zero {v : Copies 4 3 2}
     (hv : v ∈ mixedFourCycle.unambSpace 3 2) (i : Fin 4) (g : Frames 4 3) :
     ⟪v, tpow 2 (mixedFourCycle.revState i g)⟫_ℂ = 0 := by
@@ -70,8 +70,8 @@ theorem mixedFourCycle_inner_revState_eq_zero {v : Copies 4 3 2}
   obtain ⟨ι, ι', -, -, hs, hs', -, hflow, hodd⟩ := mixedFourCycle.count_centre hv h
   exact mixedFourCycle_residue (linkCount ι) (linkCount ι') hs hs' hflow i hodd
 
-/-- The orientation example: on `mixedFourCycle` with `d = 3`, every unambiguous two-copy test has
-detection probability `0` on every reversed state `ψᵢ(g)`. -/
+/-- On `mixedFourCycle` with `d = 3`, every unambiguous two-copy test has
+detection probability `0` on every reversed state `mixedFourCycle.revState i g`. -/
 theorem mixedFourCycle_detectionProbability_eq_zero {E : Op 4 3 2}
     (hE : mixedFourCycle.IsUnambiguous E) (i : Fin 4) (g : Frames 4 3) :
     detectionProbability E (mixedFourCycle.revState i g) = 0 := by
@@ -83,13 +83,13 @@ theorem mixedFourCycle_detectionProbability_eq_zero {E : Op 4 3 2}
   rw [← inner_conj_symm, h0]
   simp
 
-/-- The orientation example: on `mixedFourCycle` with `d = 3`, every unambiguous two-copy test has
+/-- On `mixedFourCycle` with `d = 3`, every unambiguous two-copy test has
 power `0`, so `p*⁽²⁾ = 0`. -/
 theorem mixedFourCycle_pStar_two : mixedFourCycle.pStar 3 2 = 0 := by
   rw [← mixedFourCycle.power_unambProj, Network.power]
   simp [mixedFourCycle_detectionProbability_eq_zero mixedFourCycle.isUnambiguous_unambProj]
 
-/-- The orientation example, on tests: every unambiguous two-copy test on `mixedFourCycle` with
+/-- Every unambiguous two-copy test on `mixedFourCycle` with
 `d = 3` has power `0`. -/
 theorem mixedFourCycle_power_eq_zero {E : Op 4 3 2} (hE : mixedFourCycle.IsUnambiguous E) :
     mixedFourCycle.power E = 0 := by

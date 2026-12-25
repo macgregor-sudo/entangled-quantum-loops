@@ -27,8 +27,8 @@ theorem transported_chart_line_derivatives (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3
   · rw [show deriv (fun t : ℝ => g (traceOneChart (t • w))) = fun t => g (deriv f t) from funext hmaps]
     exact L.hasFDerivAt.comp_hasDerivAt 0 (secondFundamental_diag w)
 
-/-- A compact Jordan symmetry takes the normalized real chart into the same trace-one
-idempotent locus. -/
+/-- A compact Jordan symmetry takes the real trace-one chart into the same set of
+idempotents of trace one. -/
 theorem transported_chart_idempotent (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hg : g ∈ compactE6)
     (he : g e0 = e0) (w : Space 3 3) (hw : RealTangent w) :
     g (traceOneChart w) ∈ Jset ∧
@@ -39,8 +39,9 @@ theorem transported_chart_idempotent (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (h
   apply (trace_one_idempotent_iff_real_orbit_pPhase _).2
   exact ⟨u.trans g, Measure.compactE6_trans hu hg, by simp [hue, he], by simp [hchart]⟩
 
-/-- The half-trace Gauss formula transports to every real base point through the compact
-Jordan symmetries. The real orbit theorem supplies such a symmetry for each trace-one idempotent. -/
+/-- The Gauss formula for half the trace form transports to every idempotent of trace one through
+the compact Jordan symmetries; `trace_one_idempotent_iff_real_orbit_pPhase` supplies such a symmetry
+for each of them. -/
 theorem transported_gaussCurvature (g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3) (hg : g ∈ compactE6)
     (x y : Space 3 3) (hx : RealTangent x) (hy : RealTangent y) (hx1 : ‖x‖ = 1) (hy1 : ‖y‖ = 1)
     (hxy : (⟪x, y⟫_ℂ).re = 0) :

@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Measure.Extremes
 
-/-! Weighted superpositions and the tangent subspace at the closed triangle. -/
+/-! Weighted superpositions and the tangent subspace at the reference state `p`. -/
 
 @[expose] public section
 noncomputable section
@@ -15,16 +15,16 @@ namespace QuantumLoops.Excess
 open Challenge.EntangledLoops Measure
 open Core (block_add block_smul block_zero)
 
-/-- The reference state with three identity links. -/
+/-- The reference state `p` of the triangle with three identity links. -/
 def p : Space 3 3 := ofBlocks (fun _ => (1 / 3 : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ))
 
-/-- The unit state supported on the first identity link. -/
+/-- The unit maximizer `e₀`, supported on the first link. -/
 abbrev e : Space 3 3 := e0
 
 /-- The unit vector supported on the last two identity links. -/
 def y : Space 3 3 := ofBlocks ![0, (Real.sqrt 6 : ℂ)⁻¹ • 1, (Real.sqrt 6 : ℂ)⁻¹ • 1]
 
-/-- Reversing the first link of the identity triangle. -/
+/-- Reversing the first link of the reference state `p`. -/
 def pReverse : Space 3 3 := ofBlocks ![(-1 / 3 : ℂ) • 1, (1 / 3 : ℂ) • 1, (1 / 3 : ℂ) • 1]
 
 /-- The complex subspace of triples with sum zero and traceless blocks. -/
@@ -53,14 +53,15 @@ theorem mem_Tp_iff (v : Space 3 3) :
     v ∈ Tp ↔ block v 0 + block v 1 + block v 2 = 0 ∧
       ∀ j : Fin 3, (block v j).trace = 0 := Iff.rfl
 
-/-- The triangle's route differences, formed by subtracting the adjugate of the return product from the forward product. -/
+/-- The triangle's product differences, each the product of the first run, two blocks, minus the
+adjugate of the second run, the remaining block. -/
 def omegaMap (x : Space 3 3) : Space 3 3 := -qMap x
 
 theorem block_omegaMap (x : Space 3 3) (j : Fin 3) :
     block (omegaMap x) j = block x (j + 1) * block x (j + 2) - (block x j).adjugate := by
   rw [omegaMap, Core.block_neg, Triangle.block_qMap, neg_sub]
 
-/-- The part of the route difference that is linear in each of the two inputs. -/
+/-- The part of the product differences that is linear in each of the two inputs. -/
 def B (a v : Space 3 3) : Space 3 3 := omegaMap (a + v) - omegaMap a - omegaMap v
 
 theorem B_eq_neg_qPolarization (a v : Space 3 3) : B a v = -qPolarization a v := by
@@ -119,7 +120,7 @@ theorem excess_eq_fourPoint (a v : Space 3 3) : excess a v = 2 / 9 * fourPoint a
   norm_num [Complex.mul_re]
   ring
 
-/-- The weighted excess is the quadratic expression in the route differences (prop:excess). -/
+/-- The weighted excess is the quadratic expression in the product differences (prop:excess). -/
 theorem excess_eq (a v : Space 3 3) :
     excess a v = 4 / 45 * (‖B a v‖ ^ 2 + 2 * (⟪omegaMap a, omegaMap v⟫_ℂ).re) := by
   rw [excess_eq_fourPoint, fourPoint_eq, B_eq_neg_qPolarization, omegaMap, omegaMap,

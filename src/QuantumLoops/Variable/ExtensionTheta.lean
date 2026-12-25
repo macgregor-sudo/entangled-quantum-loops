@@ -118,8 +118,8 @@ variable (h : realTraceZero) (hh : modeNormSq h = 1)
   (ψ : realTraceZero ≃ₗ[ℝ] Octonion)
   (hψ : ∀ A B, ψ (hProduct h hh A B) = octMul (ψ A) (ψ B))
 
-/-- The complex identification for the literal choices of the unit mode and
-octonion isomorphism in the compression and determinant theorems. -/
+/-- The complex identification for the choices of `h` and `ψ` in `thm:compression` and
+`thm:determinant`. -/
 theorem isotope_thetaComplex_identification :
     let T := isotopeTriple h hh ψ hψ
     Function.Bijective (thetaComplex T) ∧
@@ -132,7 +132,7 @@ theorem isotope_thetaComplex_identification :
   ⟨thetaComplex_bijective _, albertCoordC_thetaComplex _, thetaComplex_det _, thetaComplex_inner _,
     fun _ => thetaComplex_of_real _, thetaComplex_pPhase _, thetaComplex_one _⟩
 
-/-- The transported contrast as a trace cube for every admissible choice `h, ψ`. -/
+/-- The cubic `F_a`, `contrast` in Lean, as a trace cube for every admissible `h` and `ψ`. -/
 theorem isotope_contrast_trace_cube {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6)
     {v : Space 3 3} (hv : v ∈ J0) (hn : ‖v‖ = 1) :

@@ -29,7 +29,7 @@ theorem albertCoordC_extendAlbert (f : Hermitian3 ≃ₗ[ℝ] Hermitian3) (z : M
   rfl
 
 /-- The self-pairing for the real Albert trace form determines the Hilbert norm
-of the complex-linear extension. -/
+of the complex linear extension. -/
 theorem extendAlbert_norm (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     (hf : ∀ x, jordanTrace (jordanMul (f x) (f x)) = jordanTrace (jordanMul x x))
     (x : Space 3 3) : ‖Measure.complexExt f x‖ = ‖x‖ := by
@@ -84,7 +84,8 @@ private theorem complexExt_one (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     rw [Measure.realExt_albertCoord, hu]
   simpa only [Measure.albertCoord_one] using h
 
-/-- The determinant, trace norm, and unit determine the product preservation. -/
+/-- Preserving the determinant, the trace form and the identity element forces preservation of the
+product. -/
 theorem extendAlbert_jmul (f : Hermitian3 ≃ₗ[ℝ] Hermitian3)
     (hd : ∀ x, Measure.albertDet (f x) = Measure.albertDet x)
     (hf : ∀ x, jordanTrace (jordanMul (f x) (f x)) = jordanTrace (jordanMul x x))

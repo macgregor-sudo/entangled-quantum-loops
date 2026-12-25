@@ -7,15 +7,15 @@ public import QuantumLoops.Triangle.Q
 /-!
 # Normal forms on `ℂ²⁷` and on its real form `J`
 
-The Albert normal forms and the detection formula in diagonal coordinates.
+The diagonal normal forms and the detection formula in diagonal coordinates.
 
 ## Main results
 
-* `quoted_a` (the Albert normal forms): every `x ∈ ℂ²⁷` is `ζ g (diag(l₁, l₂, l₃), 0, 0)` with `|ζ| = 1`,
+* `quoted_a` (`thm:diagonal`): every `x ∈ ℂ²⁷` is `ζ g (diag(l₁, l₂, l₃), 0, 0)` with `|ζ| = 1`,
   `g` in compact `E₆` and `lᵢ ≥ 0`.
-* `quoted_b` (the Albert normal forms): every `y ∈ J` is `h (diag(ξ₁, ξ₂, ξ₃), 0, 0)` with `h` in compact
-  `E₆` fixing `e₀` (compact `F₄`, by the real Albert coordinate map) and `ξᵢ` real.
-* `quoted_c` (the Albert normal forms): the trace-one idempotents of `J` are exactly the images of
+* `quoted_b`: every `y ∈ J` is `h (diag(ξ₁, ξ₂, ξ₃), 0, 0)` with `h` in compact
+  `E₆` fixing `e₀` (compact `F₄`, by `theorem_B_null`) and `ξᵢ` real.
+* `quoted_c`: the idempotents of trace one of `J` are exactly the images of
   `(E₁₁, 0, 0)` under compact `F₄`; so `F₄` acts transitively on them (`quoted_c_transitive`).
 * `r_normal` (`eq:triangle:rdiag`): at a unit vector in normal form,
   `r(x) = (2/5)(l₁²l₂² + l₂²l₃² + l₃²l₁²) = (1/5)(1 − l₁⁴ − l₂⁴ − l₃⁴)`.
@@ -112,9 +112,9 @@ lemma exists_map_E11 (i : Fin 3) :
 
 /-! ## The normal forms -/
 
-/-- **the Albert normal forms** (Freudenthal; Yokota, Proposition 2.8.2). Every element `y` of the real
-form `J` is `h (diag(ξ₁, ξ₂, ξ₃), 0, 0)` with `ξᵢ` real and `h` in compact `E₆` fixing `e₀`, that is,
-in compact `F₄`. -/
+/-- **Diagonal normal form on `J`** (Freudenthal; Yokota, Proposition 2.8.2). Every element `y` of
+the real form `J` is `h (diag(ξ₁, ξ₂, ξ₃), 0, 0)` with `ξᵢ` real and `h` in compact `E₆` fixing
+`e₀`, that is, in compact `F₄`. -/
 theorem quoted_b (y : Space 3 3) (hy : y ∈ Jset) :
     ∃ h : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, h ∈ compactE6 ∧ h e0 = e0 ∧
       ∃ ξ : Fin 3 → ℝ, y = h (ofBlocks ![Matrix.diagonal (fun i => (ξ i : ℂ)), 0, 0]) := by
@@ -124,15 +124,15 @@ theorem quoted_b (y : Space 3 3) (hy : y ∈ Jset) :
     exact g.symm_apply_apply e0
   · rw [← hgy, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **the Albert normal forms** (Yokota, Theorem 2.8.3). An element `p` of `ℂ²⁷` is an idempotent of
-trace one of `(J, ∘)` if and only if `p = h (E₁₁, 0, 0)` for some `h` in compact `E₆` fixing `e₀`
+/-- **Idempotents of trace one** (Yokota, Theorem 2.8.3). An element `p` of `ℂ²⁷` is an idempotent
+of trace one of `(J, ∘)` if and only if `p = h (E₁₁, 0, 0)` for some `h` in compact `E₆` fixing `e₀`
 (compact `F₄`). -/
 theorem quoted_c (p : Space 3 3) :
     (p ∈ Jset ∧ jmul p p = p ∧ ⟪one, p⟫_ℂ = 1) ↔
       ∃ h : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, h ∈ compactE6 ∧ h e0 = e0 ∧ p = h E11 := by
   constructor
   · rintro ⟨hpJ, hpp, hpt⟩
-    -- diagonalize `p` by `k`; the image `(diag ξ, 0, 0)` is again a trace-one idempotent
+    -- diagonalize `p` by `k`; the image `(diag ξ, 0, 0)` is again an idempotent of trace one
     obtain ⟨k, hk, hke, ξ, hkp⟩ := exists_diagonalize p hpJ
     have hk1 := map_one_of_map_e0 hke
     obtain ⟨-, -, -, hkm⟩ := sharp_e_fix hk hk1
@@ -188,8 +188,8 @@ theorem quoted_c (p : Space 3 3) :
     obtain ⟨-, -, hJ, hm⟩ := sharp_e_fix hh h1
     exact ⟨hJ.mapsTo tauMap_E11, by rw [← hm, jmul_E11], by rw [inner_one_map h1, inner_one_E11]⟩
 
-/-- **the Albert normal forms**, transitivity: compact `F₄` (the elements of compact `E₆` fixing `e₀`)
-acts transitively on the idempotents of trace one of `(J, ∘)`. -/
+/-- **Idempotents of trace one**, transitivity: compact `F₄` (the elements of compact `E₆` fixing
+`e₀`) acts transitively on the idempotents of trace one of `(J, ∘)`. -/
 theorem quoted_c_transitive (p p' : Space 3 3) (hp : p ∈ Jset ∧ jmul p p = p ∧ ⟪one, p⟫_ℂ = 1)
     (hp' : p' ∈ Jset ∧ jmul p' p' = p' ∧ ⟪one, p'⟫_ℂ = 1) :
     ∃ h : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, h ∈ compactE6 ∧ h e0 = e0 ∧ h p = p' := by
@@ -201,7 +201,7 @@ theorem quoted_c_transitive (p p' : Space 3 3) (hp : p ∈ Jset ∧ jmul p p = p
     rw [LinearIsometryEquiv.symm_apply_apply, he']
   · rw [LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **the Albert normal forms** (Loos; Yokota, Lemma 3.8.1 and Proposition 3.8.2). Every `x ∈ ℂ²⁷` is
+/-- **`thm:diagonal`** (Loos; Yokota, Lemma 3.8.1 and Proposition 3.8.2). Every `x ∈ ℂ²⁷` is
 `ζ g (diag(l₁, l₂, l₃), 0, 0)` with `|ζ| = 1`, `g` in compact `E₆` and `l₁, l₂, l₃ ≥ 0`. -/
 theorem quoted_a (x : Space 3 3) :
     ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3, g ∈ compactE6 ∧

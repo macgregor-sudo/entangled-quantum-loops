@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Measure.Structure
 
-/-! The support of the polarized route differences on elementary matrices. -/
+/-! The support of the polarized product differences on matrix units. -/
 
 @[expose] public section
 noncomputable section
@@ -53,8 +53,8 @@ theorem adjPol_same_col (c r s : Fin 3) :
   fin_cases c <;> fin_cases i <;> fin_cases j <;>
     simp [adjPol, Matrix.single_apply, Matrix.adjugate_fin_three]
 
-/-- Two consecutive elementary links give the elementary return difference if their
-matrix indices match. -/
+/-- If two consecutive links are matrix units with matching indices, their contribution to the
+polarized product differences is, up to sign, again a matrix unit; otherwise it is zero. -/
 theorem twoPolar_forward (l r c d t : Fin 3) :
     twoPolar (e (l + 1,r,c)) (e (l + 2,d,t)) =
       if c = d then -e (l,r,t) else 0 := by

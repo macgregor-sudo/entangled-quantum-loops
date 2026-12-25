@@ -3,7 +3,7 @@ module
 
 public import QuantumLoops.Geometry.Chart
 
-/-! The affine Cayley chart spans the ambient triangle space. -/
+/-! The affine chart `α₀ = 1` of the complex Cayley plane spans the triangle's Hilbert space. -/
 
 @[expose] public section
 noncomputable section

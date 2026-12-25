@@ -6,11 +6,11 @@ public import QuantumLoops.Measure.Structure
 public import ThirteenPlanes.NativeTits
 
 /-!
-# The real form `J` is the Albert algebra (the real Albert coordinate map)
+# The real form `J` is the Albert algebra (`albert_real_form`)
 
 The real form `J = {x : τ x = x}` of `ℂ²⁷ = M₃(ℂ)³`, with the Jordan product `jmul` obtained by
 polarizing `x ∘ x = x^# + Tr(x) x − Tr(x^#) 𝟏`, is isometrically isomorphic to the Albert algebra
-of octonionic Hermitian `3 × 3` matrices. The isomorphism is the explicit coordinate map
+of Hermitian octonionic `3 × 3` matrices. The isomorphism is the explicit coordinate map
 `albertCoord` of `QuantumLoops.Measure.AlbertCoordinates`.
 
 ## Main results
@@ -18,7 +18,7 @@ of octonionic Hermitian `3 × 3` matrices. The isomorphism is the explicit coord
 * `jmul_albertCoord`: `jmul (albertCoord a) (albertCoord b) = albertCoord (jordanMul a b)`.
 * `inner_albertCoord`: `⟪albertCoord a, albertCoord b⟫ = Tr(a ∘ b)`, so `albertCoord` is an
   isometry for the trace form.
-* `albert_real_form`: the e = e₀ case of the Albert clause of `theorem_B_real`: a real-linear map
+* `albert_real_form`: the e = e₀ case of the Albert clause of `theorem_B_real`: a real linear map
   `Φ` that is a bijection of `J` onto `Hermitian3`, sends `𝟏` to the identity, carries `jmul` to
   `jordanMul`, and has left inverse `albertCoord`; it is an isometry and carries `N` to the Albert
   determinant.
@@ -29,10 +29,10 @@ of octonionic Hermitian `3 × 3` matrices. The isomorphism is the explicit coord
 
 The product law is proved by comparison with the package cartan-cubic-planes: the blocks of
 `jsq` are Jacques Tits's first construction `firstTitsSquare` on `M₃(ℂ)` (Cayley–Hamilton), and
-the native Albert algebra of albert-sequential-measurements is carried onto those coordinates by
-`ThirteenPlanes.nativeToCompactTits`, whose product law `nativeToCompactTits_product` is proved
-there (after Yokota, *Exceptional Lie groups*, 2009, §2.12). The resulting first Tits coordinates differ from
-the Fourier coordinates Θ of `thm:determinant`.
+the Albert algebra `Glennie.Albert` of albert-sequential-measurements is carried onto those
+coordinates by `ThirteenPlanes.nativeToCompactTits`, whose product law `nativeToCompactTits_product`
+is proved there (after Yokota, *Exceptional Lie groups*, 2009, §2.12). The resulting first Tits
+coordinates differ from the mode coordinates Θ of `thm:determinant`.
 -/
 
 @[expose] public section
@@ -109,7 +109,7 @@ theorem toFT_jmul (x y : Space 3 3) :
   rw [jmul, toFT_smul, toFT_sub, toFT_sub, toFT_jsq, toFT_jsq, toFT_jsq, toFT_add, polarProduct,
     invOf_eq_inv, one_div]
 
-/-! ## Comparison with the native Albert algebra -/
+/-! ## Comparison with the Albert algebra `Glennie.Albert` -/
 
 /- The coordinate equivalence and product comparison follow `glennieAlbertEquiv` and
 `glennieAlbertEquiv_jordan` in `src/AlbertCarrierBridge.lean`, lines 15–48, of
@@ -120,7 +120,8 @@ separate from `toGlennieEquiv`, and the comparison lemmas use local names.
 Thanks to the contributors to cartan-cubic-planes.
 "If I have seen further it is by standing on the sholders of Giants." — Isaac Newton, letter to Robert Hooke, 1676. -/
 
-/-- The same coordinates in the native carrier `Glennie.Albert` of albert-sequential-measurements. -/
+/-- The same coordinates in the Albert algebra `Glennie.Albert` of
+albert-sequential-measurements. -/
 def toGlennie (y : Hermitian3) : Glennie.Albert := ⟨y.1 0, y.1 1, y.1 2, y.2 0, y.2 1, y.2 2⟩
 
 lemma toMatrix_toGlennie (a : Hermitian3) :
@@ -147,7 +148,7 @@ lemma toFT_albertCoord (y : Hermitian3) :
 
 /-! ## The product law and the trace form -/
 
-/-- The real Albert coordinate map, product clause: `albertCoord` carries the octonionic Jordan product
+/-- The product clause of `albert_real_form`: `albertCoord` carries the octonionic Jordan product
 `½(AB + BA)` to the Jordan product of `J`. -/
 theorem jmul_albertCoord (a b : Hermitian3) :
     jmul (albertCoord a) (albertCoord b) = albertCoord (jordanMul a b) := by
@@ -165,17 +166,17 @@ theorem inner_one_jmul (x y : Space 3 3) : ⟪one, jmul x y⟫_ℂ = ⟪tauMap x
     Fintype.sum_prod_type, Fin.sum_univ_three, Matrix.mul_apply, Matrix.conjTranspose_apply]
   ring
 
-/-- The real Albert coordinate map, isometry clause: the Hermitian product of `ℂ²⁷` restricts on `J` to the
-trace form `Tr(a ∘ b)` of the Albert algebra. -/
+/-- The isometry clause of `albert_real_form`: the Hermitian product of `ℂ²⁷` restricts on `J` to
+the trace form `Tr(a ∘ b)` of the Albert algebra. -/
 theorem inner_albertCoord (a b : Hermitian3) :
     ⟪albertCoord a, albertCoord b⟫_ℂ = (jordanTrace (jordanMul a b) : ℂ) := by
   rw [← inner_one_albertCoord, ← jmul_albertCoord, inner_one_jmul, albertCoord_mem_Jset a]
 
-/-- **the real Albert coordinate map** (the e = e₀ case of the Albert clause of `theorem_B_real`). The real
-form `J` with `jmul`, `𝟏`, `N` and the Hermitian product is isometrically isomorphic to the
-Albert algebra: `Φ = albertCoordInv` maps `J` bijectively onto `Hermitian3`, sends `𝟏` to the
-identity, carries `jmul` to `jordanMul`, the Hermitian product to the trace form and `N` to the
-Albert determinant, and has left inverse `albertCoord`. -/
+/-- **The real form `J` is the Albert algebra** (the e = e₀ case of the Albert clause of
+`theorem_B_real`). The real form `J` with `jmul`, `𝟏`, `N` and the Hermitian product is
+isometrically isomorphic to the Albert algebra: `Φ = albertCoordInv` maps `J` bijectively onto
+`Hermitian3`, sends `𝟏` to the identity, carries `jmul` to `jordanMul`, the Hermitian product to the
+trace form and `N` to the Albert determinant, and has left inverse `albertCoord`. -/
 theorem albert_real_form :
     ∃ Φ : Space 3 3 →ₗ[ℝ] Hermitian3, Set.BijOn Φ Jset Set.univ ∧ Φ one = hermitianOne ∧
       (∀ x y, x ∈ Jset → y ∈ Jset → Φ (jmul x y) = jordanMul (Φ x) (Φ y)) ∧
@@ -201,7 +202,7 @@ theorem albert_real_form :
 
 /-! ## The complex structure: `x = a + i b` with `a, b ∈ J` -/
 
-/-- `τ` is conjugate-linear. -/
+/-- `τ` is conjugate linear. -/
 lemma tau_smul (c : ℂ) (x : Space 3 3) : tauMap (c • x) = star c • tauMap x := by
   ext ⟨l, i, j⟩
   fin_cases l <;> simp [tauMap, ofBlocks, block, Matrix.conjTranspose_apply]

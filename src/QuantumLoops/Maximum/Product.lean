@@ -8,8 +8,8 @@ public import QuantumLoops.Measure.AlbertStabilizer
 # Recovering multiplication from the test
 
 The rank-27 projector gives a convenient formula for the complex bilinear
-product. On the real equality directions the completely polarized cubic gives
-the same product by its inner products with the unit and those directions.
+product. On the real directions the completely polarized cubic gives
+the same product by its inner products with the identity element and those directions.
 -/
 
 @[expose] public section
@@ -30,8 +30,8 @@ theorem pair_pure (u w x : Space 3 3) :
   simp only [map_div₀, map_one, map_ofNat]
   ring
 
-/-- The trace of the adjoint at a unit vector is its pairing with the projected square of
-the corresponding unit. -/
+/-- The trace of the sharp map at a unit vector is its pairing with the projected square of
+the corresponding identity element. -/
 theorem trace_sharp (ha : ‖a‖ = 1) (x : Space 3 3) :
     trE a (sharpE a x) =
       5 / 2 * ⟪tpow 2 (oneE a), Pi27 (tpow 2 x)⟫_ℂ := by
@@ -48,7 +48,7 @@ theorem trace_sharp (ha : ‖a‖ = 1) (x : Space 3 3) :
   rw [trE, inner_sharpE, hp, hu]
   ring
 
-/-- The trace term in the Jordan square cancels the radial term in the adjoint. -/
+/-- The trace term in the Jordan square cancels the radial term in the sharp map. -/
 theorem square_pairing (ha : ‖a‖ = 1) (w x : Space 3 3) :
     ⟪w, jsqE a x⟫_ℂ = ⟪symTensor (oneE a) w,
       (1 - (5 : ℂ) • Pi27) (tpow 2 x)⟫_ℂ := by
@@ -57,7 +57,7 @@ theorem square_pairing (ha : ‖a‖ = 1) (w x : Space 3 3) :
     inner_sub_right, inner_smul_right, pair_pure]
   ring
 
-/-- The product formula of the appendix, for arbitrary complex inputs and unit `a`.
+/-- The product formula of `rem:A3:product`, for arbitrary complex inputs and unit `a`.
 At a maximizer this is the complex extension of the recovered Albert product. -/
 theorem projector_product (ha : ‖a‖ = 1) (w x z : Space 3 3) :
     ⟪w, jmulE a x z⟫_ℂ =
@@ -67,7 +67,7 @@ theorem projector_product (ha : ‖a‖ = 1) (w x z : Space 3 3) :
     map_smul, map_sub, map_sub, inner_smul_right, inner_sub_right, inner_sub_right]
 
 
-/-- The extension of the measured contrast from unit vectors by homogeneity. -/
+/-- The extension of the contrast from unit vectors by homogeneity. -/
 def measuredCubic (a x : Space 3 3) : ℝ :=
   ‖x‖ ^ 3 * contrast a ((‖x‖ : ℂ)⁻¹ • x)
 
@@ -77,7 +77,7 @@ def measuredTriple (a x y z : Space 3 3) : ℝ :=
    measuredCubic a (x + z) - measuredCubic a (y + z) +
    measuredCubic a x + measuredCubic a y + measuredCubic a z) / (6 * Real.sqrt 6)
 
-/-- The trilinear form of the determinant by finite differences. -/
+/-- The trilinear form of the cubic `N` by finite differences. -/
 theorem determinant_polarized (x y z : Space 3 3) :
     Ncubic (x + y + z) - Ncubic (x + y) - Ncubic (x + z) - Ncubic (y + z) +
       Ncubic x + Ncubic y + Ncubic z = ⟪tauMap z, sharpPol x y⟫_ℂ := by
@@ -91,7 +91,7 @@ theorem determinant_polarized (x y z : Space 3 3) :
   ring
 
 /-- Rescaling to a unit vector does not change the homogeneous extension, including at zero.
-The inputs on the right are in the original real slice. -/
+The inputs on the right are in `J ∩ e₀⊥`. -/
 theorem measuredCubic_phase {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6)
     {v : Space 3 3} (hv : v ∈ J0) :
@@ -113,7 +113,7 @@ theorem measuredCubic_phase {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     Complex.re_ofReal_mul]
   field_simp
 
-/-- The trace-free part of the measured product at the standard maximizer. -/
+/-- The traceless part of the measured product at the unit maximizer `e₀`. -/
 theorem product_components {x y z : Space 3 3} (hx : x ∈ J0) (hy : y ∈ J0) (hz : z ∈ J0) :
     ⟪z, jmul x y⟫_ℂ = ⟪tauMap z, sharpPol x y⟫_ℂ / 2 := by
   have hz' : ⟪z, one⟫_ℂ = 0 := by rw [← inner_conj_symm, hz.2, map_zero]
@@ -122,7 +122,7 @@ theorem product_components {x y z : Space 3 3} (hx : x ∈ J0) (hy : y ∈ J0) (
   ring
 
 /-- The formula for all traceless components at a general maximizer is independent of
-which symmetry brings it to the standard one. -/
+which symmetry brings it to `e₀`. -/
 theorem measuredTriple_phase {ζ : ℂ} (hζ : ‖ζ‖ = 1)
     {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3} (hg : g ∈ compactE6)
     {x y z : Space 3 3} (hx : x ∈ J0) (hy : y ∈ J0) (hz : z ∈ J0) :

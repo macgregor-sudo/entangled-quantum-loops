@@ -7,7 +7,7 @@ public import QuantumLoops.Maximum.Reconstruction
 # The measured symmetric trilinear form
 
 The finite difference formula is symmetric on the whole ambient space.
-On the measured real directions it is also real-linear in each slot.
+On the real directions it is also real linear in each slot.
 -/
 
 @[expose] public section
@@ -68,7 +68,7 @@ theorem triple_diagonal (ha : ‖a‖ = 1) (hr : rDet a = 2 / 15)
   rw [measuredTriple, h3, h2, cubic_smul ha hr hx, cubic_smul ha hr hx]
   ring
 
-/-- A scalar unitary belongs to both factors in the symmetry theorem precisely
+/-- A scalar unitary belongs to both factors in `thm:symmetry` precisely
 when the scalar is a cube root of unity. -/
 theorem phase_intersection (ζ : ℂ) (hζ : ‖ζ‖ = 1) :
     phaseIso ζ hζ ∈ compactE6 ↔ ζ ^ 3 = 1 := by

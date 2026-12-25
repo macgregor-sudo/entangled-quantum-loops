@@ -32,7 +32,8 @@ private theorem frame_pair_adjugate (U V : SU) (A : Mat) :
   rw [Matrix.adjugate_mul_distrib, Matrix.adjugate_mul_distrib, adjugate_star_su,
     adjugate_eq_star_of_mem_specialUnitaryGroup U.2, Matrix.mul_assoc]
 
-/-- The two retained route matrices and both opposite determinants transform under site frames. -/
+/-- Site frames transform the two product differences `P`, `R` on the two sides and leave `ρ₁`, `ρ₂`
+unchanged. -/
 theorem square_frameAction_forms (g : Frames 4 2) (x : Space 4 2) :
     pForm (frameAction g x) = (g 0 : Mat) * pForm x * star (g 2 : Mat) ∧
     rForm (frameAction g x) = (g 1 : Mat) * rForm x * star (g 3 : Mat) ∧
@@ -67,7 +68,7 @@ theorem square_frameAction_detection (g : Frames 4 2) (x : Space 4 2) :
   rw [detectionProbability_Pi10, detectionProbability_Pi10, hP, hR, h₁, h₂,
     frob_su_left_right, frob_su_left_right]
 
-/-- The normalized first-link axis with its nonzero block aligned to the marked link. -/
+/-- The unit vector supported on the first link whose block there is `V/√2`. -/
 def alignedSquareAxis (V : SU) : Space 4 2 :=
   ofBlocks ![((Real.sqrt 2 : ℂ)⁻¹) • (V : Mat), 0, 0, 0]
 
@@ -79,7 +80,8 @@ theorem frameAction_xStar_eq_alignedSquareAxis (g : Frames 4 2) :
     linkSU, Submonoid.coe_mul]
   rfl
 
-/-- Changing only the first site frame carries the identity axis to the axis of its link. -/
+/-- Changing only the first site frame carries `x⋆` to the unit vector supported on the first link
+with block `V/√2`. -/
 theorem firstSite_frameAction_xStar (V : SU) :
     frameAction (![V, 1, 1, 1] : Frames 4 2) xStar = alignedSquareAxis V := by
   rw [frameAction_xStar_eq_alignedSquareAxis]
@@ -93,7 +95,8 @@ theorem alignedSquareAxis_unit_maximum (V : SU) :
   rw [← firstSite_frameAction_xStar V, (frameAction _).norm_map, square_frameAction_detection]
   exact hx
 
-/-- On a reference square the aligned first-link reflection is its whole-link reversal. -/
+/-- On a reference state of the square with first link `V`, reflection along `alignedSquareAxis V`
+is the reversal of that link. -/
 theorem refState_alignedSquareAxis (g : Frames 4 2) :
     ‖⟪alignedSquareAxis (linkSU g 0), refState g⟫_ℂ‖ ^ 2 = 1 / 4 ∧
     reflect (alignedSquareAxis (linkSU g 0)) (refState g) = revState 0 g ∧
@@ -116,7 +119,7 @@ private theorem loopScale_ne_zero' : loopScale ≠ 0 := by
   have hsq := loopScale_mul_self
   norm_num [h] at hsq
 
-/-- At the fixed identity axis reflection is reversal exactly for the two scalar special
+/-- Reflection along `x⋆` is reversal of the first link exactly for the two scalar special
 unitary first links. -/
 theorem refState_fixed_axis_reflect_eq_reversal_iff (g : Frames 4 2) :
     reflect xStar (refState g) = revState 0 g ↔
@@ -158,7 +161,7 @@ theorem refState_fixed_axis_reflect_eq_reversal_iff (g : Frames 4 2) :
     · exact refState_reflect_eq_reversal_of_first_link_identity g h
     · exact refState_reflect_eq_reversal_of_first_link_neg_identity g h
 
-/-- The same alignment claim written for an arbitrary ordered closed tuple of links. -/
+/-- The same alignment claim written for four special unitary links with ordered product `I`. -/
 theorem loopState_alignedSquareAxis (V : Fin 4 → SU)
     (hV : (List.ofFn fun i => (V i : Mat)).prod = 1) :
     ‖⟪alignedSquareAxis (V 0), loopState V⟫_ℂ‖ ^ 2 = 1 / 4 ∧
@@ -216,7 +219,7 @@ theorem squareZeroOverlapFrame_overlap : ‖⟪xStar, refState squareZeroOverlap
   norm_num
 
 /-- The normalized real-diagonal example with unequal absolute diagonal entries cannot
-be a scalar multiple of a closed square. -/
+be a scalar multiple of a reference state of the square. -/
 theorem diagonalSquareState_not_smul_refState (s t : ℝ) (hne : |s| ≠ |t|) :
     ¬ ∃ (z : ℂ) (g : Frames 4 2),
       QuantumLoops.LinkSign.diagonalSquareState s t = z • refState g := by

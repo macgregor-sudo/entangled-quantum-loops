@@ -102,7 +102,7 @@ private theorem chart_differential (x y : Space 3 3) (h0 : alpha x 0 = 1) :
   rw [← hN] at hd
   simpa [affineLine, H, D, h0] using (Triangle.hasDerivAt_Ncubic x y).unique hd
 
-/-- The triangle with the given scalar and trace-zero coordinates. -/
+/-- The vector with the given scalar and traceless mode coordinates. -/
 def ofCoordinates (a : Fin 3 → ℂ) (V : Fin 3 → Mat3) : Space 3 3 :=
   ofModes fun j => (a j / sqrt3) • (1 : Mat3) + V j
 
@@ -125,7 +125,7 @@ private theorem eq_zero_of_trace_pair (A : Mat3) (hA : A.trace = 0)
   have he := h (traceless (Matrix.single j i 1)) (trace_traceless _)
   simpa [trace_mul_traceless _ _ hA, Matrix.trace_mul_single] using he
 
-/-- `thm:plane`: the normalized first-coordinate chart of the zero set is a graph. -/
+/-- `thm:plane`: in the chart `α₀ = 1` the zero set is a graph. -/
 theorem qMap_eq_zero_iff_fourier (x : Space 3 3) (h0 : alpha x 0 = 1) :
     qMap x = 0 ↔ alpha x 1 = nu (U x 2) ∧ alpha x 2 = nu (U x 1) ∧
       U x 0 = okubo (U x 1) (U x 2) := by
@@ -154,13 +154,13 @@ theorem qMap_eq_zero_iff_fourier (x : Space 3 3) (h0 : alpha x 0 = 1) :
     have hn := nu_okubo (U x 1) (U x 2) (by simp [U]) (by simp [U])
     simp [chart_differential x y h0, h1, h2, hU, hn, mul_comm]
 
-/-- `thm:plane` in terms of the triangle's homogeneous detection polynomial. -/
+/-- `thm:plane` in terms of the triangle's detection probability `r`. -/
 theorem rDet_eq_zero_iff_fourier (x : Space 3 3) (h0 : alpha x 0 = 1) :
     rDet x = 0 ↔ alpha x 1 = nu (U x 2) ∧ alpha x 2 = nu (U x 1) ∧
       U x 0 = okubo (U x 1) (U x 2) := by
   rw [Measure.rDet_eq_zero_iff, qMap_eq_zero_iff_fourier x h0]
 
-/-- The normalized representative of a zero ray with nonzero first scalar coordinate. -/
+/-- The representative with `α₀ = 1` of a zero ray with `α₀ ≠ 0`. -/
 theorem normalize_chart (x : Space 3 3) (h : alpha x 0 ≠ 0) :
     let y := (alpha x 0)⁻¹ • x
     alpha y 0 = 1 ∧ (qMap x = 0 ↔ qMap y = 0) := by
@@ -175,7 +175,8 @@ theorem eq_of_fourier_coordinates {x y : Space 3 3}
     simp only [mode_eq_split, ha, hU]
   rw [← ofModes_mode x, ← ofModes_mode y, hm]
 
-/-- A pair of traceless Fourier modes determines exactly one zero in the chart. -/
+/-- The traceless parts `U₁`, `U₂` of the nonconstant modes determine exactly one zero in the chart
+`α₀ = 1`. -/
 theorem existsUnique_chart_zero (A B : Mat3) (hA : A.trace = 0) (hB : B.trace = 0) :
     ∃! x : Space 3 3, alpha x 0 = 1 ∧ U x 1 = A ∧ U x 2 = B ∧ rDet x = 0 := by
   let a : Fin 3 → ℂ := ![1, nu B, nu A]

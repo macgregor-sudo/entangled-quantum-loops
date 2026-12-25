@@ -8,13 +8,13 @@ public import QuantumLoops.Count.Network
 
 A necessary condition for detecting a reversed link in a network.
 
-The centre of the frame group `SU(d)^n` of a network consists of the tuples `(ζ_s I)` with each
+The center of the frame group `SU(d)^n` of a network consists of the tuples `(ζ_s I)` with each
 `ζ_s` a `d`-th root of unity, parametrized as in `QuantumLoops.Tools.CentralFourier` by
 `a : Fin n → ZMod d`, `ζ_s = e(a_s)`. It multiplies the block of a link from `s` to `t` by
 `ζ_s/ζ_t`, so a monomial with link-count vector `c` by the character
 `χ_c(ζ) = ∏_ℓ (ζ_{src ℓ}/ζ_{tgt ℓ})^{c_ℓ}` (`Network.centralChar`). Writing `w = c − c'`,
 `χ_c = χ_{c'}` iff at each site the sum of `w_ℓ` over outgoing links minus the sum over incoming
-links is `0` modulo `d` (`Network.char_eq_iff`). The central character degree count carries over with this
+links is `0` modulo `d` (`Network.char_eq_iff`). Counting links carries over with this
 congruence (`Network.count_centre`).
 
 At two copies the links with `w_ℓ ≢ 0 (mod d)` include the reversed link `i`, are at most four, and
@@ -44,7 +44,7 @@ variable {n L d k : ℕ} (N : Network n L)
 /-- Link `l` touches site `s`: `s` is its tail or its head. -/
 def Touches (l : Fin L) (s : Fin n) : Prop := N.src l = s ∨ N.tgt l = s
 
-/-- The character `χ_c(ζ) = ∏_ℓ (ζ_{src ℓ}/ζ_{tgt ℓ})^{c_ℓ}` of the centre `μ_d^n` attached to a
+/-- The character `χ_c(ζ) = ∏_ℓ (ζ_{src ℓ}/ζ_{tgt ℓ})^{c_ℓ}` of the center `μ_d^n` attached to a
 link-count vector `c`, at `ζ_s = e(a_s)`. -/
 def centralChar (d : ℕ) [NeZero d] (c : Fin L → ℕ) (a : Fin n → ZMod d) : ℂ :=
   ∏ l, (ZMod.stdAddChar (a (N.src l)) / ZMod.stdAddChar (a (N.tgt l))) ^ c l
@@ -106,7 +106,7 @@ theorem siteKey_eq_iff (c c' : Fin L → ℕ) :
   refine forall_congr' fun s => ?_
   rw [← sub_eq_zero, siteKey_sub, ZMod.intCast_zmod_eq_zero_iff_dvd, Int.modEq_zero_iff_dvd]
 
-/-- The central character degree count for a network. `χ_c = χ_{c'}` iff at each site
+/-- `χ_c = χ_{c'}` iff at each site
 the sum of `w_ℓ = c_ℓ − c'_ℓ` over outgoing links minus the sum over incoming links is `0` modulo
 `d`. -/
 theorem char_eq_iff [NeZero d] (c c' : Fin L → ℕ) :
@@ -124,7 +124,7 @@ theorem char_eq_iff [NeZero d] (c c' : Fin L → ℕ) :
     funext a
     simp [centralChar_eq, h]
 
-/-! ## The centre acting on a network -/
+/-! ## The center acting on a network -/
 
 /-- The central element `a` acting on the network: block `ℓ` is multiplied by
 `e(a_{src ℓ} − a_{tgt ℓ})`. -/
@@ -138,7 +138,7 @@ theorem linkBlock_centralFrame_mul [NeZero d] (a : Fin n → ZMod d) (g : Frames
   rw [linkPhase, sub_eq_add_neg, AddChar.map_add_eq_mul, ← star_stdAddChar]
   simp only [smul_mul_assoc, one_mul, mul_smul_comm, star_smul, smul_smul, mul_comm]
 
-/-- The centre preserves the reference states of the network: `ψ₀(ζ g) = ζ · ψ₀(g)`. -/
+/-- The center preserves the reference states of the network: `ψ₀(ζ g) = ζ · ψ₀(g)`. -/
 theorem centralAct_refState [NeZero d] (a : Fin n → ZMod d) (g : Frames n d) :
     N.centralAct a (N.refState g) = N.refState (centralFrame a * g) := by
   ext p
@@ -213,7 +213,7 @@ theorem classProj_eq_sum [NeZero d] (κ : Fin n → ZMod d) (v : Copies L d k) :
 abbrev refSpan (d k : ℕ) : Submodule ℂ (Copies L d k) :=
   Submodule.span ℂ (Set.range fun g : Frames n d => tpow k (N.refState g))
 
-/-- The centre preserves the span of the reference states. -/
+/-- The center preserves the span of the reference states. -/
 theorem copiesAct_mem_refSpan [NeZero d] (a : Fin n → ZMod d) {v : Copies L d k}
     (hv : v ∈ N.refSpan d k) : N.copiesAct a v ∈ N.refSpan d k := by
   refine (Submodule.span_le.mpr ?_ : N.refSpan d k ≤ (N.refSpan d k).comap (N.copiesAct a)) hv
@@ -244,7 +244,7 @@ theorem tpow_revState_apply (i : Fin L) (g : Frames n d) (ι : Fin k → Idx L d
   rw [Finset.prod_congr rfl (fun j _ => h (ι j)), Finset.prod_mul_distrib, Finset.prod_ite]
   simp [linkCount]
 
-/-! ## The central character degree count for networks -/
+/-! ## Counting links on networks -/
 
 /-- The splitting by central characters, contrapositive form, for a network. -/
 theorem inner_revState_eq_zero_of_parity [NeZero d] {v : Copies L d k}
@@ -284,7 +284,7 @@ theorem inner_revState_eq_zero_of_parity [NeZero d] {v : Copies L d k}
       rw [Nat.not_odd_iff_even] at ho
       simp only [σ, hnex, ↓reduceIte, ho.neg_one_pow]
       ring
-  -- group the pairing by key class
+  -- group the pairing by central character
   calc ⟪v, tpow k (N.revState i g)⟫_ℂ
       = ∑ ι, σ (N.siteKey d (linkCount ι)) *
           ((starRingEnd ℂ) (v ι) * tpow k (N.refState g) ι) := by
@@ -305,8 +305,8 @@ theorem inner_revState_eq_zero_of_parity [NeZero d] {v : Copies L d k}
     _ = 0 := by simp [hclass]
 
 /-- The splitting by central characters for a network: if `v` is orthogonal to every
-`ψ₀(g)^{⊗k}` and `⟪v, ψᵢ(g)^{⊗k}⟫ ≠ 0`, then two coordinates `ι, ι'` in the support of `v` have the
-same key and `c_i − c'_i` odd. -/
+`ψ₀(g)^{⊗k}` and `⟪v, (N.revState i g)^{⊗k}⟫ ≠ 0`, then two coordinates `ι, ι'` in the support of
+`v` have the same key and `c_i − c'_i` odd. -/
 theorem centre_split [NeZero d] {v : Copies L d k}
     (hv : ∀ g : Frames n d, ⟪v, tpow k (N.refState g)⟫_ℂ = 0) {i : Fin L} {g : Frames n d}
     (h : ⟪v, tpow k (N.revState i g)⟫_ℂ ≠ 0) :
@@ -321,11 +321,11 @@ theorem centre_split [NeZero d] {v : Copies L d k}
   rw [Nat.even_add]
   exact_mod_cast he
 
-/-- The central character degree count for a network, in vector
+/-- Counting links on a network, in vector
 language. Let `v ∈ W⁽ᵏ⁾` of the network, so that `f(x) = ⟪v, x^{⊗k}⟫` is a form of degree `k`
-vanishing on every reference state, and suppose `f(ψᵢ(g)) ≠ 0`. Then there are monomials `ι, ι'`
-of `f` whose link-count vectors `c, c'` have entries summing to `k`, satisfy `χ_c = χ_{c'}`, have
-at every site net flow of `w = c − c'` divisible by `d`, and have `w_i` odd. -/
+vanishing on every reference state, and suppose `f(N.revState i g) ≠ 0`. Then there are monomials
+`ι, ι'` of `f` whose link-count vectors `c, c'` have entries summing to `k`, satisfy `χ_c = χ_{c'}`,
+have at every site net flow of `w = c − c'` divisible by `d`, and have `w_i` odd. -/
 theorem count_centre [NeZero d] {v : Copies L d k} (hv : v ∈ N.unambSpace d k)
     {i : Fin L} {g : Frames n d} (h : ⟪v, tpow k (N.revState i g)⟫_ℂ ≠ 0) :
     ∃ ι ι' : Fin k → Idx L d, v ι ≠ 0 ∧ v ι' ≠ 0 ∧
@@ -343,9 +343,9 @@ def offLinks (d : ℕ) (ι ι' : Fin k → Idx L d) : Finset (Fin L) :=
   Finset.univ.filter fun l => ¬ (d : ℤ) ∣ ((linkCount ι l : ℤ) - linkCount ι' l)
 
 /-- At two copies the counting localizes. If `v ∈ W⁽²⁾` of the network and
-`⟪v, ψᵢ(g)^{⊗2}⟫ ≠ 0`, with `d ≥ 2`, there are monomials `ι, ι'` of the form such that the links with
-`w_ℓ ≢ 0 (mod d)` include link `i`, are at most four, and meet every site they touch at least
-twice. -/
+`⟪v, (N.revState i g)^{⊗2}⟫ ≠ 0`, with `d ≥ 2`, there are monomials `ι, ι'` of the form such that
+the links with `w_ℓ ≢ 0 (mod d)` include link `i`, are at most four, and meet every site they touch
+at least twice. -/
 theorem exists_localizing_links (hd : 2 ≤ d) {v : Copies L d 2} (hv : v ∈ N.unambSpace d 2)
     {i : Fin L} {g : Frames n d} (h : ⟪v, tpow 2 (N.revState i g)⟫_ℂ ≠ 0) :
     ∃ ι ι' : Fin 2 → Idx L d, v ι ≠ 0 ∧ v ι' ≠ 0 ∧ i ∈ offLinks d ι ι' ∧
@@ -565,8 +565,8 @@ theorem onCycle_of_two_touches {S : Finset (Fin L)} (hS : S.card ≤ 4) {i : Fin
       · exact hjac.symm
 
 /-- For `d ≥ 2`, if link `i` lies on no cycle of length three or
-four, no unambiguous two-copy test detects its reversal: its detection probability on `ψᵢ(g)` is
-`0` for every frame `g`. -/
+four, no unambiguous two-copy test detects its reversal: its detection probability on
+`N.revState i g` is `0` for every frame `g`. -/
 theorem detectionProbability_eq_zero_of_not_onCycle (hd : 2 ≤ d) {i : Fin L}
     (h3 : ¬ N.OnCycle 3 i) (h4 : ¬ N.OnCycle 4 i) {E : Op L d 2} (hE : N.IsUnambiguous E)
     (g : Frames n d) : detectionProbability E (N.revState i g) = 0 := by

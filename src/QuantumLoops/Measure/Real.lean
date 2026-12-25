@@ -6,7 +6,7 @@ public import QuantumLoops.Measure.RealBase
 /-!
 # A compact real form from a unit maximizer of `r`
 
-The real-algebra comparison collected in separate statements for a unit vector `e`
+The clauses of `theorem_B_real` in separate statements for a unit vector `e`
 with `r(e) = 2/15` (a unit maximizer of `r`). Every such `e` is `ζ g e₀` with `|ζ| = 1` and `g` in
 compact `E₆` (`exists_phase_of_rDet_max`); the map `V x = ζ g x` carries every object at `e₀` to the
 one at `e` (`QuantumLoops.Measure.Transport`), and each clause follows from its form at `e₀`
@@ -14,29 +14,29 @@ one at `e` (`QuantumLoops.Measure.Transport`), and each clause follows from its 
 
 ## Main results
 
-* (b) `tauE_add`, `tauE_smul` (every `e`), `norm_tauE`, `tauE_tauE`, `tauE_self`, `rDet_tauE`,
+* (a) `tauE_add`, `tauE_smul` (every `e`), `norm_tauE`, `tauE_tauE`, `tauE_self`, `rDet_tauE`,
   `tauE_map_of_stab`: `τ_e` is an antiunitary involution fixing `e`, preserving `r`, whose fixed
   space is invariant under the vector stabilizer of `e`.
-* (c) `albert_real_form_e`: the fixed space of `τ_e` with `∘_e`, unit `𝟏_e` and trace `Tr_e` is
-  the Albert algebra; `idempotent_iff_coherent_e`, `coherent_overlap_iff_e`: its primitive
-  idempotents are the coherent `c` with `⟪e, c⟫ = 1/√3`, equivalently the coherent `c` fixed by
-  `τ_e` with `⟪e, c⟫ > 0`.
-* (a) `exists_coherent_overlap_e`, `coherent_overlap_transitive_e`: the coherent rays with
-  `|⟪e, c⟫|² = 1/3` are nonempty and form one orbit of the vector stabilizer of `e`.
-* (d) `FE_angular_e`, `image_FE_e`, `albertCartanForm_e`: the angular formula, the range `[−1, 1]`
-  of `F_e`, and `F_e` on `J_e ∩ e⊥` is Cartan's cubic with scale `√6`.
+* (b) `albert_real_form_e`: the fixed space of `τ_e` with `∘_e`, identity element `𝟏_e` and trace
+  `Tr_e` is the Albert algebra; `idempotent_iff_coherent_e`, `coherent_overlap_iff_e`: its
+  idempotents of trace one are the unit zeros `c` of `r` with `⟪e, c⟫ = 1/√3`, equivalently the unit
+  zeros `c` fixed by `τ_e` with `⟪e, c⟫ > 0`.
+* (c) `exists_coherent_overlap_e`, `coherent_overlap_transitive_e`: there are unit zeros `c` with
+  `|⟪e, c⟫|² = 1/3`, and their rays form one orbit of the vector stabilizer of `e`.
+* (d) `FE_angular_e`, `image_FE_e`, `albertCartanForm_e`: the formula for `r(cos θ e + sin θ y)`,
+  the range `[−1, 1]` of `F_e`, and `F_e` on `J_e ∩ e⊥` is Cartan's cubic with scale `√6`.
 * `reflection_e`: `thm:reflection` at a unit maximizer.
-* `norm_rDet_u_pm`: (d), the sentence on `u± = e/√3 ± √(2/3) y`: both are unit vectors and
+* `norm_rDet_u_pm`: the vectors `u± = e/√3 ± √(2/3) y`: both are unit vectors and
   `r(u±) = (8/135)(1 ∓ F_e(y))`.
-* `tauE_smul_base`, `tauE_smul_base_eq_self_iff`: the phase dependence of the conjugation,
+* `tauE_smul_base`, `tauE_smul_base_eq_self_iff`: the phase dependence of `τ_e`,
   `τ_{ζe} = ζ² τ_e` and `J_{ζe} = ζ J_e`; `exists_other_conjugation`: preserving `r` and fixing
   `e` do not determine `τ_e`, another antiunitary involution has both properties.
-* `reversal_of_refState`: link reversal as a reflection: every reversed loop of the
-  triangle is the reversal of a reference state in the direction of the unit maximizer given by
-  the reversed link block, with the largest value `16/135` that such reversals attain, and the
+* `reversal_of_refState`: reversal of a link as a reflection: every reversed state of the
+  triangle is the reflection of a reference state along the unit maximizer given by
+  the reversed link block, with the largest value `16/135` that such reflections attain, and the
   ray of the reference state lies in the compact Cayley plane of that maximizer.
 
-The value `2/15` is the maximum of `r` on unit vectors (`Null.rDet_le`, the zero and maximum classification), which
+The value `2/15` is the maximum of `r` on unit vectors (`Null.rDet_le`, `thm:plane` (c)), which
 is why a unit `e` with `r(e) = 2/15` is called a unit maximizer.
 -/
 
@@ -135,32 +135,32 @@ section Maximizer
 
 variable {e : Space 3 3}
 
-/-- The real-algebra comparison: `τ_e` is isometric. -/
+/-- `theorem_B_real` (a): `τ_e` is isometric. -/
 theorem norm_tauE (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (w : Space 3 3) : ‖tauE e w‖ = ‖w‖ := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
   obtain ⟨w, rfl⟩ := exists_phase_eq hζ g w
   rw [tauE_phase hg hζ, norm_phase hζ, norm_phase hζ, norm_tauMap]
 
-/-- The real-algebra comparison: `τ_e` is an involution. -/
+/-- `theorem_B_real` (a): `τ_e` is an involution. -/
 theorem tauE_tauE (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (w : Space 3 3) :
     tauE e (tauE e w) = w := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
   obtain ⟨w, rfl⟩ := exists_phase_eq hζ g w
   rw [tauE_phase hg hζ, tauE_phase hg hζ, tauMap_tauMap]
 
-/-- The real-algebra comparison: `τ_e` fixes `e`. -/
+/-- `theorem_B_real` (a): `τ_e` fixes `e`. -/
 theorem tauE_self (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) : tauE e e = e := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
   rw [tauE_phase hg hζ, tauMap_e0]
 
-/-- The real-algebra comparison: `τ_e` preserves `r`. -/
+/-- `theorem_B_real` (a): `τ_e` preserves `r`. -/
 theorem rDet_tauE (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (x : Space 3 3) :
     rDet (tauE e x) = rDet x := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
   obtain ⟨x, rfl⟩ := exists_phase_eq hζ g x
   rw [tauE_phase hg hζ, rDet_phase hg hζ, rDet_phase hg hζ, rDet_tauMap]
 
-/-- The real-algebra comparison: the fixed space `J_e` of `τ_e` is invariant under the vector stabilizer of
+/-- `theorem_B_real` (a): the fixed space `J_e` of `τ_e` is invariant under the vector stabilizer of
 `e` in compact `E₆`. -/
 theorem tauE_map_of_stab (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∀ g ∈ compactE6, g e = e → ∀ x, tauE e x = x → tauE e (g x) = g x := by
@@ -184,10 +184,10 @@ theorem tauE_map_of_stab (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
   have hτm := (sharp_e_fix hmE (map_one_of_map_e0 hme)).1 x
   rw [map_smul, hkg, tauE_phase hg hζ, ← hτm, hx']
 
-/-- The real-algebra comparison: `J_e` with `∘_e`, unit `𝟏_e` and trace `Tr_e` is the Albert algebra: a real
-linear map `Φ` is a bijection from `J_e` onto the octonionic Hermitian matrices carrying `𝟏_e` to the
-identity, `Tr_e` to the Jordan trace and `∘_e` to the Jordan product, and `J_e` is closed under
-`∘_e`. -/
+/-- `theorem_B_real` (b): `J_e` with `∘_e`, identity element `𝟏_e` and trace `Tr_e` is the Albert
+algebra: a real linear map `Φ` is a bijection from `J_e` onto the Hermitian octonionic matrices
+carrying `𝟏_e` to the identity, `Tr_e` to the Jordan trace and `∘_e` to the Jordan product, and
+`J_e` is closed under `∘_e`. -/
 theorem albert_real_form_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∃ Φ : Space 3 3 →ₗ[ℝ] Hermitian3, Set.BijOn Φ {x | tauE e x = x} Set.univ ∧
       Φ (oneE e) = hermitianOne ∧
@@ -226,8 +226,8 @@ theorem albert_real_form_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     obtain ⟨y', rfl, hy'⟩ := hfix y hy
     rw [jmulE_phase hg hζ, hΦ, hΦ, hΦ, albertCoordInv_jmul hx' hy']
 
-/-- The real-algebra comparison: the idempotents of trace one of `(J_e, ∘_e)` are exactly the coherent states
-`c` with `⟪e, c⟫ = 1/√3`. -/
+/-- `theorem_B_real` (b): the idempotents of trace one of `(J_e, ∘_e)` are exactly the unit zeros
+`c` of `r` with `⟪e, c⟫ = 1/√3`. -/
 theorem idempotent_iff_coherent_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (c : Space 3 3) :
     (tauE e c = c ∧ jmulE e c c = c ∧ trE e c = 1) ↔
       (IsCoherent c ∧ ⟪e, c⟫_ℂ = (Real.sqrt 3 : ℂ)⁻¹) := by
@@ -237,8 +237,8 @@ theorem idempotent_iff_coherent_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (c :
     isCoherent_phase_iff hg hζ, inner_phase hζ]
   exact idempotent_iff_coherent_e0 c
 
-/-- The real-algebra comparison: a coherent state has `⟪e, c⟫ = 1/√3` if and only if it lies in `J_e` and
-`⟪e, c⟫` is real and positive. -/
+/-- `theorem_B_real` (b): a unit zero `c` of `r` has `⟪e, c⟫ = 1/√3` if and only if it lies in `J_e`
+and `⟪e, c⟫` is real and positive. -/
 theorem coherent_overlap_iff_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (c : Space 3 3) :
     (IsCoherent c ∧ ⟪e, c⟫_ℂ = (Real.sqrt 3 : ℂ)⁻¹) ↔
       (IsCoherent c ∧ tauE e c = c ∧ 0 < (⟪e, c⟫_ℂ).re ∧ (⟪e, c⟫_ℂ).im = 0) := by
@@ -247,7 +247,7 @@ theorem coherent_overlap_iff_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) (c : Sp
   rw [tauE_phase_eq_self_iff hg hζ, isCoherent_phase_iff hg hζ, inner_phase hζ]
   exact coherent_overlap_iff_e0 c
 
-/-- The real-algebra comparison: there are coherent states with `|⟪e, c⟫|² = 1/3`. -/
+/-- `theorem_B_real` (c): there are unit zeros `c` of `r` with `|⟪e, c⟫|² = 1/3`. -/
 theorem exists_coherent_overlap_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∃ c, IsCoherent c ∧ ‖⟪e, c⟫_ℂ‖ ^ 2 = 1 / 3 := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
@@ -257,8 +257,8 @@ theorem exists_coherent_overlap_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   norm_num
 
-/-- The real-algebra comparison: the coherent rays with `|⟪e, c⟫|² = 1/3` form one orbit of the vector
-stabilizer of `e` in compact `E₆`. -/
+/-- `theorem_B_real` (c): the rays of the unit zeros `c` with `|⟪e, c⟫|² = 1/3` form one orbit of
+the vector stabilizer of `e` in compact `E₆`. -/
 theorem coherent_overlap_transitive_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∀ c c', IsCoherent c → IsCoherent c' → ‖⟪e, c⟫_ℂ‖ ^ 2 = 1 / 3 → ‖⟪e, c'⟫_ℂ‖ ^ 2 = 1 / 3 →
       ∃ g ∈ compactE6, g e = e ∧ ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ g c = ζ • c' := by
@@ -277,7 +277,7 @@ theorem coherent_overlap_transitive_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) 
       hkc]
     rw [smul_comm]
 
-/-- The real-algebra comparison: for a unit `y ∈ J_e ∩ e⊥`, `F_e(y)` is real and
+/-- `theorem_B_real` (d): for a unit `y ∈ J_e ∩ e⊥`, `F_e(y)` is real and
 `r(cos θ e + sin θ y) = (2/5)(cos⁴θ/3 + sin⁴θ/4 − (√2/3) cos θ sin³θ F_e(y))`. -/
 theorem FE_angular_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∀ y, tauE e y = y → ⟪e, y⟫_ℂ = 0 → ‖y‖ = 1 → (FE e y).im = 0 ∧ ∀ θ : ℝ,
@@ -299,7 +299,7 @@ theorem FE_angular_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
   rw [hlin, rDet_phase hg hζ]
   exact (FE_angular_e0 hy h0 h1).2 θ
 
-/-- The real-algebra comparison: the range of `F_e` on unit `y ∈ J_e ∩ e⊥` is `[−1, 1]`. -/
+/-- `theorem_B_real` (d): the range of `F_e` on unit `y ∈ J_e ∩ e⊥` is `[−1, 1]`. -/
 theorem image_FE_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     (fun y => (FE e y).re) '' {y | tauE e y = y ∧ ⟪e, y⟫_ℂ = 0 ∧ ‖y‖ = 1} = Set.Icc (-1) 1 := by
   obtain ⟨ζ, hζ, g, hg, rfl⟩ := exists_phase_of_rDet_max he hr
@@ -320,7 +320,7 @@ theorem image_FE_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     simp only
     rw [FE_phase hg hζ, hF]
 
-/-- The real-algebra comparison: `F_e` on `J_e ∩ e⊥` is Cartan's isoparametric cubic with scale `√6`, read
+/-- `theorem_B_real` (d): `F_e` on `J_e ∩ e⊥` is Cartan's isoparametric cubic with scale `√6`, read
 through a real isometry of `J ∩ e₀⊥` onto `J_e ∩ e⊥`. -/
 theorem albertCartanForm_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     ∃ I : J0 →ₗᵢ[ℝ] Space 3 3, Set.range I = {x | tauE e x = x ∧ ⟪e, x⟫_ℂ = 0} ∧
@@ -353,9 +353,9 @@ theorem albertCartanForm_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     rw [hW]
     exact albertCartanForm_e0
 
-/-- `thm:reflection` at a unit maximizer `e`: reversing the component of a coherent state
-along `e` gives `r(c − 2αe) = (8/15)|α|²(1 − |α|²)`, with largest value `16/135`, attained exactly at
-`|α|² = 1/3`. -/
+/-- `thm:reflection` at a unit maximizer `e`: reflecting a unit zero `c` of `r`
+along `e`, that is, in the hyperplane orthogonal to `e`, gives `r(c − 2αe) = (8/15)|α|²(1 − |α|²)`,
+with largest value `16/135`, attained exactly at `|α|² = 1/3`. -/
 theorem reflection_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
     (∀ c, IsCoherent c →
       rDet (c - (2 * ⟪e, c⟫_ℂ) • e) = 8 / 15 * ‖⟪e, c⟫_ℂ‖ ^ 2 * (1 - ‖⟪e, c⟫_ℂ‖ ^ 2)) ∧
@@ -367,9 +367,9 @@ theorem reflection_e (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) :
 
 end Maximizer
 
-/-! ## the real-algebra comparison: the vectors `u±` -/
+/-! ## The vectors `u±` -/
 
-/-- **the real-algebra comparison**, the sentence on `u±`. Let `e` be a unit maximizer of `r` and `y` a
+/-- **The vectors `u±`.** Let `e` be a unit maximizer of `r` and `y` a
 unit vector of `J_e ∩ e⊥`. Then `u± = e/√3 ± √(2/3) y` are unit vectors with
 `r(u±) = (8/135)(1 ∓ F_e(y))` (`F_e(y)` is real, `FE_angular_e`). -/
 theorem norm_rDet_u_pm {e : Space 3 3} (he : ‖e‖ = 1) (hr : rDet e = 2 / 15) {y : Space 3 3}
@@ -390,7 +390,7 @@ theorem norm_rDet_u_pm {e : Space 3 3} (he : ‖e‖ = 1) (hr : rDet e = 2 / 15)
     Real.cos_arccos (by linarith [inv_pos.2 h3p]) hinv
   have hs : Real.sin a = Real.sqrt (2 / 3) := by
     rw [Real.sin_arccos, inv_pow, h3]; norm_num
-  -- `F(y) √(2/3)³ √2 / √3 = (2/3)²`-type constant
+  -- the constant `(√2/3)(1/√3)√(2/3)³ = 4/27`
   have hk : Real.sqrt 2 / 3 * (Real.sqrt 3)⁻¹ * Real.sqrt (2 / 3) ^ 3 = 4 / 27 := by
     have : Real.sqrt (2 / 3) = Real.sqrt 2 / Real.sqrt 3 := by
       rw [Real.sqrt_div (by norm_num)]
@@ -489,7 +489,7 @@ theorem flipWitness_ne_zero : flipWitness ≠ 0 := by
   have := congrArg (fun x : Space 3 3 => x (0, 0, 2)) h
   simp [flipWitness, ofBlocks] at this
 
-/-! ## The conjugation under changes of phase: phases and non-uniqueness of `τ_e` -/
+/-! ## The antiunitary map `τ_e` under changes of phase, and its non-uniqueness -/
 
 /-- Phase dependence: `τ_{ζe} = ζ² τ_e`. This holds for every vector `e` and
 every complex `ζ`, by the defining pairing. -/
@@ -557,7 +557,7 @@ theorem exists_other_conjugation {e : Space 3 3} (he : ‖e‖ = 1) (hr : rDet e
     rw [h2, norm_zero, g.norm_map] at h3
     exact flipWitness_ne_zero (norm_eq_zero.1 h3.symm)
 
-/-! ## Link reversal as a reflection: reversed loops are reversals -/
+/-! ## Reversal of a link as a reflection -/
 
 /-- The block of link `i` of the reference state `ψ₀(g)`, rescaled to unit length:
 `(√3)⁻¹ Vᵢ` in block `i` and zero elsewhere. -/
@@ -608,11 +608,11 @@ theorem norm_sqrt3_inv_sq : ‖((Real.sqrt 3 : ℂ)⁻¹)‖ ^ 2 = 1 / 3 := by
   rw [norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity), inv_pow,
     Real.sq_sqrt (by norm_num)]; norm_num
 
-/-- Link reversal as a reflection. For frames `g` and a link `i`, let `e` be the
+/-- Reversal of a link as a reflection. For frames `g` and a link `i`, let `e` be the
 block of link `i` of `ψ₀(g)` rescaled to unit length. Then `e` is a unit maximizer of `r`, the
-reference state is coherent with `α = ⟪e, ψ₀(g)⟫ = 1/√3`, reversing its component in the direction
-of `e` gives the reversed loop `ψᵢ(g) = ψ₀(g) − 2αe`, whose detection probability `16/135` is the
-largest over all such reversals of coherent states, and `|α|² = 1/3`: the ray of `ψ₀(g)` lies in
+reference state is a unit zero of `r` with `α = ⟪e, ψ₀(g)⟫ = 1/√3`, its reflection
+along `e` is the reversed state `revState i g = ψ₀(g) − 2αe`, whose detection probability `16/135`
+is the largest over all such reflections of unit zeros, and `|α|² = 1/3`: the ray of `ψ₀(g)` lies in
 the compact Cayley plane of `e`. -/
 theorem reversal_of_refState (g : Frames 3 3) (i : Fin 3) :
     ‖linkUnit g i‖ = 1 ∧ rDet (linkUnit g i) = 2 / 15 ∧ IsCoherent (refState g) ∧
@@ -657,7 +657,7 @@ theorem reversal_of_refState (g : Frames 3 3) (i : Fin 3) :
   refine ⟨hnorm, hr, (Triangle.isCoherent_iff _).2 ⟨Core.norm_refState (by norm_num) (by norm_num) g,
     Triangle.qMap_refState g⟩, halpha, ?_, Triangle.rDet_revState i g,
     (reflection_e hnorm hr).2.1, by rw [halpha]; exact norm_sqrt3_inv_sq⟩
-  -- `ψ₀(g) − 2αe = ψᵢ(g)`, block by block
+  -- `ψ₀(g) − 2αe = revState i g`, block by block
   rw [halpha, Triangle.revState_eq_signed, Triangle.refState_eq_signed, hlu]
   apply Core.ext_block
   intro l

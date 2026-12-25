@@ -5,7 +5,7 @@ public import QuantumLoops.Geometry.SquareGauss
 public import QuantumLoops.Cubic.Identities
 public import QuantumLoops.Variable.Arbitrary
 
-/-! The real trace-one chart, its inverse, and curvature in any admissible isotope coordinates. -/
+/-! The real trace-one chart, its inverse, and curvature for any admissible `h` and `ψ`. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,8 @@ open Challenge.EntangledLoops QuantumLoops.Waves QuantumLoops.Cubic
 
 namespace QuantumLoops.Geometry
 
-/-- The inverse chart reads the two free waves after dividing by the first scalar coordinate. -/
+/-- The inverse chart reads the traceless parts `U₁`, `U₂` of the nonconstant modes after dividing
+by the first scalar coordinate. -/
 def realChartInverse (x : Space 3 3) : Space 3 3 :=
   ofCoordinates 0 ![0, (alpha x 0)⁻¹ • U x 1, (alpha x 0)⁻¹ • U x 2]
 
@@ -53,7 +54,8 @@ private theorem traceOneChart_free_wave (w : Space 3 3) (hw : Tangent w) (s : Fi
   rw [traceOneChart_alpha_zero w hw, traceOneChart, ← real_smul_eq, U_smul, Complex.ofReal_inv]
   rcases hs with rfl | rfl <;> simp [affineChart, U_add]
 
-/-- On real tangent parameters, reading the normalized free waves inverts the chart. -/
+/-- On real tangent parameters, reading the normalized traceless parts `U₁`, `U₂` inverts
+the chart. -/
 theorem realChartInverse_traceOneChart (w : Space 3 3) (hw : RealTangent w) :
     realChartInverse (traceOneChart w) = w := by
   rcases (tangent_iff w).1 hw.1 with ⟨ha, hU⟩
@@ -103,7 +105,7 @@ private theorem sum_alpha_eq_albert_trace (x : Space 3 3) :
   rw [hone, sum_inner]
   simp only [alpha_eq_inner]
 
-/-- A real trace-one idempotent in the first-coordinate chart is recovered by the explicit inverse. -/
+/-- A real idempotent of trace one with `α₀ ≠ 0` is recovered by the explicit inverse. -/
 theorem traceOneChart_realChartInverse (x : Space 3 3)
     (hx : x ∈ Jset ∧ jmul x x = x ∧ ⟪one, x⟫_ℂ = 1) (hx0 : alpha x 0 ≠ 0) :
     RealTangent (realChartInverse x) ∧ traceOneChart (realChartInverse x) = x := by
@@ -120,7 +122,8 @@ theorem traceOneChart_realChartInverse (x : Space 3 3)
     simp only [alpha_smul, Finset.mul_sum], sum_alpha_eq_albert_trace, hx.2.2, mul_one] at htrace
   exact ⟨hw, by simpa only [htrace, one_smul] using hd⟩
 
-/-- The normalized real chart is a bijection onto the trace-one idempotents with nonzero first coordinate. -/
+/-- The trace-one chart is a bijection from the real tangent space onto the idempotents of trace one
+with `α₀ ≠ 0`. -/
 theorem traceOneChart_existsUnique_iff (x : Space 3 3) :
     (∃! w, RealTangent w ∧ traceOneChart w = x) ↔
       x ∈ Jset ∧ jmul x x = x ∧ ⟪one, x⟫_ℂ = 1 ∧ alpha x 0 ≠ 0 := by
@@ -133,8 +136,9 @@ theorem traceOneChart_existsUnique_iff (x : Space 3 3) :
     rintro w ⟨hw, rfl⟩
     exact (realChartInverse_traceOneChart w hw).symm
 
-/-- The square formula for the Gauss curvature holds for the particular Fourier isometry
-associated to any admissible Hermitian isotope and octonion identification. -/
+/-- The square formula for the Gauss expression holds for the particular Fourier isometry
+associated to any admissible `h` and `ψ`: `h` is traceless Hermitian with `ν(h) = 1`, and `ψ`
+carries the isotope, the product made unital by means of `h`, to the octonion product. -/
 theorem gaussCurvatureHalfTrace_eq_isotope_square
     (h : Excess.realTraceZero) (hh : Triality.modeNormSq h = 1)
     (ψ : Excess.realTraceZero ≃ₗ[ℝ] Octonion)

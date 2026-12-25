@@ -5,23 +5,25 @@ public import QuantumLoops.Loops.Phases
 public import QuantumLoops.Triangle.Q
 
 /-!
-# The triangle under a determinant tolerance (the tolerance bounds, the triangle arc calculation)
+# The triangle under a determinant tolerance (`note:tolerance`)
 
-Frames `g ∈ U(3)³` are *admissible* for a tolerance `φ` if their determinants are `e^{iθ_ℓ}` with
-`θ_ℓ ∈ [θ − φ, θ + φ]` for some `θ` (`DetAdmissible`). Reference states and reversed loops are
-defined by the formulas of the loop section (`refStateU`, `revStateU`).
+Frames `g ∈ U(3)³` are *within the tolerance `φ`*, the half-width of the arc of determinants, if
+their determinants are `e^{iθ_ℓ}` with `θ_ℓ ∈ [θ − φ, θ + φ]` for some `θ` (`DetAdmissible`). Their
+states `ψ₀(g)` and the reversed states are given by the same formulas as for special unitary frames
+(`refStateU`, `revStateU`).
 
-* the triangle arc calculation: for any `φ > 0`, a `k`-copy operator annihilating `ψ₀(g)^{⊗k}` for every admissible
-  `g` annihilates `ψᵢ(g)^{⊗k}` for every `g ∈ SU(3)³` and every link `i`. The vector
-  `y(w) = (V₁, V₂, w V₃)/3` (with `w` on link `i`) has `E y(w)^{⊗k}` polynomial in `w`; admissible
-  frames `(U₁, zU₂, z²U₃)` give `ψ₀ = z⁻¹ y(z³)`, so the polynomial vanishes on an arc of the unit
-  circle, hence identically, and `w = −1` gives the reversed loop.
-* the tolerance bounds: for `0 ≤ φ < π/4` the largest detection probability `r = rDet` of `Π₂₇` on
-  admissible reference states is `(16/135) sin² φ` and the least on admissible reversed loops is
-  `(16/135) cos² φ`, both attained by determinants `e^{iφ}, e^{iφ}, e^{−iφ}`.
+* `arc_annihilates`: for any `φ > 0`, a `k`-copy operator annihilating `ψ₀(g)^{⊗k}` for every `g`
+  within the tolerance `φ` annihilates `(revState i g)^{⊗k}` for every `g ∈ SU(3)³` and every link
+  `i`. The vector `y(w) = (V₁, V₂, w V₃)/3` (with `w` on link `i`) has `E y(w)^{⊗k}` polynomial in
+  `w`; frames `(U₁, zU₂, z²U₃)` within the tolerance give `ψ₀ = z⁻¹ y(z³)`, so the polynomial
+  vanishes on an arc of the unit circle, hence identically, and `w = −1` gives the reversed state.
+* `robust_extrema`, not stated in the paper: for `0 ≤ φ < π/4` and frames within the tolerance `φ`,
+  the largest detection probability `r = rDet` of `Π₂₇` on the states `ψ₀(g)` is `(16/135) sin² φ`
+  and the least on reversed states is `(16/135) cos² φ`, both attained by determinants
+  `e^{iφ}, e^{iφ}, e^{−iφ}`.
 
-The tolerance bounds use the identity `r(x) = (2/5)‖q(x)‖²` of `thm:optimal` (`rDet_eq`),
-the value of `‖q‖²` on signed loop states and trigonometric bounds.
+These bounds use the identity `r(x) = (2/5)‖q(x)‖²` of `thm:optimal` (`rDet_eq`),
+the value of `‖q‖²` on states with signed link blocks and trigonometric bounds.
 
 ## Conventions
 
@@ -37,9 +39,9 @@ open Challenge.EntangledLoops QuantumLoops.Core QuantumLoops.Loops
 
 namespace QuantumLoops.Triangle
 
-/-- Frames `g ∈ U(d)^m` are admissible for the tolerance `φ` if their determinants are
-`e^{iθ_ℓ}` with every `θ_ℓ ∈ [θ − φ, θ + φ]` for one common `θ` (the tolerance bounds,
-the triangle arc calculation). -/
+/-- Frames `g ∈ U(d)^m` are within the tolerance `φ`, the half-width of the arc of
+determinants, if their determinants are `e^{iθ_ℓ}` with every `θ_ℓ ∈ [θ − φ, θ + φ]` for one
+common `θ`. -/
 def DetAdmissible {m d : ℕ} (φ : ℝ) (g : UFrames m d) : Prop :=
   ∃ θ : ℝ, ∀ l, ∃ θl ∈ Set.Icc (θ - φ) (θ + φ),
     (g l : Matrix (Fin d) (Fin d) ℂ).det = Complex.exp (θl * Complex.I)
@@ -48,20 +50,20 @@ def DetAdmissible {m d : ℕ} (φ : ℝ) (g : UFrames m d) : Prop :=
 def toUFrames {m d : ℕ} (g : Frames m d) : UFrames m d :=
   fun l => ⟨(g l : Matrix (Fin d) (Fin d) ℂ), (Matrix.mem_specialUnitaryGroup_iff.mp (g l).2).1⟩
 
-/-- Special unitary frames are admissible for every tolerance `φ ≥ 0`. -/
+/-- Special unitary frames are within every tolerance `φ ≥ 0`. -/
 theorem detAdmissible_toUFrames {m d : ℕ} {φ : ℝ} (hφ : 0 ≤ φ) (g : Frames m d) :
     DetAdmissible φ (toUFrames g) := by
   refine ⟨0, fun l => ⟨0, ⟨by linarith, by linarith⟩, ?_⟩⟩
   simp [toUFrames, (Matrix.mem_specialUnitaryGroup_iff.mp (g l).2).2]
 
-/-- The reference state of special unitary frames is that of the same frames in `U(d)^m`. -/
+/-- The reference state of special unitary frames is `refStateU` of the same frames in `U(d)^m`. -/
 theorem refStateU_toUFrames {m d : ℕ} (g : Frames m d) : refStateU (toUFrames g) = refState g := rfl
 
-/-- The reversed loops of special unitary frames are those of the same frames in `U(d)^m`. -/
+/-- The reversed states of special unitary frames are those of the same frames in `U(d)^m`. -/
 theorem revStateU_toUFrames {m d : ℕ} (i : Fin m) (g : Frames m d) :
     revStateU i (toUFrames g) = revState i g := rfl
 
-/-! ## the triangle arc calculation -/
+/-! ## Annihilation on an arc of determinants (`note:tolerance`) -/
 
 /-- A polynomial identity: if `E (a + w b)^{⊗k}` vanishes for infinitely many `w`, it vanishes for
 every `w` (each coordinate is a polynomial in `w`). -/
@@ -110,12 +112,13 @@ private theorem smul_mem_unitaryGroup {d : ℕ} {z : ℂ} (hz : ‖z‖ = 1)
   rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]
   simp
 
-/-- The phase pattern `c` of the admissible frames `(U_ℓ z^{cℓ})`: `2` on site `i`, `0` on the
-next site, `1` on the last; the link blocks then get `z²` on link `i` and `z⁻¹` elsewhere. -/
+/-- The cyclic successor on three sites. -/
 private theorem finRotate_three_zero : finRotate 3 0 = 1 := by decide
 private theorem finRotate_three_one : finRotate 3 1 = 2 := by decide
 private theorem finRotate_three_two : finRotate 3 2 = 0 := by decide
 
+/-- The phase pattern `c` of the frames `(U_ℓ z^{cℓ})` within the tolerance: `2` on site `i`, `0` on
+the next site, `1` on the last; the link blocks then get `z²` on link `i` and `z⁻¹` elsewhere. -/
 private def arcExp (i l : Fin 3) : ℕ := if l = i then 2 else if l = finRotate 3 i then 0 else 1
 
 private theorem arcExp_le (i l : Fin 3) : arcExp i l ≤ 2 := by
@@ -125,9 +128,9 @@ private theorem arc_scalar (i l : Fin 3) {z : ℂ} (hz : z ≠ 0) :
     z ^ arcExp i l * z⁻¹ ^ arcExp i (finRotate 3 l) = if l = i then z⁻¹ * z ^ 3 else z⁻¹ := by
   fin_cases i <;> fin_cases l <;> simp [arcExp] <;> field_simp
 
-/-- The triangle arc calculation. Fix a tolerance `φ > 0` (no upper bound). A `k`-copy operator `E` that
-annihilates `ψ₀(g)^{⊗k}` for every admissible `g ∈ U(3)³` annihilates the reversed loop
-`ψᵢ(g)^{⊗k}` for every `g ∈ SU(3)³` and every link `i`. No positivity of `E` and no
+/-- `note:tolerance` on the triangle. Fix a tolerance `φ > 0` (no upper bound). A `k`-copy operator
+`E` that annihilates `ψ₀(g)^{⊗k}` for every `g ∈ U(3)³` within the tolerance annihilates
+`(revState i g)^{⊗k}` for every `g ∈ SU(3)³` and every link `i`. No positivity of `E` and no
 condition on `k` is needed. -/
 theorem arc_annihilates {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
     (hE : ∀ g : UFrames 3 3, DetAdmissible φ g → E (tpow k (refStateU g)) = 0)
@@ -141,7 +144,8 @@ theorem arc_annihilates {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
     ext ⟨l, r, s⟩
     simp only [revState, ha, hb, ofBlocks, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
     split_ifs <;> simp
-  -- on the arc `w = e^{it}`, `0 < t < min φ π`, `y(w)` is a phase times an admissible reference state
+  -- on the arc `w = e^{it}`, `0 < t < min φ π`, `y(w)` is a phase times a state `ψ₀(g)` with `g`
+  -- within the tolerance
   have key : ∀ w ∈ (fun t : ℝ => Complex.exp (t * Complex.I)) '' Set.Ioo 0 (min φ Real.pi),
       E (tpow k (a + w • b)) = 0 := by
     rintro _ ⟨t, ht, rfl⟩
@@ -154,7 +158,7 @@ theorem arc_annihilates {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
     have hstar : star z = z⁻¹ := by
       rw [Complex.inv_def, Complex.normSq_eq_norm_sq, hz1]; simp
     have hzc : ∀ c : ℕ, ‖z ^ c‖ = 1 := fun c => by rw [norm_pow, hz1, one_pow]
-    -- the admissible frames `(z^{cℓ} U_ℓ)`
+    -- the frames `(z^{cℓ} U_ℓ)` within the tolerance
     let gz : UFrames 3 3 := fun l => ⟨z ^ arcExp i l • (g l : Matrix (Fin 3) (Fin 3) ℂ),
       smul_mem_unitaryGroup (hzc _) (Matrix.mem_specialUnitaryGroup_iff.mp (g l).2).1⟩
     have hadm : DetAdmissible φ gz := by
@@ -184,9 +188,9 @@ theorem arc_annihilates {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
   rw [hrev]
   exact apply_tpow_eq_zero_of_infinite E a b (infinite_arc hφ) key (-1)
 
-/-- The triangle arc calculation, conclusion on power: such an operator has detection probability zero on every
-reversed loop of special unitary frames, which are admissible (`detAdmissible_toUFrames`), so its
-power is zero. -/
+/-- Conclusion on power: an operator as in `arc_annihilates` has detection probability zero on every
+reversed state of special unitary frames, which are within the tolerance
+(`detAdmissible_toUFrames`), so its power is zero. -/
 theorem arc_power_zero {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
     (hE : ∀ g : UFrames 3 3, DetAdmissible φ g → E (tpow k (refStateU g)) = 0) :
     (∀ (g : Frames 3 3) (i : Fin 3), detectionProbability E (revState i g) = 0) ∧ power E = 0 := by
@@ -195,9 +199,9 @@ theorem arc_power_zero {k : ℕ} {φ : ℝ} (hφ : 0 < φ) (E : Op 3 3 k)
     simp [detectionProbability, arc_annihilates hφ E hE i g]
   exact ⟨h, by simp only [power, h]; simp⟩
 
-/-! ## the tolerance bounds -/
+/-! ## Bounds for frames within the tolerance -/
 
-/-! ### The squared norm of `q` on signed loop states -/
+/-! ### The squared norm of `q` on states with signed link blocks -/
 
 /-- A `3 × 3` unitary has Frobenius norm squared `3`, so `∑ |(cW)_{rs}|² = 3|c|²`. -/
 private theorem sum_norm_sq_smul_unitary {W : Matrix (Fin 3) (Fin 3) ℂ}
@@ -252,7 +256,7 @@ private theorem det_link {A B : Matrix (Fin 3) (Fin 3) ℂ} {θa θb : ℝ}
   simp [Complex.conj_ofReal]
   ring
 
-/-- The squared norm of `q` on the signed loop state with blocks `sₗ (U_ℓU_{ℓ+1}†)/3`,
+/-- The squared norm of `q` on the state with signed link blocks `sₗ (U_ℓU_{ℓ+1}†)/3`,
 `sₗ = ±1`, for unitary frames with determinants `e^{iθₗ}`:
 `‖q‖² = (1/27) ∑_ℓ (2 − 2 s_{ℓ+1}s_{ℓ+2} cos(θ_ℓ − θ_{ℓ+1}))`. -/
 private theorem norm_sq_qMap_signed (g : UFrames 3 3) (θ : Fin 3 → ℝ)
@@ -319,13 +323,13 @@ private theorem norm_sq_qMap_signed (g : UFrames 3 3) (θ : Fin 3 → ℝ)
     finRotate_three_zero, finRotate_three_one, finRotate_three_two]
   ring
 
-/-- The reference state as a signed loop state with all signs `+1`. -/
+/-- The state `refStateU g` with signed link blocks, all signs `+1`. -/
 private theorem refStateU_eq_signed (g : UFrames 3 3) :
     refStateU g = ((Real.sqrt (((3 : ℕ) : ℝ) * ((3 : ℕ) : ℝ)) : ℂ)⁻¹) •
       ofBlocks (fun l => ((1 : ℝ) : ℂ) • linkU g l) := by
   simp [refStateU]
 
-/-- The reversed loop as a signed loop state with sign `−1` on link `i`. -/
+/-- The reversed state as a state with signed link blocks, sign `−1` on link `i`. -/
 private theorem revStateU_eq_signed (i : Fin 3) (g : UFrames 3 3) :
     revStateU i g = ((Real.sqrt (((3 : ℕ) : ℝ) * ((3 : ℕ) : ℝ)) : ℂ)⁻¹) •
       ofBlocks (fun l => (((if l = i then -1 else 1 : ℝ)) : ℂ) • linkU g l) := by
@@ -411,8 +415,8 @@ private theorem abs_sub_le_of_mem {x y θ φ : ℝ} (hx : x ∈ Set.Icc (θ - φ
     (hy : y ∈ Set.Icc (θ - φ) (θ + φ)) : |x - y| ≤ 2 * φ := by
   rw [abs_le]; constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
 
-/-- The tolerance bounds, upper bound: for `φ ≤ π/4`, on admissible frames the detection probability
-of `Π₂₇` on the reference state is at most `(16/135) sin² φ`. -/
+/-- Upper bound: for `φ ≤ π/4` and frames within the tolerance `φ`, the detection probability
+of `Π₂₇` on `refStateU g` is at most `(16/135) sin² φ`. -/
 theorem robust_upper {φ : ℝ} (hφ : φ ≤ Real.pi / 4)
     (g : UFrames 3 3) (hg : DetAdmissible φ g) :
     rDet (refStateU g) ≤ 16 / 135 * Real.sin φ ^ 2 := by
@@ -422,8 +426,8 @@ theorem robust_upper {φ : ℝ} (hφ : φ ≤ Real.pi / 4)
   have := cyclic_bound (hθl 0) (hθl 1) (hθl 2) hφ
   nlinarith
 
-/-- The tolerance bounds, lower bound: for `φ ≤ π/2`, on admissible frames the detection probability
-of `Π₂₇` on every reversed loop is at least `(16/135) cos² φ`. -/
+/-- Lower bound: for `φ ≤ π/2` and frames within the tolerance `φ`, the detection probability
+of `Π₂₇` on every reversed state is at least `(16/135) cos² φ`. -/
 theorem robust_lower {φ : ℝ} (hφ : φ ≤ Real.pi / 2)
     (g : UFrames 3 3) (hg : DetAdmissible φ g) (i : Fin 3) :
     16 / 135 * Real.cos φ ^ 2 ≤ rDet (revStateU i g) := by
@@ -439,8 +443,8 @@ theorem robust_lower {φ : ℝ} (hφ : φ ≤ Real.pi / 2)
   have u2 := Real.cos_le_one (θl 2 - θl 0)
   fin_cases i <;> simp <;> nlinarith
 
-/-- The tolerance bounds, attainment: for `φ ≥ 0`, frames with determinants `e^{iφ}, e^{iφ}, e^{−iφ}`
-are admissible and attain both values, the second on the first link. -/
+/-- Attainment: for `φ ≥ 0`, some frames with determinants `e^{iφ}, e^{iφ}, e^{−iφ}`
+are within the tolerance `φ` and attain both values, the second on the first link. -/
 theorem robust_attained {φ : ℝ} (hφ : 0 ≤ φ) :
     ∃ g : UFrames 3 3, DetAdmissible φ g ∧
       rDet (refStateU g) = 16 / 135 * Real.sin φ ^ 2 ∧
@@ -477,8 +481,9 @@ theorem robust_attained {φ : ℝ} (hφ : 0 ≤ φ) :
     ring
 
 /-- Detection probability for frames with determinants in an arc. For `0 ≤ φ < π/4`, the largest detection probability of `Π₂₇` on
-admissible reference states is `(16/135) sin² φ` and its least detection probability on admissible
-reversed loops is `(16/135) cos² φ`. -/
+the states `refStateU g` for frames within the tolerance `φ` is `(16/135) sin² φ` and its least
+detection probability on reversed states of such frames is `(16/135) cos² φ`. Not stated in the
+paper. -/
 theorem robust_extrema {φ : ℝ} (hφ0 : 0 ≤ φ)
     (hφ : φ < Real.pi / 4) :
     IsGreatest {r | ∃ g : UFrames 3 3, DetAdmissible φ g ∧ r = rDet (refStateU g)}

@@ -16,12 +16,13 @@ symmetric bilinear form of `q`),
 
 At the two kinds of distinguished states the formula reads:
 
-* at a zero of `q` (a coherent state, the zero and maximum classification), `D(a, v) = (2/5)‖B(a, v)‖²`; at
-  `(E₁₁, 0, 0)` it vanishes exactly on `ℂ(E₁₁, 0, 0) ⊕ ι(H_{4,2})`, and on the orthogonal complement
-  of the state exactly on the 16-dimensional range of the isometry `ι` of `cor:compression-everywhere`;
-  every coherent state is carried there by a phase and compact `E₆`. Along those 16 directions
-  `r₊ = r₋ = r(v)/4`, and the square's detection probability `⟪y^{⊗2}, Π₁₀ y^{⊗2}⟫` is `5 r₊ = 5 r₋`;
-* at a unit maximizer `e` of `r` (the real-algebra comparison), for `v ⊥ e`,
+* at a zero of `q` (at norm one, a unit zero of `r`, `thm:plane` (a)), `D(a, v) = (2/5)‖B(a, v)‖²`;
+  at `(E₁₁, 0, 0)` it vanishes exactly on `ℂ(E₁₁, 0, 0) ⊕ ι(H_{4,2})`, and on the orthogonal
+  complement of the state exactly on the 16-dimensional range of the isometry `ι` of
+  `cor:compression-everywhere`; every unit zero is carried there by a phase and compact `E₆`. Along
+  those 16 directions `r₊ = r₋ = r(v)/4`, and the square's detection probability
+  `⟪y^{⊗2}, Π₁₀ y^{⊗2}⟫` is `5 r₊ = 5 r₋`;
+* at a unit maximizer `e` of `r` (`theorem_B_real`), for `v ⊥ e`,
   `D(e, v) = (1/15)‖v − τ_e v‖²`, so `D(e, ·)` vanishes on `e⊥` exactly on the 26-dimensional real
   space `J_e ∩ e⊥`; on that space Cartan's cubic is the antisymmetric part,
   `F_e(v) = (15/√2)(r₋ − r₊)`.
@@ -45,7 +46,7 @@ Finally, along a great circle from a zero `p` of `q` in a direction `v` with `B(
 
 * J. S. Kim, J. Math. Phys. 25 (1984), p. 1710, §IV.C, (121)–(125) and Fig. 8
   (extreme orbits, with a different normalization).
-* The transport to every coherent state and every unit maximizer uses the normal form of
+* The transport to every unit zero and every unit maximizer uses the normal form of
   O. Loos, *Bounded symmetric domains and Jordan pairs*, 1977, and I. Yokota, *Exceptional Lie
   groups*, arXiv:0902.0431, Lemma 3.8.1 and Proposition 3.8.2, through `quoted_a`.
 -/
@@ -70,7 +71,8 @@ def rPlus (a v : Space 3 3) : ℝ := rDet (((Real.sqrt 2 : ℂ)⁻¹) • (a + v
 /-- `r₋ = r((a − v)/√2)`. -/
 def rMinus (a v : Space 3 3) : ℝ := rDet (((Real.sqrt 2 : ℂ)⁻¹) • (a - v))
 
-/-- The four-point second difference `D(a, v) = 2 r((a + v)/√2) + 2 r((a − v)/√2) − r(a) − r(v)`. -/
+/-- The four-point second difference `D(a, v) = 2 r((a + v)/√2) + 2 r((a − v)/√2) − r(a) − r(v)`. It
+is 9/2 times the excess `Δ(a, v)` of the paper. -/
 def fourPoint (a v : Space 3 3) : ℝ := 2 * rPlus a v + 2 * rMinus a v - rDet a - rDet v
 
 /-! ## The polarization of `q` -/
@@ -245,9 +247,9 @@ theorem fourPoint_E11_eq_zero_iff_of_inner {v : Space 3 3} (hv : ⟪E11, v⟫_�
   rw [fourPoint_eq_zero_iff_of_qMap_eq_zero Measure.qMap_E11, Square.mem_range_iotaE11_iff]
   exact ⟨fun h => ⟨h, hv⟩, fun h => h.1⟩
 
-/-- At every coherent state `x = ζ g (E₁₁, 0, 0)` (`|ζ| = 1`, `g` in compact `E₆`), the zero set of
-`D(x, ·)` is the image under `g` of `ℂ E₁₁ ⊕ ι(H_{4,2})`, and on `x⊥` it is the image under `g` of
-the range of `ι`, of complex dimension `16`. -/
+/-- At every unit zero `x = ζ g (E₁₁, 0, 0)` of `r` (`|ζ| = 1`, `g` in compact `E₆`), the zero set
+of `D(x, ·)` is the image under `g` of `ℂ E₁₁ ⊕ ι(H_{4,2})`, and on `x⊥` it is the image under `g`
+of the range of `ι`, of complex dimension `16`. -/
 theorem fourPoint_coherent (x : Space 3 3) (hx : IsCoherent x) :
     ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ ∃ g ∈ compactE6, x = ζ • g E11 ∧
       (∀ v, fourPoint x v = 0 ↔
@@ -334,7 +336,7 @@ theorem fourPoint_e0 {v : Space 3 3} (hv : ⟪e0, v⟫_ℂ = 0) :
 section Maximizer
 
 /-! The hypothesis `rDet e = 2/15` on a unit vector `e` says that `e` maximizes `r` on the unit
-sphere: `2/15` is the maximum of `r` on unit vectors (`Null.rDet_le`, the zero and maximum classification), and it
+sphere: `2/15` is the maximum of `r` on unit vectors (`Null.rDet_le`, `thm:plane` (c)), and it
 is attained exactly on the orbit of `e₀` under the phases and compact `E₆`
 (`Null.rDet_eq_iff_orbit_e0`). -/
 
@@ -362,12 +364,12 @@ theorem fourPoint_maximizer_eq_zero_iff (he : ‖e‖ = 1) (hr : rDet e = 2 / 15
 
 end Maximizer
 
-/-- The octonionic Hermitian matrices have real dimension `27`. -/
+/-- The Hermitian octonionic matrices have real dimension `27`. -/
 theorem finrank_hermitian3 : Module.finrank ℝ Hermitian3 = 27 := by
   rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_pi_fintype]
   simp [Module.finrank_prod, Quaternion.finrank_eq_four]
 
-/-- The traceless octonionic Hermitian matrices have real dimension `26`. -/
+/-- The traceless Hermitian octonionic matrices have real dimension `26`. -/
 theorem finrank_tracelessHermitian3 : Module.finrank ℝ TracelessHermitian3 = 26 := by
   have hsurj : LinearMap.range jordanTraceLinear = ⊤ := by
     rw [LinearMap.range_eq_top]
@@ -432,8 +434,8 @@ theorem rPlus_rMinus_of_polarization_eq_zero {a v : Space 3 3} (ha : qMap a = 0)
   rw [rPlus_eq, rMinus_eq, ha, hB, Triangle.rDet_eq]
   constructor <;> simp <;> ring
 
-/-- `cor:compression-everywhere` read through `r₊` and `r₋`: at the coherent state `x₀ = ζ g (E₁₁, 0, 0)`
-(every coherent state has this form, `Null.isCoherent_iff_orbit_E11`) the isometry `g ∘ ι` of
+/-- `cor:compression-everywhere` read through `r₊` and `r₋`: at the unit zero `x₀ = ζ g (E₁₁, 0, 0)`
+(every unit zero has this form, `Null.isCoherent_iff_orbit_E11`) the isometry `g ∘ ι` of
 `Square.restriction_of_eq` has range `T_{x₀}`, compresses `Π₂₇` to `(4/5) Π₁₀`, and satisfies
 `r₊ = r₋ = r(g ι u)/4` and `⟪u^{⊗2}, Π₁₀ u^{⊗2}⟫ = 5 r₊(x₀, g ι u) = 5 r₋(x₀, g ι u)` for every `u`. -/
 theorem restriction_fourPoint {ζ : ℂ} (hζ : ‖ζ‖ = 1) {g : Space 3 3 ≃ₗᵢ[ℂ] Space 3 3}

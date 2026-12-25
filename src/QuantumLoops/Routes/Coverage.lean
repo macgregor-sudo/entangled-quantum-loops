@@ -16,7 +16,8 @@ open Challenge.EntangledLoops QuantumLoops.Core
 
 namespace QuantumLoops.Routes
 
-/-- On every loop, the largest unambiguous projector has constant detection probability on reversals. -/
+/-- On every loop, the largest unambiguous projector has constant detection probability on reversed
+states. -/
 theorem projector_reversal {m d k : ℕ} (hm : 3 ≤ m) (g : Frames m d) (i : Fin m) :
     detectionProbability (unambSpace m d k).starProjection (revState i g) = pStar m d k := by
   rw [Loops.detectionProbability_unambProj_revState (by omega), Loops.pStar_eq (by omega)]
@@ -30,7 +31,8 @@ theorem exceptional_power (m d : ℕ) (h : (m = 3 ∧ d = 3) ∨ (m = 4 ∧ d = 
   · rw [Square.pStar_eq_one_eighth]
     norm_num
 
-/-- Wilson detection probability for every optimal test of the triangle. -/
+/-- Detection probability of every optimal test of the triangle for special unitary links of any
+product. -/
 theorem triangle_wilson (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) (E : Op 3 3 2)
     (hE : IsUnambiguous E) (hp : power E = pStar 3 3 2) :
     detectionProbability E (loopState V) = 4 / 45 * (1 - wilson V) := by
@@ -38,7 +40,8 @@ theorem triangle_wilson (V : Fin 3 → Matrix.specialUnitaryGroup (Fin 3) ℂ) (
   rw [(Triangle.power_eq_iff_eq_Pi27 E hE).mp hp]
   exact Main.holonomy.1 V
 
-/-- Wilson detection probability for every optimal test of the square. -/
+/-- Detection probability of every optimal test of the square for special unitary links of any
+product. -/
 theorem square_wilson (V : Fin 4 → Matrix.specialUnitaryGroup (Fin 2) ℂ) (E : Op 4 2 2)
     (hE : IsUnambiguous E) (hp : power E = pStar 4 2 2) :
     detectionProbability E (loopState V) = 1 / 16 * (1 - wilson V) := by
@@ -61,7 +64,8 @@ theorem one_copy_zero_test {m d : ℕ} (hm : 3 ≤ m) (hd : 2 ≤ d)
   rw [Count.unambSpace_one_eq_bot hm hd, Submodule.starProjection_bot] at e
   exact le_antisymm e.2 hE.1.1
 
-/-- Both exceptional route projectors attain the optimal probability on every reversal. -/
+/-- The projectors `Π₂₇` on the triangle and `Π₈` on the square attain the optimal probability on
+every reversed state. -/
 theorem exceptional_reversal_probability :
     (∀ (g : Frames 3 3) i, detectionProbability Pi27 (revState i g) = pStar 3 3 2) ∧
     (∀ (g : Frames 4 2) i, detectionProbability Pi8 (revState i g) = pStar 4 2 2) := by
@@ -78,7 +82,7 @@ theorem six_qutrit_copies {k : ℕ} : 0 < pStar 6 3 k ↔ 3 ≤ k := by
   omega
 
 
-/-- The square's projector interval exactly describes all optimal effects, including unambiguity. -/
+/-- The square's projector interval exactly describes all optimal tests, including unambiguity. -/
 theorem square_optimal_iff (E : Op 4 2 2) :
     IsUnambiguous E ∧ power E = pStar 4 2 2 ↔ Pi8 ≤ E ∧ E ≤ Pi11 := by
   rw [Square.pStar_eq_one_eighth]
@@ -96,7 +100,7 @@ theorem square_optimal_iff (E : Op 4 2 2) :
     exact ⟨hE, (Square.power_eq_one_eighth_iff E hE).mpr ⟨h8, h11⟩⟩
 
 
-/-- In a normalized reference state, the pair occupies each link with probability `1/m`. -/
+/-- In a reference state, the pair occupies each link with probability `1/m`. -/
 theorem refState_link_weight {m d : ℕ} (hm : 0 < m) (hd : 0 < d)
     (g : Frames m d) (l : Fin m) : frob (block (refState g) l) = 1 / (m : ℝ) := by
   have hU := (Matrix.mem_specialUnitaryGroup_iff.mp (link_mem_specialUnitaryGroup g l)).1

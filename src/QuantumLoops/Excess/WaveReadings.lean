@@ -6,7 +6,7 @@ public import QuantumLoops.Waves.Identification
 public import QuantumLoops.Cubic.Plane
 public import QuantumLoops.Isotopy.Product
 
-/-! The real Fourier coordinates and the sign readings in square coordinates. -/
+/-! The real mode coordinates, and the probabilities `R₊` and `R₋` in square coordinates. -/
 
 @[expose] public section
 noncomputable section
@@ -48,7 +48,7 @@ theorem square_readings_on_Tp (v : Tp) :
   rw [hplus, hminus, rDet_tangentToSquare v]
   constructor <;> ring
 
-/-- The Hermitian matrices of trace zero with real scalar multiplication. -/
+/-- The traceless Hermitian matrices with real scalar multiplication. -/
 def realTraceZero : Submodule ℝ Waves.Mat3 where
   carrier := {x | x.trace = 0 ∧ x.IsHermitian}
   zero_mem' := by simp
@@ -61,7 +61,8 @@ def realTraceZero : Submodule ℝ Waves.Mat3 where
     refine ⟨by rw [hr, Matrix.trace_smul, htA, smul_zero], ?_⟩
     rw [hr, Matrix.IsHermitian, Matrix.conjTranspose_smul, Complex.star_def, Complex.conj_ofReal, hA.eq]
 
-/-- The explicitly chosen octonion coordinates give eight real coordinates on the Hermitian modes. -/
+/-- The explicitly chosen octonion coordinates give eight real coordinates on the traceless
+Hermitian matrices. -/
 def hermitianModeEquiv : realTraceZero ≃ₗ[ℝ] Octonion := by
   let F : realTraceZero →ₗ[ℝ] Octonion :=
     { toFun := fun A => Isotopy.output A.1
